@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="048c7a5c76";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="d740969baa";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -370,6 +370,16 @@ textarea{resize:vertical;min-height:90px;line-height:1.5}
 .dslegend b,.dslegend .dsn{font-variant-numeric:tabular-nums}
 .dsbar{display:inline-block;width:120px;height:8px;background:var(--surface-3);border-radius:4px;overflow:hidden;vertical-align:middle;margin-right:6px}
 .dsbar b{display:block;height:100%;background:var(--accent)}
+/* v61 แผงข้างในหน้าต่างสัดส่วนรายแผนก: กดแถวแผนก (ตาราง/คำอธิบายแผนภูมิ) → รายการใบงานของแผนกนั้นทางขวา · กดใบ → เปิดแผงรายละเอียดทับหน้าต่าง */
+.dswrap{display:flex;gap:20px;align-items:flex-start}.dsmain{flex:1;min-width:0}
+.dsside{flex:none;width:380px;max-height:72vh;overflow-y:auto;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--surface-2)}
+.dsside h3{font-size:14px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dsitem{padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:4px}.dsitem:hover{background:var(--accent-soft)}.dsitem:last-child{border-bottom:0}
+.dsitem .t{font-size:14px;line-height:1.35}.dsitem .m{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:3px}
+.utable tr[data-dspick]{cursor:pointer}.utable tr[data-dspick]:hover td{background:var(--accent-soft)}.utable tr.on td{background:var(--accent-soft);font-weight:600}
+.dslegend li[data-dspick]{cursor:pointer;border-radius:4px}.dslegend li[data-dspick]:hover,.dslegend li.on{background:var(--accent-soft)}
+@media (max-width:760px){.dswrap{flex-direction:column}.dsside{width:100%;max-height:50vh}}
+body.drawer-over .drawer{z-index:45}body.drawer-over .scrim{z-index:44}
 .histwrap{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:4px}
 .utable.hist{font-size:13px}
 .utable.hist th{position:sticky;top:0;z-index:1}
@@ -1247,7 +1257,7 @@ function renderAllSummary(){
 }
 /* ---------- สัดส่วนงานรายแผนก (แผนภูมิวงกลม + 10 อันดับ) ---------- */
 const PIE_COLORS=['#1F5AA6','#D9822B','#2E8B6E','#B8434E','#7B5EA7'],PIE_OTHER='#8C97A5';
-const deptStat={basis:'signed',y:'',m:''}; // y ว่าง = ทุกปี
+const deptStat={basis:'signed',y:'',m:'',pick:''}; // y ว่าง = ทุกปี · pick = แผนกที่กดดูรายการ (v61)
 function pieSvg(parts,total){
   const C=110,R=100;let a=-Math.PI/2;const segs=[],labels=[];
   parts.forEach(p=>{
@@ -1268,6 +1278,7 @@ function openDeptStats(basis){
   if(/^\d{4}-\d{2}$/.test(p)){deptStat.y=p.slice(0,4);deptStat.m=p.slice(5,7)}
   else if(/^\d{4}$/.test(p)){deptStat.y=p;deptStat.m=''}
   else{deptStat.y='';deptStat.m=''}
+  deptStat.pick='';
   showDeptStatsModal();
 }
 function showDeptStatsModal(){
@@ -1286,7 +1297,12 @@ function showDeptStatsModal(){
   const pct=v=>total?(Math.round(v/total*1000)/10).toFixed(1)+'%':'0%';
   const periodLabel=!deptStat.y?'ทุกช่วงเวลา':(deptStat.m?TH_MONTH[+deptStat.m-1]+' ':'ทั้งปี ')+(+deptStat.y+543);
   const basisText={signed:'งานที่เซ็นรับในช่วงนี้',received:'งานที่เซ็นรับแล้ว ที่รับเรื่องในช่วงนี้',all:'ใบงานทั้งหมดที่รับเรื่องในช่วงนี้ (งานปัจจุบัน + คลังที่เซ็นแล้ว)'}[b];
-  $('#modalHost').innerHTML=`<div class="modal" id="modal"><div class="box" style="width:min(880px,100%)">
+  // v61 แผงข้าง: รายการใบงานของแผนกที่กด (ชุดเดียวกับที่นับ) เรียงวันที่ตามฐานที่เลือก ล่าสุดก่อน
+  const pick=deptStat.pick,pickList=pick?list.filter(it=>(deptFull(it.dept)||'ไม่ระบุแผนก')===pick).sort((x,y)=>String(y[key]||'').localeCompare(String(x[key]||''))||cmpNo(y.no,x.no)):[];
+  const side=!pick?'':`<aside class="dsside" id="dsSide"><h3><span>${esc(pick)} · ${pickList.length} ใบ</span><button class="btn sm" id="dsPickClear" title="ปิดรายการ">✕</button></h3>
+      ${pickList.length?pickList.map(it=>`<div class="dsitem" data-dsopen="${esc(it.id)}" title="เปิดใบงาน"><div class="t">${esc(it.title||'(ไม่มีชื่อ)')}</div><div class="m"><span class="mono">${esc(it.no||'—')}</span>${chipStatus(it.status,it)}<span class="mono">${fmtD(it[key])}</span></div></div>`).join(''):'<div class="readonly-note">ไม่มีใบงานของแผนกนี้ในช่วงที่เลือก</div>'}</aside>`;
+  const boxEl=$('#modal .box'),keepScroll=boxEl?boxEl.scrollTop:0;
+  $('#modalHost').innerHTML=`<div class="modal" id="modal"><div class="box" style="width:min(${pick?1280:880}px,100%)">
     <h2>สัดส่วนงานรายแผนก · ${esc(WORKSPACES[ws].name)}</h2>
     <div class="toolbar" style="margin-bottom:8px">
       <div class="field"><select id="dsBasis">${[['signed','คลังงาน · นับตามวันเซ็นรับ'],['received','คลังงาน · นับตามวันรับเรื่อง'],['all','ใบงานทั้งหมด · นับตามวันรับเรื่อง']].map(o=>`<option value="${o[0]}" ${o[0]===b?'selected':''}>${o[1]}</option>`).join('')}</select></div>
@@ -1294,15 +1310,16 @@ function showDeptStatsModal(){
       <div class="field"><select id="dsMonth" ${deptStat.y?'':'disabled'}><option value="">ทั้งปี</option>${TH_MONTH.map((n,i)=>{const v=String(i+1).padStart(2,'0');return `<option value="${v}" ${v===deptStat.m?'selected':''}>${n}</option>`}).join('')}</select></div>
     </div>
     <div class="readonly-note" style="margin-bottom:14px">${esc(basisText)} · ${esc(periodLabel)} · รวม <b>${total}</b> ใบงาน จาก ${ranked.length} แผนก${archiveLoadedAt?'':' · กำลังโหลดคลังงาน…'}</div>
-    <div id="deptStatsBody">
-      ${total?`<div class="dspie">${pieSvg(parts,total)}<ol class="dslegend">${parts.map(pt=>`<li><i style="background:${pt.color}"></i><span class="dsrank">${pt.rank?'อันดับ '+pt.rank:''}</span><span>${esc(pt.label)}</span><b>${pct(pt.value)}</b><span class="dsn">${pt.value} ใบ</span></li>`).join('')}</ol></div>`:'<div class="empty"><b>ไม่มีใบงานในช่วงนี้</b>ลองเลือกปีหรือเดือนอื่น</div>'}
-      <h3 style="font-size:14px;margin:20px 0 8px">10 แผนกที่ขอมากที่สุด · ${esc(periodLabel)}</h3>
+    <div id="deptStatsBody" class="dswrap"><div class="dsmain">
+      ${total?`<div class="dspie">${pieSvg(parts,total)}<ol class="dslegend">${parts.map(pt=>`<li ${pt.rank?`data-dspick="${esc(pt.label)}" class="${pt.label===pick?'on':''}" title="กดดูรายการใบงาน"`:''}><i style="background:${pt.color}"></i><span class="dsrank">${pt.rank?'อันดับ '+pt.rank:''}</span><span>${esc(pt.label)}</span><b>${pct(pt.value)}</b><span class="dsn">${pt.value} ใบ</span></li>`).join('')}</ol></div>`:'<div class="empty"><b>ไม่มีใบงานในช่วงนี้</b>ลองเลือกปีหรือเดือนอื่น</div>'}
+      <h3 style="font-size:14px;margin:20px 0 8px">10 แผนกที่ขอมากที่สุด · ${esc(periodLabel)} <span class="readonly-note" style="font-weight:400">· กดแถวแผนกเพื่อดูรายการใบงาน</span></h3>
       <div style="overflow-x:auto"><table class="utable"><thead><tr><th style="width:64px">อันดับ</th><th>แผนก</th><th style="width:90px;text-align:right">จำนวน</th><th style="width:230px">สัดส่วน</th></tr></thead><tbody>
-        ${ranked.slice(0,10).map((r,i)=>`<tr><td class="mono">${i+1}</td><td>${esc(r[0])}</td><td class="mono" style="text-align:right">${r[1]}</td><td><span class="dsbar"><b style="width:${Math.round(r[1]/ranked[0][1]*100)}%"></b></span><span class="mono">${pct(r[1])}</span></td></tr>`).join('')||'<tr><td colspan="4" class="readonly-note">ไม่มีข้อมูล</td></tr>'}
+        ${ranked.slice(0,10).map((r,i)=>`<tr data-dspick="${esc(r[0])}" class="${r[0]===pick?'on':''}"><td class="mono">${i+1}</td><td>${esc(r[0])}</td><td class="mono" style="text-align:right">${r[1]}</td><td><span class="dsbar"><b style="width:${Math.round(r[1]/ranked[0][1]*100)}%"></b></span><span class="mono">${pct(r[1])}</span></td></tr>`).join('')||'<tr><td colspan="4" class="readonly-note">ไม่มีข้อมูล</td></tr>'}
       </tbody></table></div>
-    </div>
+    </div>${side}</div>
     <div class="actions"><button class="btn" id="mCancel">ปิด</button></div>
   </div></div>`;
+  if(keepScroll){const nb=$('#modal .box');if(nb)nb.scrollTop=keepScroll}
 }
 function renderFilters(){
   const arch=page==='archive',allp=page==='all';
@@ -1622,8 +1639,8 @@ function loadHistory(id,bg){
 }
 // หัวข้องานเป็น textarea บรรทัดเดียวที่ยืดตามข้อความ (ชื่องานยาวบนมือถืออ่านครบ ไม่ถูกตัด) Enter = จบการแก้ ไม่ขึ้นบรรทัดใหม่
 function growTitle(){const t=$('#drawer .title');if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+'px'}
-function openItem(id){openId=id;confirmDelete=false;renderDrawer()}
-function closeDrawer(){openId=null;confirmDelete=false;renderDrawer()}
+function openItem(id){openId=id;confirmDelete=false;document.body.classList.toggle('drawer-over',!!$('#modal'));renderDrawer()} // เปิดจากในหน้าต่าง (สถิติแผนก) ให้แผงอยู่ทับหน้าต่าง
+function closeDrawer(){openId=null;confirmDelete=false;document.body.classList.remove('drawer-over');renderDrawer()}
 
 /* ---------- พิมพ์ / ส่งออก ---------- */
 async function printItem(it){
@@ -1952,6 +1969,9 @@ $('#modalHost').addEventListener('click',e=>{
   if(t.id==='nKeep'){$('#nErr').textContent='';return}
   // ปิดเมื่อกดและปล่อยบนพื้นหลังเท่านั้น (ลากคลุมข้อความแล้วปล่อยนอกกรอบ ฟอร์มไม่หาย)
   if(t.id==='modal'){if(modalPress===t)closeModal();return}
+  if(t.id==='dsPickClear'){deptStat.pick='';showDeptStatsModal();return}
+  const dsp=t.closest('[data-dspick]');if(dsp){deptStat.pick=dsp.dataset.dspick===deptStat.pick?'':dsp.dataset.dspick;showDeptStatsModal();return}
+  const dso=t.closest('[data-dsopen]');if(dso){openItem(dso.dataset.dsopen);return}
   if(t.id==='esPickBtn'){execPickOpen=!execPickOpen;$('#esPickMenu').classList.toggle('hidden',!execPickOpen);return}
   if(t.dataset.execfilter!==undefined){const k=t.dataset.execfilter;filters.exec=k==='in'?'ภายในแผนก':k==='c:'?UNNAMED_C:'ผู้รับเหมา: '+k.slice(2);closeModal();page='active';render();return}
   if(t.id==='mSave')return createItem();
