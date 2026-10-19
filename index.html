@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="691dc55142";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="048c7a5c76";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -547,6 +547,12 @@ const serverSnap={};
 function defaultFilters(){return {q:'',dept:'',month:'',exec:'',status:'open',sort:'no',tile:''}}
 const UNNAMED_C='ผู้รับเหมา: ไม่ระบุชื่อ';
 function execOf(it){return it.assignee==='ผู้รับเหมา'?('ผู้รับเหมา: '+(it.contractor||'ไม่ระบุชื่อ')):(it.assignee?'ภายในแผนก':'')}
+// v60 แผนกที่ขอเก็บเป็นข้อความอิสระ ใบที่พิมพ์แค่รหัส ("6202") จะไม่มีชื่อ → แสดงผล/กรอง/นับสถิติ/CSV/พิมพ์ ผ่าน deptFull เติมชื่อจากรายชื่อแผนกใน ⚙ ให้
+// รหัสที่มีหลายชื่อในรายชื่อ (เช่น 6303, 6316) แสดงทุกชื่อคั่น " / " · ค่าที่มีชื่ออยู่แล้วหรือรหัสไม่อยู่ในรายชื่อ คืนค่าเดิม
+function deptHits(code){code=String(code||'').toLowerCase();return (settings.depts||[]).map(x=>String(x).match(/^(\S+)\s+(.*\S)\s*$/)).filter(m=>m&&m[1].toLowerCase()===code)}
+function deptFull(d){d=String(d==null?'':d).trim();if(!/^\S+$/.test(d))return d;const h=deptHits(d);return !h.length?d:h.length===1?h[0][0].trim():h[0][1]+' '+h.map(m=>m[2]).join(' / ')}
+// ตอนบันทึก: พิมพ์แค่รหัสที่ตรงกับรายชื่อรายการเดียว → เก็บเป็น "รหัส ชื่อ" เลย (รหัสซ้ำหลายชื่อเก็บตามที่พิมพ์ ให้คนเลือกเอง)
+function deptNorm(v){v=String(v==null?'':v).trim();if(!/^\S+$/.test(v))return v;const h=deptHits(v);return h.length===1?h[0][0].trim():v}
 function execKey(it){return it.assignee==='ผู้รับเหมา'?'c:'+(it.contractor||''):(it.assignee?'in':'')}
 function execLabels(){const names=Array.from(new Set((settings.contractors||[]).concat(Object.values(items).concat(Object.values(archive)).filter(it=>it.assignee==='ผู้รับเหมา'&&it.contractor).map(it=>it.contractor))));const hasUn=Object.values(items).concat(Object.values(archive)).some(it=>it.assignee==='ผู้รับเหมา'&&!it.contractor);return ['ภายในแผนก','ผู้รับเหมา (ทุกเจ้า)'].concat(names.map(n=>'ผู้รับเหมา: '+n),hasUn?[UNNAMED_C]:[])}
 function execPred(){
@@ -1136,7 +1142,7 @@ function cmpDue(a,b){const x=a.due||'',y=b.due||'';if(!x&&y)return -1;if(x&&!y)r
 function visibleItems(){
   const q=filters.q.trim().toLowerCase();
   let arr=Object.values(pool()).filter(it=>page==='all'||(page==='archive'?!!it.signed:!it.signed));
-  if(filters.dept){const dq=filters.dept.trim().toLowerCase();arr=arr.filter(it=>String(it.dept||'').toLowerCase().includes(dq))}
+  if(filters.dept){const dq=filters.dept.trim().toLowerCase();arr=arr.filter(it=>deptFull(it.dept).toLowerCase().includes(dq))}
   const ep=execPred();if(ep)arr=arr.filter(ep);
   if(filters.month){const pk=periodKey();arr=arr.filter(it=>String(it[pk]||'').startsWith(filters.month))} // "YYYY" = ทั้งปี, "YYYY-MM" = รายเดือน
   const st=page==='archive'?'all':(filters.tile||filters.status);
@@ -1153,7 +1159,7 @@ function visibleItems(){
     const loose=x=>String(x||'').toLowerCase().replace(/[\s\-\/\.\_]+/g,'');
     const lq=loose(q);
     arr=arr.filter(it=>{
-      const fields=[it.no,it.title,it.location,it.requester,it.dept,it.detail,it.assignee,it.contractor,it.poRef].concat((it.log||[]).map(l=>l.text));
+      const fields=[it.no,it.title,it.location,it.requester,it.dept,deptFull(it.dept),it.detail,it.assignee,it.contractor,it.poRef].concat((it.log||[]).map(l=>l.text));
       return fields.some(v=>{const t=String(v||'').toLowerCase();return t.includes(q)||(lq&&loose(t).includes(lq))});
     });
   }
@@ -1208,7 +1214,7 @@ function renderArchiveSummary(){
   const nCancel=all.filter(it=>it.status==='cancel').length;
   const ds=all.filter(it=>it.status!=='cancel').map(it=>daysBetween(it.received,it.signedAt)).filter(d=>d!=null&&d>=0); // งานยกเลิกไม่นับในระยะเวลาเฉลี่ย
   const avg=ds.length?Math.round(ds.reduce((a,b)=>a+b,0)/ds.length):null;
-  const byDept={};inPeriod.forEach(it=>{const d=it.dept||'ไม่ระบุ';byDept[d]=(byDept[d]||0)+1});
+  const byDept={};inPeriod.forEach(it=>{const d=deptFull(it.dept)||'ไม่ระบุ';byDept[d]=(byDept[d]||0)+1});
   const top=Object.entries(byDept).sort((a,b)=>b[1]-a[1])[0];
   const tiles=[
     {label:'งานที่เซ็นรับแล้วทั้งหมด',v:all.length,n:'ใบงาน'+(nCancel?' · ในนี้เป็นงานยกเลิก '+nCancel+' ใบ':'')},
@@ -1225,7 +1231,7 @@ function renderArchiveSummary(){
 function renderAllSummary(){
   const p=filters.month,pt=periodText(p);
   const all=Object.values(items).concat(Object.values(archive)).filter(it=>!p||String(it.received||'').startsWith(p));
-  const byDept={};all.forEach(it=>{const d=it.dept||'ไม่ระบุ';byDept[d]=(byDept[d]||0)+1});
+  const byDept={};all.forEach(it=>{const d=deptFull(it.dept)||'ไม่ระบุ';byDept[d]=(byDept[d]||0)+1});
   const top=Object.entries(byDept).sort((a,b)=>b[1]-a[1])[0];
   const sfx=p?' · รับเรื่อง '+pt:'';
   const tiles=[
@@ -1271,7 +1277,7 @@ function showDeptStatsModal(){
   const years=Array.from(new Set(src.map(it=>String(it[key]||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y)).concat(deptStat.y?[deptStat.y]:[],[todayISO().slice(0,4)]))).sort().reverse();
   const pre=deptStat.y?deptStat.y+(deptStat.m?'-'+deptStat.m:''):'';
   const list=src.filter(it=>String(it[key]||'').startsWith(pre));
-  const by={};list.forEach(it=>{const d=String(it.dept||'').trim()||'ไม่ระบุแผนก';by[d]=(by[d]||0)+1});
+  const by={};list.forEach(it=>{const d=deptFull(it.dept)||'ไม่ระบุแผนก';by[d]=(by[d]||0)+1});
   const ranked=Object.entries(by).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],'th'));
   const total=list.length;
   const parts=ranked.slice(0,5).map((r,i)=>({label:r[0],value:r[1],color:PIE_COLORS[i],rank:i+1}));
@@ -1409,7 +1415,7 @@ function renderMain(){
     return `<tr data-id="${esc(it.id)}">
       <td class="no mono">${esc(it.no||'—')}${it.example?' <span class="chip outline" style="font-size:10.5px;padding:0 6px">ตัวอย่าง</span>':''}${it.files&&it.files.length?' <span title="มีไฟล์แนบ '+it.files.length+' ไฟล์">📎</span>':''}</td>
       <td class="title"><span class="${tpCls(it)}">${esc(it.title||'(ไม่มีชื่อ)')}</span><div class="sub">${esc(it.location||it.type||'')}${it.assignee?' · '+esc(execOf(it)):''}</div></td>
-      <td class="dept">${esc(it.dept||'—')}</td>
+      <td class="dept">${esc(deptFull(it.dept)||'—')}</td>
       <td>${chipStatus(it.status,it)}</td>
       <td class="date mono">${fmtD(it.received)}</td>
       <td class="date mono">${fmtD(it.start)}</td>
@@ -1421,7 +1427,7 @@ function renderMain(){
     return `<div class="card" data-id="${esc(it.id)}">
       <div class="row"><span class="mono" style="font-size:12px">${esc(it.no||'—')}${it.files&&it.files.length?' 📎':''}</span>${chipStatus(it.status,it)}</div>
       <div class="t ${tpCls(it)}">${esc(it.title||'(ไม่มีชื่อ)')}</div>
-      <div class="meta"><span>${esc(it.dept||'—')}</span><span class="pri ${p.id}">${esc(p.name)}</span></div>
+      <div class="meta"><span>${esc(deptFull(it.dept)||'—')}</span><span class="pri ${p.id}">${esc(p.name)}</span></div>
       <div class="row"><span class="due ${over?'over':soon?'soon':''}"><span style="font-size:12.5px">กำหนดเสร็จ <span class="mono">${fmtD(it.due)}</span></span>${dl?`<small>${esc(dl)}</small>`:''}</span><span><span class="bar ${it.status==='done'?'done':''}" style="width:70px"><b style="width:${pctOf(it.status)}%"></b></span><span class="pct">${pctOf(it.status)}%</span></span></div>
     </div>`}).join('');
   main.innerHTML=(mob?`<div class="cards">${cards}</div>`:`<div class="tablewrap"><table>
@@ -1435,7 +1441,7 @@ function renderArchive(main,all){
   const rows=mob?'':arr.map(it=>{const d=daysBetween(it.received,it.signedAt);return `<tr data-id="${esc(it.id)}">
       <td class="no mono">${esc(it.no||'—')}</td>
       <td class="title">${it.status==='cancel'?'<span class="chip red" style="margin-right:6px">ยกเลิก</span>':''}${esc(it.title||'(ไม่มีชื่อ)')}<div class="sub">${esc(it.location||'')}</div></td>
-      <td class="dept">${esc(it.dept||'—')}</td>
+      <td class="dept">${esc(deptFull(it.dept)||'—')}</td>
       <td class="dept">${esc(it.type||'—')}</td>
       <td class="date mono">${fmtD(it.received)}</td>
       <td class="date mono">${fmtD(it.finished)}</td>
@@ -1445,7 +1451,7 @@ function renderArchive(main,all){
   const cards=!mob?'':arr.map(it=>`<div class="card" data-id="${esc(it.id)}">
       <div class="row"><span class="mono" style="font-size:12px">${esc(it.no||'—')}</span>${it.status==='cancel'?`<span class="chip red">ยกเลิก · เซ็นรับ ${fmtD(it.signedAt)}</span>`:`<span class="chip green">เซ็นรับ ${fmtD(it.signedAt)}</span>`}</div>
       <div class="t">${esc(it.title||'(ไม่มีชื่อ)')}</div>
-      <div class="meta"><span>${esc(it.dept||'—')}</span><span>${esc(it.type||'')}</span></div>
+      <div class="meta"><span>${esc(deptFull(it.dept)||'—')}</span><span>${esc(it.type||'')}</span></div>
       <div class="meta"><span>รับเรื่อง ${fmtD(it.received)}</span><span>เสร็จ ${fmtD(it.finished)}</span></div>
     </div>`).join('');
   main.innerHTML=(mob?`<div class="cards">${cards}</div>`:`<div class="tablewrap"><table>
@@ -1458,7 +1464,7 @@ function renderAll(main,all){
   const rows=mob?'':arr.map(it=>`<tr data-id="${esc(it.id)}">
       <td class="no mono">${esc(it.no||'—')}</td>
       <td class="title">${esc(it.title||'(ไม่มีชื่อ)')}<div class="sub">${esc(it.location||'')}${it.assignee?' · '+esc(execOf(it)):''}</div></td>
-      <td class="dept">${esc(it.dept||'—')}</td>
+      <td class="dept">${esc(deptFull(it.dept)||'—')}</td>
       <td class="dept">${esc(it.type||'—')}</td>
       <td>${chipStatus(it.status,it)}${it.signed&&it.status!=='done'?' <span class="chip green">เซ็นรับแล้ว</span>':''}</td>
       <td class="date mono">${fmtD(it.received)}</td>
@@ -1468,7 +1474,7 @@ function renderAll(main,all){
   const cards=!mob?'':arr.map(it=>`<div class="card" data-id="${esc(it.id)}">
       <div class="row"><span class="mono" style="font-size:12px">${esc(it.no||'—')}</span>${chipStatus(it.status,it)}</div>
       <div class="t">${esc(it.title||'(ไม่มีชื่อ)')}</div>
-      <div class="meta"><span>${esc(it.dept||'—')}</span><span>${esc(it.type||'')}</span></div>
+      <div class="meta"><span>${esc(deptFull(it.dept)||'—')}</span><span>${esc(it.type||'')}</span></div>
       <div class="meta"><span>รับเรื่อง ${fmtD(it.received)}</span>${it.signed?`<span>เซ็นรับ ${fmtD(it.signedAt)}</span>`:''}</div>
     </div>`).join('');
   main.innerHTML=(mob?`<div class="cards">${cards}</div>`:`<div class="tablewrap"><table>
@@ -1484,7 +1490,7 @@ function renderBoard(main,arr){
       return `<div class="kcard" draggable="${canEdit()?'true':'false'}" data-id="${esc(it.id)}">
         <div class="no mono">${esc(it.no||'—')} · <span class="pri ${it.priority||'p3'}">${esc(priOf(it.priority).name)}</span></div>
         <div class="t ${tpCls(it)}">${esc(it.title||'(ไม่มีชื่อ)')}</div>
-        <div class="m"><span>${esc(it.dept||'')}</span><span class="due ${over?'over':soon?'soon':''}"><small class="mono" style="font-size:11.5px">${fmtD(it.due)}</small></span></div>
+        <div class="m"><span>${esc(deptFull(it.dept))}</span><span class="due ${over?'over':soon?'soon':''}"><small class="mono" style="font-size:11.5px">${fmtD(it.due)}</small></span></div>
         ${canEditItem(it)?`<select class="kstatus" data-kid="${esc(it.id)}" title="เปลี่ยนสถานะ">${STATUSES.map(x=>`<option value="${x.id}" ${x.id===it.status?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}
       </div>`}).join('');
     return `<div class="col" data-status="${esc(s.id)}"><header><span class="chip ${s.tone}">${esc(s.name)}</span><span class="n">${list.length}</span></header><div class="list">${cards||'<div style="color:var(--faint);font-size:12.5px;text-align:center;padding:10px">ไม่มีงาน</div>'}</div></div>`;
@@ -1629,7 +1635,7 @@ async function printItem(it){
     <div class="phead"><div><div class="pt">${esc(WORKSPACES[ws].name)} · ใบงาน</div><div class="pn">${esc(it.no||'')}</div></div><div class="pd">พิมพ์ ${fmtDT(Date.now())}</div></div>
     <h1>${esc(it.title||'')}</h1>
     <table class="ptable">
-      ${row('แผนกที่ขอ',esc(it.dept))}${row('ประเภทงาน',esc(it.type))}${row('ความสำคัญ',esc(priOf(it.priority).name))}${row('สถานะ',esc(statusOf(it.status).name)+(it.signed?' (เซ็นรับแล้ว '+fmtD(it.signedAt)+(it.signedBy?' โดย '+esc(it.signedBy):'')+')':''))}
+      ${row('แผนกที่ขอ',esc(deptFull(it.dept)))}${row('ประเภทงาน',esc(it.type))}${row('ความสำคัญ',esc(priOf(it.priority).name))}${row('สถานะ',esc(statusOf(it.status).name)+(it.signed?' (เซ็นรับแล้ว '+fmtD(it.signedAt)+(it.signedBy?' โดย '+esc(it.signedBy):'')+')':''))}
       ${row('ผู้ขอ / ผู้ประสานงาน',esc(it.requester))}${row('สถานที่ / หน้างาน',esc(it.location))}${row('ผู้ดำเนินการ',esc(execOf(it)))}${row('ราคาประเมิน / งบ',esc(it.budget))}${row('เลขที่ PR / PO',esc(it.poRef))}
       ${row('วันรับใบงาน',fmtD(it.received))}${row('วันเริ่มงาน',fmtD(it.start))}${row('กำหนดเสร็จ',fmtD(it.due))}${row('วันเสร็จจริง',fmtD(it.finished))}${row('ความคืบหน้า',pctOf(it.status)+'%')}
       ${row('รายละเอียดงาน','<div class="pre">'+esc(it.detail)+'</div>')}
@@ -1653,7 +1659,7 @@ async function printItem(it){
 function exportCsv(){
   const arr=visibleItems();
   if(!arr.length){toast('ไม่มีรายการให้ส่งออก');return}
-  const cols=[['เลขที่','no'],['หัวข้องาน','title'],['แผนกที่ขอ','dept'],['ประเภทงาน','type'],['ความสำคัญ',it=>priOf(it.priority).name],['สถานะ',it=>statusOf(it.status).name+(it.signed?' (เซ็นรับแล้ว)':'')],['ผู้ขอ','requester'],['สถานที่','location'],['ผู้ดำเนินการ',it=>execOf(it)],['ราคาประเมิน/งบ','budget'],['PR/PO','poRef'],['วันรับใบงาน','received'],['วันเริ่มงาน','start'],['กำหนดเสร็จ','due'],['วันเสร็จจริง','finished'],['คืบหน้า %',it=>pctOf(it.status)],['วันเซ็นรับ','signedAt'],['เซ็นรับโดย','signedBy'],['แก้ไขล่าสุดโดย','updatedBy'],['รายละเอียด','detail'],['บันทึกล่าสุด',it=>{const l=(it.log||[]).slice().sort((a,b)=>b.ts-a.ts)[0];return l?fmtDT(l.ts)+' '+l.text:''}]];
+  const cols=[['เลขที่','no'],['หัวข้องาน','title'],['แผนกที่ขอ',it=>deptFull(it.dept)],['ประเภทงาน','type'],['ความสำคัญ',it=>priOf(it.priority).name],['สถานะ',it=>statusOf(it.status).name+(it.signed?' (เซ็นรับแล้ว)':'')],['ผู้ขอ','requester'],['สถานที่','location'],['ผู้ดำเนินการ',it=>execOf(it)],['ราคาประเมิน/งบ','budget'],['PR/PO','poRef'],['วันรับใบงาน','received'],['วันเริ่มงาน','start'],['กำหนดเสร็จ','due'],['วันเสร็จจริง','finished'],['คืบหน้า %',it=>pctOf(it.status)],['วันเซ็นรับ','signedAt'],['เซ็นรับโดย','signedBy'],['แก้ไขล่าสุดโดย','updatedBy'],['รายละเอียด','detail'],['บันทึกล่าสุด',it=>{const l=(it.log||[]).slice().sort((a,b)=>b.ts-a.ts)[0];return l?fmtDT(l.ts)+' '+l.text:''}]];
   const cell=v=>{v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const lines=[cols.map(c=>cell(c[0])).join(',')].concat(arr.map(it=>cols.map(c=>cell(typeof c[1]==='function'?c[1](it):it[c[1]])).join(',')));
   const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
@@ -1701,7 +1707,7 @@ async function createItem(){
   if(!title){$('#nTitle').focus();err.textContent='กรุณากรอกหัวข้องาน';return}
   const no=$('#nNo').value.trim();
   const id=newItemId||(newItemId=newId());
-  const doc={id,no,autoNo:!no,title,dept:$('#nDept').value.trim(),type:$('#nType').value,priority:$('#nPri').value,status:$('#nStatus').value,
+  const doc={id,no,autoNo:!no,title,dept:deptNorm($('#nDept').value),type:$('#nType').value,priority:$('#nPri').value,status:$('#nStatus').value,
     requester:$('#nReq').value.trim(),location:$('#nLoc').value.trim(),assignee:$('#nAssignee').value,contractor:$('#nAssignee').value==='ผู้รับเหมา'?$('#nContractor').value.trim():'',budget:$('#nBudget').value.trim(),poRef:$('#nPoRef').value.trim(),
     received:$('#nRec').value,start:$('#nStart').value,due:$('#nDue').value,finished:'',progress:pctOf($('#nStatus').value),signed:false,signedAt:'',signedBy:'',
     detail:$('#nDetail').value,createdAt:Date.now(),updatedAt:Date.now(),base:0};
@@ -1891,6 +1897,7 @@ drawer.addEventListener('change',e=>{
   if(f==='status'){setStatus(openId,t.value);return}
   if(f==='signed'){signItem(openId,t.checked);return}
   if(f==='assignee'){patch(openId,{assignee:t.value,contractor:t.value==='ผู้รับเหมา'?(findItem(openId).contractor||''):''});return}
+  if(f==='dept'){const v=deptNorm(t.value);if(v!==t.value)t.value=v;patch(openId,{dept:v});return}
   patch(openId,{[f]:t.value});
 });
 drawer.addEventListener('click',e=>{
