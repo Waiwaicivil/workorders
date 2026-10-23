@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="8c548b14a3";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="72669be636";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -446,7 +446,8 @@ body.drawer-over .drawer{z-index:45}body.drawer-over .scrim{z-index:44}
 .cnum{font-size:12.5px;font-weight:600;width:22px;height:22px;display:grid;place-items:center;border-radius:50%}
 .cday.today .cnum{background:var(--accent);color:var(--accent-ink)}
 .ccount{font-size:11px;color:var(--muted);white-space:nowrap}
-.cthumbs{display:flex;flex-wrap:wrap;gap:3px}
+.cthumbs{display:flex;flex-wrap:wrap;gap:3px;flex:1;justify-content:center;align-content:center;align-items:center;padding:2px 0}
+.cthumbs img:only-child,.cthumbs .cph:only-child{width:62%}
 .cthumbs img,.cthumbs .cph{width:calc(50% - 2px);aspect-ratio:4/3;object-fit:cover;border-radius:3px;border:1px solid var(--line);cursor:zoom-in;background:var(--surface-2);display:grid;place-items:center;font-size:16px}
 .cthumbs .more{font-size:11.5px;color:var(--accent);font-weight:600;align-self:center;padding:0 2px}
 .cday .ccap{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -465,19 +466,20 @@ body.drawer-over .drawer{z-index:45}body.drawer-over .scrim{z-index:44}
 .dayphoto .del{border:0;background:transparent;color:var(--faint);font-size:12px;padding:0 4px;cursor:pointer}
 .dayphoto .del:hover,.dayphoto .del.confirm{color:var(--danger);font-weight:600}
 .lb{position:fixed;inset:0;z-index:60;background:rgba(5,10,18,.9);display:flex;flex-direction:column;color:#FFFFFF}
-.lbtop{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:13.5px;flex-wrap:wrap}
+.lbtop{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:13.5px;flex-wrap:wrap}
 .lbtop .spacer{flex:1}
 .lbtop .lbtitle span{color:#C5CED9}
 .lb .btn{background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,.45)}
 .lb .btn:hover{background:rgba(255,255,255,.12)}
-.lbimg{flex:1;display:grid;place-items:center;min-height:0;padding:0 56px 10px;position:relative}
-.lbimg img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:var(--shadow);display:block}
+.lbimg{flex:1;display:flex;min-height:0;padding:0 52px 6px;position:relative}
+.lbframe{flex:1;position:relative;min-width:0}
+.lbimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .lbimg img.blur{filter:blur(1.5px);opacity:.85}
 .lbload{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:4px 10px;border-radius:4px;font-size:12.5px}
 .lbnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:72px;border:0;background:rgba(255,255,255,.12);color:#FFFFFF;font-size:30px;border-radius:4px;cursor:pointer}
 .lbnav:hover{background:rgba(255,255,255,.25)}
 .lbnav.prev{left:8px}.lbnav.next{right:8px}
-.lbcap{padding:8px 14px 14px;text-align:center;font-size:14px;color:#E3E8EF;white-space:pre-wrap}
+.lbcap{padding:6px 12px 10px;text-align:center;font-size:14px;color:#E3E8EF;white-space:pre-wrap}
 @media (max-width:760px){
   .cday{min-height:72px;padding:3px 3px 3px}
   .cnum{font-size:12px;width:20px;height:20px}
@@ -487,7 +489,9 @@ body.drawer-over .drawer{z-index:45}body.drawer-over .scrim{z-index:44}
   .calhead{padding:8px}
   .calhead h2{font-size:15px;min-width:120px}
   .calhead .calhint{display:none}
-  .lbimg{padding:0 8px 8px}
+  .lbimg{padding:0 4px 4px}
+  .lbtop{font-size:12.5px;padding:5px 8px}
+  .lbcap{font-size:13px;padding:4px 8px 8px}
   .lbnav{width:36px;height:60px;font-size:24px;background:rgba(255,255,255,.2)}
   .dayphotos{grid-template-columns:repeat(2,1fr);gap:8px}
 }
@@ -2100,7 +2104,7 @@ function showLightbox(id){
     <div class="lbtop"><div class="lbtitle"><b>${esc(thDateFull(p.date))}</b><span> · รูปที่ ${i+1}/${list.length}${p.by?' · '+esc(p.by):''}${p.ts?' · '+esc(fmtDT(p.ts)):''}</span></div><span class="spacer"></span>
       <button class="btn sm" id="lbOpen" title="เปิดรูปเต็มในแท็บใหม่ / ดาวน์โหลด">⤓ เต็มไฟล์</button><button class="btn sm" id="lbClose" title="ปิด (Esc)">✕ ปิด</button></div>
     <div class="lbimg" id="lbImg">${list.length>1?'<button class="lbnav prev" id="lbPrev" title="รูปก่อน (←)">‹</button><button class="lbnav next" id="lbNext" title="รูปถัดไป (→)">›</button>':''}
-      ${full?`<img src="${full.url}" alt="">`:tu?`<img src="${tu}" class="blur" alt=""><div class="lbload">กำลังโหลดรูปเต็ม…</div>`:'<div class="lbload">กำลังโหลดรูป…</div>'}</div>
+      <div class="lbframe">${full?`<img src="${full.url}" alt="">`:tu?`<img src="${tu}" class="blur" alt=""><div class="lbload">กำลังโหลดรูปเต็ม…</div>`:'<div class="lbload">กำลังโหลดรูป…</div>'}</div></div>
     <div class="lbcap">${esc(p.caption)||'<span style="opacity:.6">ไม่มีคำอธิบาย</span>'}</div></div>`;
   if(!full)loadBoardFull(id);
 }
@@ -2116,6 +2120,11 @@ function loadBoardFull(id){
   }).catch(e=>{if(gen!==wsGen)return;const el=$('#lb .lbload');if(cal.lb&&cal.lb.id===id&&el)el.textContent='โหลดรูปเต็มไม่สำเร็จ: '+cleanMsg(errMsg(e))})
   .then(()=>{delete boardFullLoading[id]});
 }
+function onDrawnImage(img,e){ // รูปใช้ object-fit:contain เต็มกรอบ → คลิกแถบว่างข้างรูป = ปิด, คลิกบนรูป = ไม่ปิด
+  const r=img.getBoundingClientRect(),nw=img.naturalWidth,nh=img.naturalHeight;if(!nw||!nh||!r.width||!r.height)return true;
+  const sc=Math.min(r.width/nw,r.height/nh),w=nw*sc,h=nh*sc,x0=r.left+(r.width-w)/2,y0=r.top+(r.height-h)/2;
+  return e.clientX>=x0&&e.clientX<=x0+w&&e.clientY>=y0&&e.clientY<=y0+h;
+}
 function closeLightbox(){cal.lb=null;$('#lbHost').innerHTML=''}
 function lbStep(n){if(!cal.lb)return;const list=dayPhotos(cal.lb.date);if(list.length<2)return;const i=list.findIndex(x=>x.id===cal.lb.id);showLightbox(list[(i+n+list.length)%list.length].id)}
 function openBoardFull(){
@@ -2128,7 +2137,7 @@ function openBoardFull(){
 document.addEventListener('click',e=>{
   const t=e.target;
   if(t.closest('#lb')){
-    if(t.id==='lbClose'||t.id==='lb'||t.id==='lbImg')closeLightbox();
+    if(t.id==='lbClose'||t.id==='lb'||t.id==='lbImg'||t.classList.contains('lbframe')||(t.tagName==='IMG'&&!onDrawnImage(t,e)))closeLightbox();
     else if(t.id==='lbPrev')lbStep(-1);else if(t.id==='lbNext')lbStep(1);else if(t.id==='lbOpen')openBoardFull();
     return;
   }
