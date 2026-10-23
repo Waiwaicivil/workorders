@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="d740969baa";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="8c548b14a3";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -427,6 +427,72 @@ body.drawer-over .drawer{z-index:45}body.drawer-over .scrim{z-index:44}
   .log .del,.files .del{min-height:32px;padding:0 8px}
   .modal .box.big{min-height:0}
 }
+/* ---------- ตารางจัดงาน: ปฏิทินรูปบอร์ดจัดงานรายวัน (v62) ---------- */
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.calhead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.calhead h2{margin:0;font-size:17px;font-weight:600;min-width:150px;text-align:center}
+.calhead .spacer{flex:1}
+.calhead .btn.sm{min-width:32px;justify-content:center}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.calwd{padding:6px 4px;text-align:center;font-size:12.5px;color:var(--muted);background:var(--surface-2);border-bottom:1px solid var(--line);font-weight:600}
+.calwd.sun,.cday.sun .cnum{color:var(--s-red-fg)}
+.cday{min-height:108px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 5px 24px;position:relative;cursor:pointer;display:flex;flex-direction:column;gap:3px;background:var(--surface);min-width:0}
+.cday:nth-child(7n){border-right:0}
+.cday:hover{background:var(--accent-soft)}
+.cday.out{background:var(--surface-2);cursor:default}
+.cday.out .cnum{color:var(--faint)}
+.cday.out:hover{background:var(--surface-2)}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.cnum{font-size:12.5px;font-weight:600;width:22px;height:22px;display:grid;place-items:center;border-radius:50%}
+.cday.today .cnum{background:var(--accent);color:var(--accent-ink)}
+.ccount{font-size:11px;color:var(--muted);white-space:nowrap}
+.cthumbs{display:flex;flex-wrap:wrap;gap:3px}
+.cthumbs img,.cthumbs .cph{width:calc(50% - 2px);aspect-ratio:4/3;object-fit:cover;border-radius:3px;border:1px solid var(--line);cursor:zoom-in;background:var(--surface-2);display:grid;place-items:center;font-size:16px}
+.cthumbs .more{font-size:11.5px;color:var(--accent);font-weight:600;align-self:center;padding:0 2px}
+.cday .ccap{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cday .cadd{position:absolute;right:4px;bottom:4px;opacity:0;font-size:11px;padding:1px 6px;min-height:0}
+.cday:hover .cadd,.cday:focus-within .cadd{opacity:1}
+.dayhead{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.dayhead h2{margin:0;flex:1 1 auto}
+.dayhead .spacer{flex:1}
+.dayphotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.dayphoto{margin:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface-2);display:flex;flex-direction:column}
+.dayphoto img,.dayphoto .cph{width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;display:grid;place-items:center;background:var(--surface-3);font-size:28px}
+.dayphoto .cap{padding:6px 8px 2px;font-size:13px}
+.dayphoto .cap input{width:100%;border:1px solid transparent;border-radius:4px;padding:3px 6px;font-size:13px;background:transparent}
+.dayphoto .cap input:hover,.dayphoto .cap input:focus{border-color:var(--line-strong);background:var(--surface)}
+.dayphoto .meta{display:flex;justify-content:space-between;align-items:center;padding:0 8px 6px;font-size:11.5px;color:var(--muted);gap:4px}
+.dayphoto .del{border:0;background:transparent;color:var(--faint);font-size:12px;padding:0 4px;cursor:pointer}
+.dayphoto .del:hover,.dayphoto .del.confirm{color:var(--danger);font-weight:600}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(5,10,18,.9);display:flex;flex-direction:column;color:#FFFFFF}
+.lbtop{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:13.5px;flex-wrap:wrap}
+.lbtop .spacer{flex:1}
+.lbtop .lbtitle span{color:#C5CED9}
+.lb .btn{background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,.45)}
+.lb .btn:hover{background:rgba(255,255,255,.12)}
+.lbimg{flex:1;display:grid;place-items:center;min-height:0;padding:0 56px 10px;position:relative}
+.lbimg img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:var(--shadow);display:block}
+.lbimg img.blur{filter:blur(1.5px);opacity:.85}
+.lbload{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:4px 10px;border-radius:4px;font-size:12.5px}
+.lbnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:72px;border:0;background:rgba(255,255,255,.12);color:#FFFFFF;font-size:30px;border-radius:4px;cursor:pointer}
+.lbnav:hover{background:rgba(255,255,255,.25)}
+.lbnav.prev{left:8px}.lbnav.next{right:8px}
+.lbcap{padding:8px 14px 14px;text-align:center;font-size:14px;color:#E3E8EF;white-space:pre-wrap}
+@media (max-width:760px){
+  .cday{min-height:72px;padding:3px 3px 3px}
+  .cnum{font-size:12px;width:20px;height:20px}
+  .ccount{display:none}
+  .cthumbs img,.cthumbs .cph{width:100%;aspect-ratio:1/1}
+  .cday .cadd{display:none}
+  .calhead{padding:8px}
+  .calhead h2{font-size:15px;min-width:120px}
+  .calhead .calhint{display:none}
+  .lbimg{padding:0 8px 8px}
+  .lbnav{width:36px;height:60px;font-size:24px;background:rgba(255,255,255,.2)}
+  .dayphotos{grid-template-columns:repeat(2,1fr);gap:8px}
+}
+@media (max-width:360px){.seg.nav button{font-size:11.5px;padding:6px 1px}} /* 4 ปุ่มที่จอ 320–360: ข้อความ "งานปัจจุบัน" ต้องไม่ถูกตัด (t_v48 G) */
+@media print{.cal .cadd,.lb{display:none}}
 </style>
 </head>
 <body>
@@ -443,6 +509,7 @@ body.drawer-over .drawer{z-index:45}body.drawer-over .scrim{z-index:44}
     <button data-page="active" class="on" data-short="งานปัจจุบัน">งานปัจจุบัน</button>
     <button data-page="archive" data-short="คลังงาน">คลังงานที่เซ็นแล้ว</button>
     <button data-page="all" data-short="ทั้งหมด">ใบงานทั้งหมด</button>
+    <button data-page="calendar" data-short="ตารางงาน">ตารางจัดงาน</button>
   </div>
   <div class="spacer"></div>
   <div class="sync" id="sync"><i></i><span>กำลังเชื่อมต่อ…</span></div>
@@ -494,6 +561,7 @@ body.drawer-over .drawer{z-index:45}body.drawer-over .scrim{z-index:44}
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="รายละเอียดใบงาน"></aside>
 <div id="modalHost"></div>
+<div id="lbHost"></div>
 <div class="login hidden" id="login">
   <form class="box" id="loginForm" autocomplete="on">
     <div class="head"><img class="logoLogin" data-logo alt="ไวไว"><div><h2>งานแผนกโยธาและเฉพาะกิจ</h2><div class="sub">เข้าสู่ระบบเพื่อใช้งาน</div></div></div>
@@ -522,11 +590,11 @@ const C={"STATUSES":[{"id":"received","name":"รับเรื่อง","tone
 const STATUSES=C.STATUSES, PRIORITIES=C.PRIORITIES, ROLE_NAME=C.ROLE_NAME, DEFAULT_SETTINGS=C.DEFAULT_SETTINGS, WORKSPACES=C.WORKSPACES;
 const CLOSED=new Set(['done','cancel']);
 const SESSION_KEY='wo-civil-session';
-const WS_FUNCS=new Set(['getAll','saveItem','deleteItem','deleteExamples','addLog','deleteLog','uploadFile','deleteFile','getFile','getTrash','restoreItem','purgeItem','getHistory']);
+const WS_FUNCS=new Set(['getAll','saveItem','deleteItem','deleteExamples','addLog','deleteLog','uploadFile','deleteFile','getFile','getTrash','restoreItem','purgeItem','getHistory','getBoard','uploadBoardPhoto','getBoardFile','setBoardCaption','deleteBoardPhoto']);
 // ความยาวสูงสุดต่อช่อง ต้องตรงกับ TEXT_MAX ใน Code.gs (server ปฏิเสธถ้าเกิน ไม่ตัดทิ้ง)
 const MAX={no:40,title:300,dept:120,type:120,requester:200,location:300,detail:5000,contractor:200,budget:60,poRef:60,log:2000};
 // ส่งไฟล์ใหญ่ใช้เวลานานกว่าคำสั่งอื่น ถ้าตัดที่ 90 วิ server ยังแนบต่อจนเสร็จ → ผู้ใช้ส่งซ้ำได้ไฟล์ซ้ำ
-const TIMEOUT_MS={uploadFile:300000};
+const TIMEOUT_MS={uploadFile:300000,uploadBoardPhoto:300000};
 
 /* ---------- state ---------- */
 let items={};            // ใบงานที่ยังไม่เซ็นรับ (พื้นที่งานปัจจุบัน)
@@ -536,7 +604,7 @@ let settings=clone(DEFAULT_SETTINGS);
 let session=null;        // {token,user}
 let mode='connecting';   // 'sheet' | 'error'
 let view='table';
-let page='active';       // 'active' | 'archive' | 'all' (ใบงานทั้งหมด ไม่สนว่าเซ็นรับหรือยัง ไว้ทำสถิติ · v59)
+let page='active';       // 'active' | 'archive' | 'all' (ใบงานทั้งหมด ไม่สนว่าเซ็นรับหรือยัง ไว้ทำสถิติ · v59) | 'calendar' (ตารางจัดงาน: ปฏิทินรูปบอร์ด · v62)
 let ws='civil';
 try{const w=localStorage.getItem('wo-workspace');if(WORKSPACES[w])ws=w}catch(e){}
 let filters=defaultFilters();
@@ -687,7 +755,7 @@ async function doLogout(){try{await gs('logout')}catch(e){}
   // ปิดหน้าต่างบังคับเปลี่ยนรหัสด้วย (ไม่ให้ค้างไปถึงคนที่ล็อกอินถัดไป) และทิ้งผลโหลดที่ยังค้างของบัญชีเดิม
   wsGen++;refreshing=false;refreshPromise=null;archiveLoading=false;archivePromise=null;
   const fm=$('#modal');if(fm)fm.removeAttribute('data-forced');
-  clearFileCaches();resetDataVer();
+  clearFileCaches();clearBoardCaches();resetDataVer();
   clearSession();closeModal(true);render();showLogin('ออกจากระบบแล้ว')}
 
 /* ---------- โหลดข้อมูล ---------- */
@@ -757,7 +825,8 @@ async function refreshRun(silent,gen,poll){
     mode='sheet';setSync(true,'เชื่อมกับ Google Sheet แล้ว');
     if(!r.unchanged||!wasReady)renderBg();
     if(!r.unchanged)restoreOutbox();else retryFailed();
-    if(page!=='active')loadArchive(false,{poll:true});
+    if(page==='archive'||page==='all')loadArchive(false,{poll:true});
+    if(page==='calendar')loadBoard(false,{poll:true});
   }catch(e){
     if(gen!==wsGen)return;
     console.warn('refresh failed',e);
@@ -981,7 +1050,7 @@ function renderAlerts(list){
 document.addEventListener('click',e=>{const t=e.target.closest('[data-alertoff]');if(!t)return;
   try{localStorage.setItem('wo-alert-'+t.dataset.alertoff,todayISO())}catch(x){}
   t.closest('.alertrow').remove();if(!$('#alertBanner').children.length)$('#alertBanner').classList.add('hidden')});
-function hasPendingWork(){return hasUnsaved()||pendingLogs>0||Object.keys(uploading).length>0||Object.keys(uploadQ).length>0}
+function hasPendingWork(){return hasUnsaved()||pendingLogs>0||Object.keys(uploading).length>0||Object.keys(uploadQ).length>0||Object.keys(boardUp).length>0||Object.keys(boardQ).length>0}
 window.addEventListener('beforeunload',e=>{if(hasPendingWork()){e.preventDefault();e.returnValue='ยังบันทึกไม่เสร็จ';return e.returnValue}});
 function renderUnsaved(){
   const bad=Object.keys(saveState).filter(id=>saveState[id].state==='error'&&dirty[id]&&Object.keys(dirty[id]).length&&findItem(id));
@@ -1198,6 +1267,8 @@ function render(){
 // โลโก้ช่องแรกซ้ายบนของการ์ดสรุป (แสดงเฉพาะมือถือ, CSS order:-1 ดู .logoTile · user ขอ 24 ก.ย. 2569) · clone รูปเดิม ไม่ต่อ base64 เป็นสตริงทุกรอบ
 function addLogoTile(){const d=document.createElement('div');d.className='logoTile';d.setAttribute('aria-hidden','true');d.appendChild($('.logoSide img').cloneNode());$('#summary').appendChild(d)}
 function renderSummary(){
+  $('.sumwrap').classList.toggle('hidden',page==='calendar');
+  if(page==='calendar')return;
   if(page==='archive'){renderArchiveSummary();return}
   if(page==='all'){renderAllSummary();return}
   const all=Object.values(items).filter(it=>!it.signed);
@@ -1323,6 +1394,7 @@ function showDeptStatsModal(){
 }
 function renderFilters(){
   const arch=page==='archive',allp=page==='all';
+  $('.wrap>.toolbar').classList.toggle('hidden',page==='calendar');
   $('#viewSeg').classList.toggle('hidden',arch||allp);
   $('#fStatusWrap').classList.toggle('hidden',arch);
   // มือถือใช้ชื่อสั้น (3 ปุ่มไม่พอที่ 320–360 px) · ชื่อเต็มเก็บใน data-full
@@ -1422,6 +1494,7 @@ function renderMain(){
     // ข้อความจาก server (เช่น หัวคอลัมน์ในชีทไม่ตรง) ต้องให้ผู้ใช้เห็น ไม่ใช่โทษอินเทอร์เน็ตอย่างเดียว
     const net=/^(NET|TIMEOUT):|เชื่อมต่อเซิร์ฟเวอร์ไม่ได้|ไม่ตอบสนอง/.test(lastLoadError)||!lastLoadError;
     main.innerHTML=`<div class="tablewrap"><div class="empty"><b>ดึงข้อมูลจากชีทไม่ได้</b>${net?'ตรวจอินเทอร์เน็ต แล้วกดลองใหม่':'เซิร์ฟเวอร์แจ้งว่า:'}${lastLoadError?`<div class="note" style="margin:10px auto;max-width:640px;text-align:left;white-space:pre-wrap">${esc(lastLoadError)}</div>`:'<br><br>'}<button class="btn primary" id="btnRetry">ลองใหม่</button></div></div>`;return}
+  if(page==='calendar'){renderCalendar(main);return}
   if(page==='archive'){renderArchive(main,all);return}
   if(page==='all'){renderAll(main,all);return}
   if(view==='board'){renderBoard(main,all);return}
@@ -1834,6 +1907,244 @@ function newFormDirty(){return ['nNo','nTitle','nDept','nReq','nLoc','nContracto
 function closeModal(force){const m=$('#modal');if(m&&m.hasAttribute('data-forced'))return;
   if(!force&&$('#nTitle')&&newFormDirty()){const e=$('#nErr');if(e){e.innerHTML='<span style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center"><span>ยังไม่ได้สร้างใบงาน ข้อมูลที่พิมพ์จะหาย</span><span style="display:inline-flex;gap:6px"><button class="btn sm danger" id="nDiscard">ปิดทิ้ง</button><button class="btn sm" id="nKeep">กรอกต่อ</button></span></span>';$('#nKeep').focus()}return}execPickOpen=false;$('#modalHost').innerHTML='';if(comboInput&&!comboInput.isConnected)comboClose()}
 
+/* ---------- ตารางจัดงาน: ปฏิทินรูปบอร์ดจัดงานรายวัน (v62) ---------- */
+// รูปย่อมากับ getBoard ทั้งเดือน (base64 ในชีท) · รูปเต็มดึงผ่าน getBoardFile ตอนกดขยาย · เก็บแคชต่อพื้นที่งาน ล้างเมื่อสลับ/ออกจากระบบ
+const TH_MONTH_FULL=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const TH_WD=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],TH_WD_FULL=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const cal={ym:'',data:{},months:{},day:'',lb:null,failAt:0}; // data[YYYY-MM]={photos,ver,at}
+const calLoading={},boardThumbs={},boardFull={},boardFullLoading={},boardUp={},boardQ={};
+function isoOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function todayIso(){return isoOf(new Date())}
+function ymOf(iso){return String(iso||'').slice(0,7)}
+function calMonthLabel(ym){const y=+ym.slice(0,4),m=+ym.slice(5,7);return (TH_MONTH_FULL[m-1]||'')+' '+(y+543)}
+function shiftYm(ym,n){const d=new Date(+ym.slice(0,4),+ym.slice(5,7)-1+n,1);return isoOf(d).slice(0,7)}
+function shiftIso(iso,n){const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return isoOf(d)}
+function thDateFull(iso){const d=new Date(iso+'T00:00:00');if(isNaN(d))return iso;return 'วัน'+TH_WD_FULL[d.getDay()]+'ที่ '+d.getDate()+' '+TH_MONTH_FULL[d.getMonth()]+' '+(d.getFullYear()+543)}
+function calPhotos(ym){const e=cal.data[ym];return e?e.photos:[]}
+function dayPhotos(date){return calPhotos(ymOf(date)).filter(p=>p.date===date)}
+function boardPhoto(id){for(const k in cal.data){const p=cal.data[k].photos.find(x=>x.id===id);if(p)return p}return null}
+function sortPhotos(a){a.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:(x.ts||0)-(y.ts||0))}
+function thumbUrl(p){
+  if(!p||!p.thumb)return '';
+  if(boardThumbs[p.id])return boardThumbs[p.id];
+  try{const bin=atob(p.thumb);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);boardThumbs[p.id]=URL.createObjectURL(new Blob([arr],{type:'image/jpeg'}));return boardThumbs[p.id]}catch(e){return ''}
+}
+function thumbImg(p,extra){const u=thumbUrl(p);return u?`<img src="${u}" alt="" data-calphoto="${esc(p.id)}" title="${esc(p.caption||p.name||'')} · กดเพื่อขยาย" ${extra||''}>`:`<span class="cph" data-calphoto="${esc(p.id)}" title="${esc(p.caption||p.name||'')} · กดเพื่อขยาย">🖼</span>`}
+function dropThumb(id){if(boardThumbs[id]){try{URL.revokeObjectURL(boardThumbs[id])}catch(e){}delete boardThumbs[id]}}
+function clearBoardCaches(){
+  Object.keys(boardThumbs).forEach(dropThumb);
+  Object.keys(boardFull).forEach(k=>{try{URL.revokeObjectURL(boardFull[k].url)}catch(e){}delete boardFull[k]});
+  Object.keys(calLoading).forEach(k=>delete calLoading[k]);Object.keys(boardUp).forEach(k=>delete boardUp[k]);
+  cal.data={};cal.months={};cal.day='';cal.failAt=0;if(cal.lb)closeLightbox();
+}
+function loadBoard(force,opts){
+  if(!session||page!=='calendar')return Promise.resolve();
+  const ym=cal.ym||(cal.ym=ymOf(todayIso()));
+  const e=cal.data[ym],poll=!!(opts&&opts.poll);
+  if(calLoading[ym])return calLoading[ym];
+  if(!force&&!poll&&e&&e.at&&Date.now()-e.at<60000)return Promise.resolve();
+  if(!force&&!e&&Date.now()-cal.failAt<30000)return Promise.resolve(); // เพิ่งโหลดล้ม ไม่ยิงซ้ำทุกครั้งที่วาด
+  const gen=wsGen;
+  const p=(async()=>{
+    try{
+      const r=await gs('getBoard',ym,!force&&e&&e.ver?e.ver:''); // กด ↻ = อ่านชีทใหม่ทั้งเดือน ไม่ใช้เวอร์ชันเดิม
+      if(gen!==wsGen)return;
+      if(r.unchanged){if(cal.data[ym])cal.data[ym].at=Date.now()}else applyBoard(ym,r);
+      cal.failAt=0;
+    }catch(err){if(gen!==wsGen)return;cal.failAt=Date.now();console.warn('board load failed',err);toast('โหลดตารางจัดงานไม่สำเร็จ: '+cleanMsg(errMsg(err)),true)}
+    finally{if(gen===wsGen){delete calLoading[ym];renderCalendarBg()}}
+  })();
+  calLoading[ym]=p;return p;
+}
+function applyBoard(ym,r){
+  const old=cal.data[ym],keep=new Set((r.photos||[]).map(p=>p.id));
+  if(old)old.photos.forEach(p=>{if(!keep.has(p.id))dropThumb(p.id)});
+  const photos=(r.photos||[]).slice();sortPhotos(photos);
+  cal.data[ym]={photos,ver:r.ver||'',at:Date.now()};
+  if(r.months)cal.months=r.months;
+}
+// วาดปฏิทินใหม่ + หน้าต่างรายวันถ้าเปิดอยู่ (ไม่วาดทับตอนกำลังพิมพ์คำอธิบาย)
+function renderCalendarBg(){
+  if(page==='calendar'&&mode!=='connecting')renderMain();
+  if(cal.day&&$('#dayModal')){const ae=document.activeElement;if(!(ae&&ae.tagName==='INPUT'&&ae.closest('#dayModal')))showDayModal(cal.day,true)}
+}
+function renderCalendar(main){
+  const ym=cal.ym||(cal.ym=ymOf(todayIso()));
+  const e=cal.data[ym],today=todayIso(),loading=!!calLoading[ym];
+  if(!e&&!loading)loadBoard(false);
+  const y=+ym.slice(0,4),m=+ym.slice(5,7);
+  const first=new Date(y,m-1,1),start=new Date(y,m-1,1-first.getDay());
+  const photos=calPhotos(ym),byDay={};photos.forEach(p=>{(byDay[p.date]=byDay[p.date]||[]).push(p)});
+  const edit=canEdit(),mob=MOBILE_MQ.matches,maxT=mob?1:4;
+  let cells='';
+  for(let i=0;i<42;i++){
+    const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
+    const out=d.getMonth()!==m-1;
+    if(i===35&&out)break; // แถวที่ 6 ไม่มีวันของเดือนนี้ ไม่ต้องวาด
+    const iso=isoOf(d),ps=byDay[iso]||[],up=boardUp[iso];
+    cells+=`<div class="cday${out?' out':''}${iso===today?' today':''}${d.getDay()===0?' sun':''}${ps.length?' has':''}" ${out?'':`data-caldate="${iso}"`} title="${esc(thDateFull(iso))}${ps.length?' · '+ps.length+' รูป':''}">
+      <div class="crow"><span class="cnum">${d.getDate()}</span>${ps.length?`<span class="ccount">${ps.length} รูป</span>`:''}</div>
+      <div class="cthumbs">${ps.slice(0,maxT).map(p=>thumbImg(p,'loading="lazy"')).join('')}${ps.length>maxT?`<span class="more">+${ps.length-maxT}</span>`:''}${up?`<span class="more">⏳ ${up.n}/${up.total}</span>`:''}</div>
+      ${ps[0]&&ps[0].caption&&!mob?`<div class="ccap">${esc(ps[0].caption)}</div>`:''}
+      ${edit&&!out?`<button class="btn sm cadd" data-caladd="${iso}" title="เพิ่มรูปบอร์ดจัดงานของวันนี้">＋ รูป</button>`:''}
+    </div>`;
+  }
+  const months=Object.keys(cal.months).filter(k=>cal.months[k]>0);if(!months.includes(ym))months.push(ym);months.sort().reverse();
+  const jump=months.map(k=>`<option value="${k}" ${k===ym?'selected':''}>${esc(calMonthLabel(k))}${cal.months[k]?' · '+cal.months[k]+' รูป':''}</option>`).join('');
+  const days=Object.keys(byDay).length;
+  main.innerHTML=`<div class="cal">
+    <div class="calhead">
+      <button class="btn sm" id="calPrev" title="เดือนก่อน">‹</button>
+      <h2 id="calTitle">${esc(calMonthLabel(ym))}</h2>
+      <button class="btn sm" id="calNext" title="เดือนถัดไป">›</button>
+      <button class="btn sm" id="calToday">วันนี้</button>
+      <div class="field"><select id="calJump" title="ไปเดือนที่มีรูป">${jump}</select></div>
+      <span class="readonly-note" id="calCount">${loading?'กำลังโหลด…':e?(photos.length?`${photos.length} รูป · ${days} วัน`:'ยังไม่มีรูปในเดือนนี้'):''}</span>
+      <span class="spacer"></span>
+      <span class="readonly-note calhint">${edit?'กดวันที่เพื่อดูรูปทั้งหมดหรือเพิ่มรูป · กดรูปเพื่อขยาย':'กดวันที่เพื่อดูรูปทั้งหมด · กดรูปเพื่อขยาย'}</span>
+      <button class="btn sm" id="calReload" title="โหลดใหม่">↻</button>
+    </div>
+    <div class="calgrid">${TH_WD.map((w,i)=>`<div class="calwd${i===0?' sun':''}">${w}</div>`).join('')}${cells}</div>
+  </div>`;
+}
+function calGo(ym){cal.ym=ym;renderMain();loadBoard(false)}
+/* หน้าต่างรายวัน: รูปทั้งหมดของวันนั้น + คำอธิบาย + เพิ่ม/ลบ (เจ้าหน้าที่) */
+function showDayModal(date,keep){
+  if(!date)return;cal.day=date;
+  const ps=dayPhotos(date),edit=canEdit(),up=boardUp[date],loading=!!calLoading[ymOf(date)]&&!cal.data[ymOf(date)];
+  const boxEl=$('#modal .box'),keepScroll=keep&&boxEl?boxEl.scrollTop:0;
+  $('#modalHost').innerHTML=`<div class="modal" id="modal"><div class="box" style="width:min(960px,100%)" id="dayModal" data-day="${date}">
+    <div class="dayhead"><button class="btn sm" id="dayPrev" title="วันก่อน">‹</button><h2 style="margin:0">${esc(thDateFull(date))} <span class="readonly-note" style="font-weight:400">· ${ps.length} รูป</span></h2><button class="btn sm" id="dayNext" title="วันถัดไป">›</button><span class="spacer"></span>
+      ${edit?`<label class="btn primary sm" for="boardInput">＋ เพิ่มรูปบอร์ด</label><input type="file" id="boardInput" accept="image/*" multiple hidden>`:''}</div>
+    ${up?`<div class="note" style="margin-bottom:10px">⏳ กำลังอัปโหลดรูป ${up.n}/${up.total} · ${esc(up.name)}</div>`:''}
+    ${ps.length?`<div class="dayphotos">${ps.map(p=>`<figure class="dayphoto" data-pid="${esc(p.id)}">${thumbImg(p)}
+      <div class="cap">${edit?`<input data-bcap="${esc(p.id)}" value="${esc(p.caption)}" placeholder="คำอธิบาย (เช่น กะเช้า / ทีม A / งานที่จัด)" maxlength="300">`:(p.caption?`<span>${esc(p.caption)}</span>`:'<span class="readonly-note">ไม่มีคำอธิบาย</span>')}</div>
+      <div class="meta"><span>${esc(p.by||'')}${p.ts?' · '+esc(fmtDT(p.ts)):''}</span>${edit?`<button class="del" data-bdel="${esc(p.id)}" title="ลบรูปนี้">ลบ</button>`:''}</div></figure>`).join('')}</div>`
+      :`<div class="empty"><b>${loading?'กำลังโหลด…':'ยังไม่มีรูปบอร์ดจัดงานของวันนี้'}</b>${edit&&!loading?'กด “เพิ่มรูปบอร์ด” เพื่อแนบรูป (ถ่ายจากมือถือได้เลย)':''}</div>`}
+    <div class="actions"><button class="btn" id="mCancel">ปิด</button></div>
+  </div></div>`;
+  if(keepScroll){const nb=$('#modal .box');if(nb)nb.scrollTop=keepScroll}
+}
+/* อัปโหลด: ย่อรูปใหญ่ (1600px) + ทำรูปย่อ (≤360px JPEG ≤ 40,000 ตัวอักษร base64) แล้วส่งทีละรูปต่อคิว */
+function makeThumb(file){
+  return new Promise(res=>{
+    const img=new Image();const url=URL.createObjectURL(file);
+    img.onload=()=>{
+      try{
+        const max=360,sc=Math.min(1,max/Math.max(img.width,img.height));
+        const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        let q=0.72,out=c.toDataURL('image/jpeg',q);
+        while(out.length>38000&&q>0.3){q-=0.12;out=c.toDataURL('image/jpeg',q)}
+        URL.revokeObjectURL(url);res(out.length>40000?'':out.split(',')[1]);
+      }catch(e){URL.revokeObjectURL(url);res('')}
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);res('')};
+    img.src=url;
+  });
+}
+async function uploadBoardOne(date,file){
+  const gen=wsGen;
+  if(!/^image\/(jpeg|png|webp|gif|heic|heif)$/i.test(file.type)){toast('รองรับเฉพาะรูป JPG / PNG / WEBP / HEIC: '+file.name,true);return false}
+  file=await shrinkImage(file);
+  if(gen!==wsGen)return false;
+  if(file.size>15*1024*1024){toast('รูปใหญ่เกิน 15 MB: '+file.name,true);return false}
+  const thumb=await makeThumb(file);
+  if(gen!==wsGen)return false;
+  const b64=await new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(String(rd.result).split(',')[1]);rd.onerror=()=>rej(new Error('อ่านไฟล์ไม่ได้'));rd.readAsDataURL(file)});
+  if(gen!==wsGen)return false;
+  const r=await gs('uploadBoardPhoto',date,file.name,file.type||'image/jpeg',b64,thumb,'');
+  if(gen!==wsGen)return false;
+  const ym=ymOf(date),e=cal.data[ym];
+  if(e){if(!e.photos.some(p=>p.id===r.photo.id))e.photos.push(r.photo);sortPhotos(e.photos);e.ver=r.ver||e.ver}
+  else cal.data[ym]={photos:[r.photo],ver:'',at:0}; // ยังไม่เคยโหลดเดือนนี้ → รอบหน้าโหลดเต็ม
+  cal.months[ym]=(cal.months[ym]||0)+1;
+  return true;
+}
+function uploadBoardUI(date,files){
+  const list=Array.from(files||[]);if(!list.length||!canEdit()||!date)return Promise.resolve();
+  const run=async()=>{
+    const gen=wsGen;let okN=0;
+    for(let i=0;i<list.length;i++){
+      if(gen!==wsGen)return;
+      boardUp[date]={n:i+1,total:list.length,name:list[i].name};renderCalendarBg();
+      try{if(await uploadBoardOne(date,list[i]))okN++}catch(e){if(gen!==wsGen)return;toast('อัปโหลดไม่สำเร็จ: '+cleanMsg(errMsg(e)),true)}
+    }
+    delete boardUp[date];renderCalendarBg();if(okN)toast('แนบรูปแล้ว '+okN+' รูป');
+  };
+  const p=(boardQ[date]||Promise.resolve()).then(run,run);boardQ[date]=p;p.then(()=>{if(boardQ[date]===p)delete boardQ[date]});return p;
+}
+function removeBoardLocal(id){
+  for(const k in cal.data){const e=cal.data[k];const i=e.photos.findIndex(x=>x.id===id);if(i>=0){e.photos.splice(i,1);cal.months[k]=Math.max(0,(cal.months[k]||1)-1)}}
+  dropThumb(id);if(boardFull[id]){try{URL.revokeObjectURL(boardFull[id].url)}catch(e){}delete boardFull[id]}
+  if(cal.lb&&cal.lb.id===id)closeLightbox();
+}
+function deleteBoardUI(id){
+  if(!boardPhoto(id)||!canEdit())return;
+  gs('deleteBoardPhoto',id).then(()=>{removeBoardLocal(id);toast('ลบรูปแล้ว');renderCalendarBg()})
+    .catch(e=>{const m=errMsg(e);if(/GONE/.test(m))removeBoardLocal(id);toast(cleanMsg(m),true);renderCalendarBg()});
+}
+function setBoardCaptionUI(id,v){
+  const p=boardPhoto(id);if(!p||!canEdit())return;
+  v=String(v||'').replace(/[\r\n]+/g,' ').trim().slice(0,300);if(v===p.caption)return;
+  const old=p.caption;p.caption=v;
+  gs('setBoardCaption',id,v).then(r=>{p.caption=r.caption;toast('บันทึกคำอธิบายแล้ว')})
+    .catch(e=>{p.caption=old;toast('บันทึกคำอธิบายไม่สำเร็จ: '+cleanMsg(errMsg(e)),true);renderCalendarBg()});
+}
+/* ขยายรูป: โชว์รูปย่อก่อน (เบลอ) แล้วสลับเป็นรูปเต็มเมื่อโหลดเสร็จ · ← → เลื่อนรูปในวันเดียวกัน · Esc ปิด */
+function showLightbox(id){
+  const p=boardPhoto(id);if(!p)return;
+  const list=dayPhotos(p.date),i=list.findIndex(x=>x.id===id),full=boardFull[id],tu=thumbUrl(p);
+  cal.lb={id,date:p.date};
+  $('#lbHost').innerHTML=`<div class="lb" id="lb" role="dialog" aria-label="รูปบอร์ดจัดงาน">
+    <div class="lbtop"><div class="lbtitle"><b>${esc(thDateFull(p.date))}</b><span> · รูปที่ ${i+1}/${list.length}${p.by?' · '+esc(p.by):''}${p.ts?' · '+esc(fmtDT(p.ts)):''}</span></div><span class="spacer"></span>
+      <button class="btn sm" id="lbOpen" title="เปิดรูปเต็มในแท็บใหม่ / ดาวน์โหลด">⤓ เต็มไฟล์</button><button class="btn sm" id="lbClose" title="ปิด (Esc)">✕ ปิด</button></div>
+    <div class="lbimg" id="lbImg">${list.length>1?'<button class="lbnav prev" id="lbPrev" title="รูปก่อน (←)">‹</button><button class="lbnav next" id="lbNext" title="รูปถัดไป (→)">›</button>':''}
+      ${full?`<img src="${full.url}" alt="">`:tu?`<img src="${tu}" class="blur" alt=""><div class="lbload">กำลังโหลดรูปเต็ม…</div>`:'<div class="lbload">กำลังโหลดรูป…</div>'}</div>
+    <div class="lbcap">${esc(p.caption)||'<span style="opacity:.6">ไม่มีคำอธิบาย</span>'}</div></div>`;
+  if(!full)loadBoardFull(id);
+}
+function loadBoardFull(id){
+  if(boardFull[id]||boardFullLoading[id])return;boardFullLoading[id]=true;const gen=wsGen;
+  gs('getBoardFile',id).then(r=>{
+    if(gen!==wsGen)return;
+    const bin=atob(r.b64);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    const blob=new Blob([arr],{type:safeMime(r.mime)});
+    const ks=Object.keys(boardFull);if(ks.length>=12){const k=ks[0];try{URL.revokeObjectURL(boardFull[k].url)}catch(e){}delete boardFull[k]} // เก็บรูปเต็มไว้ไม่เกิน 12 รูป
+    boardFull[id]={url:URL.createObjectURL(blob),blob,name:r.name};
+    if(cal.lb&&cal.lb.id===id&&$('#lb'))showLightbox(id);
+  }).catch(e=>{if(gen!==wsGen)return;const el=$('#lb .lbload');if(cal.lb&&cal.lb.id===id&&el)el.textContent='โหลดรูปเต็มไม่สำเร็จ: '+cleanMsg(errMsg(e))})
+  .then(()=>{delete boardFullLoading[id]});
+}
+function closeLightbox(){cal.lb=null;$('#lbHost').innerHTML=''}
+function lbStep(n){if(!cal.lb)return;const list=dayPhotos(cal.lb.date);if(list.length<2)return;const i=list.findIndex(x=>x.id===cal.lb.id);showLightbox(list[(i+n+list.length)%list.length].id)}
+function openBoardFull(){
+  if(!cal.lb)return;const f=boardFull[cal.lb.id];if(!f){toast('รอโหลดรูปเต็มก่อน');return}
+  const u=URL.createObjectURL(f.blob);let w=null;
+  if(INLINE_MIME.test(f.blob.type)){w=window.open(u,'_blank');if(w){try{w.opener=null}catch(x){}}}
+  if(!w){const a=document.createElement('a');a.href=u;a.download=f.name||'board.jpg';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+  setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('#lb')){
+    if(t.id==='lbClose'||t.id==='lb'||t.id==='lbImg')closeLightbox();
+    else if(t.id==='lbPrev')lbStep(-1);else if(t.id==='lbNext')lbStep(1);else if(t.id==='lbOpen')openBoardFull();
+    return;
+  }
+  const ph=t.closest('[data-calphoto]');if(ph){e.preventDefault();showLightbox(ph.dataset.calphoto);return}
+  if(t.closest('#modalHost'))return;
+  if(page!=='calendar')return;
+  if(t.id==='calPrev')return calGo(shiftYm(cal.ym,-1));
+  if(t.id==='calNext')return calGo(shiftYm(cal.ym,1));
+  if(t.id==='calToday')return calGo(ymOf(todayIso()));
+  if(t.id==='calReload'){loadBoard(true);renderMain();return}
+  const add=t.closest('[data-caladd]');if(add){showDayModal(add.dataset.caladd);const inp=$('#boardInput');if(inp)inp.click();return}
+  const day=t.closest('[data-caldate]');if(day)showDayModal(day.dataset.caldate);
+});
+document.addEventListener('change',e=>{if(e.target.id==='calJump'&&page==='calendar')calGo(e.target.value)});
+document.addEventListener('keydown',e=>{if(!$('#lb'))return;if(e.key==='ArrowLeft'){lbStep(-1);e.preventDefault()}else if(e.key==='ArrowRight'){lbStep(1);e.preventDefault()}});
+
 /* ---------- events ---------- */
 // มือถือ: ช่องค้นหาแคบ ใช้คำอธิบายสั้น (ครอบคลุมช่องเดิมครบ)
 (()=>{const q=$('#q'),full=q.placeholder,mq=matchMedia('(max-width:760px)');
@@ -1852,11 +2163,11 @@ $('#wsSel').addEventListener('change',e=>{
   ws=WORKSPACES[e.target.value]?e.target.value:'civil';
   try{localStorage.setItem('wo-workspace',ws)}catch(x){}
   wsGen++;refreshing=false;refreshPromise=null;archiveLoading=false;archivePromise=null;
-  clearFileCaches();resetDataVer();
+  clearFileCaches();clearBoardCaches();resetDataVer();
   items={};archive={};archiveLoadedAt=0;openId=null;page='active';filters=defaultFilters();mode='connecting';
   applyWs();render();refresh(false);
 });
-$('#pageSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.page===page)return;page=b.dataset.page;filters.tile='';filters.status=page==='all'?'all':'open';filters.month='';filters.sort=page==='archive'?'signed':'no';render();if(page!=='active')loadArchive(false)});
+$('#pageSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.page===page)return;page=b.dataset.page;filters.tile='';filters.status=page==='all'?'all':'open';filters.month='';filters.sort=page==='archive'?'signed':'no';render();if(page==='archive'||page==='all')loadArchive(false);if(page==='calendar'){if(!cal.ym)cal.ym=ymOf(todayIso());loadBoard(false)}});
 $('#btnNew').addEventListener('click',()=>{if(canEdit())showNewModal()});
 $('#btnUser').addEventListener('click',()=>showUserModal(false));
 $('#btnSettings').addEventListener('click',()=>{if(isAdmin())showSettingsModal()});
@@ -1942,7 +2253,7 @@ drawer.addEventListener('click',e=>{
 });
 drawer.addEventListener('keydown',e=>{if(e.target.id==='logText'&&(e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();$('#logAdd').click()}
   if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.f==='title'){e.preventDefault();e.target.blur()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(comboInput&&!comboEl.classList.contains('hidden')){comboClose();return}if($('#modal'))closeModal(!!$('#nDiscard'));else if(openId)closeDrawer()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#lb')){closeLightbox();return}if(comboInput&&!comboEl.classList.contains('hidden')){comboClose();return}if($('#modal'))closeModal(!!$('#nDiscard'));else if(openId)closeDrawer()}});
 drawer.addEventListener('focusout',()=>setTimeout(flushDrawer,0));
 document.addEventListener('pointerdown',()=>{ptrDown=true},true);
 document.addEventListener('pointerup',()=>{ptrDown=false;setTimeout(flushDrawer,0)},true);
@@ -1953,6 +2264,8 @@ let modalPress=null;
 $('#modalHost').addEventListener('mousedown',e=>{modalPress=e.target});
 
 $('#modalHost').addEventListener('change',e=>{
+  if(e.target.id==='boardInput'){if(e.target.files&&e.target.files.length)uploadBoardUI(cal.day,Array.from(e.target.files));e.target.value='';return}
+  if(e.target.dataset.bcap){setBoardCaptionUI(e.target.dataset.bcap,e.target.value);return}
   if(e.target.id==='dsBasis'||e.target.id==='dsYear'||e.target.id==='dsMonth'){deptStat.basis=$('#dsBasis').value;deptStat.y=$('#dsYear').value;deptStat.m=deptStat.y?$('#dsMonth').value:'';showDeptStatsModal();return}
   if(e.target.id==='nAssignee'){$('#nContractorWrap').classList.toggle('hidden',e.target.value!=='ผู้รับเหมา');return}
   if(e.target.id==='nImgs'||e.target.id==='nFiles'){const fs=Array.from(e.target.files||[]);$('#'+e.target.id+'Note').textContent=fs.length?fs.length+' ไฟล์: '+fs.map(f=>f.name).join(', '):'ยังไม่ได้เลือก';return}
@@ -1966,6 +2279,11 @@ $('#modalHost').addEventListener('click',e=>{
   const t=e.target;
   if(t.id==='mCancel')return closeModal();
   if(t.id==='nDiscard')return closeModal(true);
+  if(t.id==='dayPrev'||t.id==='dayNext'){const iso=shiftIso(cal.day,t.id==='dayNext'?1:-1);if(ymOf(iso)!==cal.ym)calGo(ymOf(iso));showDayModal(iso);return}
+  if(t.dataset.bdel){
+    if(t.dataset.confirm!=='1'){t.dataset.confirm='1';t.textContent='ยืนยันลบ?';t.classList.add('confirm');setTimeout(()=>{if(t.isConnected){t.dataset.confirm='';t.textContent='ลบ';t.classList.remove('confirm')}},4000);return}
+    deleteBoardUI(t.dataset.bdel);return;
+  }
   if(t.id==='nKeep'){$('#nErr').textContent='';return}
   // ปิดเมื่อกดและปล่อยบนพื้นหลังเท่านั้น (ลากคลุมข้อความแล้วปล่อยนอกกรอบ ฟอร์มไม่หาย)
   if(t.id==='modal'){if(modalPress===t)closeModal();return}
