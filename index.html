@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="72669be636";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="109f3a02e5";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -465,6 +465,9 @@ body.drawer-over .drawer{z-index:45}body.drawer-over .scrim{z-index:44}
 .dayphoto .meta{display:flex;justify-content:space-between;align-items:center;padding:0 8px 6px;font-size:11.5px;color:var(--muted);gap:4px}
 .dayphoto .del{border:0;background:transparent;color:var(--faint);font-size:12px;padding:0 4px;cursor:pointer}
 .dayphoto .del:hover,.dayphoto .del.confirm{color:var(--danger);font-weight:600}
+.dayphoto.pending{position:relative;border-style:dashed}.dayphoto.pending img,.dayphoto.pending .cph{opacity:.55;cursor:default}
+.dayphoto.pending .pbadge{position:absolute;top:6px;left:6px;background:rgba(20,35,50,.78);color:#FFFFFF;font-size:11.5px;padding:2px 8px;border-radius:10px}
+.dayphoto.pending.fail{border-color:var(--danger)}.dayphoto.pending.fail .pbadge{background:var(--danger)}.dayphoto.pending .meta{min-height:26px}
 .lb{position:fixed;inset:0;z-index:60;background:rgba(5,10,18,.9);display:flex;flex-direction:column;color:#FFFFFF}
 .lbtop{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:13.5px;flex-wrap:wrap}
 .lbtop .spacer{flex:1}
@@ -565,6 +568,8 @@ body.drawer-over .drawer{z-index:45}body.drawer-over .scrim{z-index:44}
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="รายละเอียดใบงาน"></aside>
 <div id="modalHost"></div>
+<!-- v63 ช่องเลือกรูปบอร์ดอยู่นอกหน้าต่างรายวัน: หน้าต่างถูกวาดใหม่ (poll/กลับจากกล้อง) ช่องนี้ไม่ถูกถอด รูปที่เลือกไม่หาย -->
+<input type="file" id="boardInput" accept="image/*" multiple hidden>
 <div id="lbHost"></div>
 <div class="login hidden" id="login">
   <form class="box" id="loginForm" autocomplete="on">
@@ -1916,7 +1921,9 @@ function closeModal(force){const m=$('#modal');if(m&&m.hasAttribute('data-forced
 const TH_MONTH_FULL=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const TH_WD=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],TH_WD_FULL=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 const cal={ym:'',data:{},months:{},day:'',lb:null,failAt:0}; // data[YYYY-MM]={photos,ver,at}
-const calLoading={},boardThumbs={},boardFull={},boardFullLoading={},boardUp={},boardQ={};
+const calLoading={},boardThumbs={},boardFull={},boardFullLoading={},boardUp={},boardQ={},boardPending={}; // boardPending[date]=[{key,name,file,url,state:wait|up|fail,err}] รูปที่เลือกแล้วยังไม่ขึ้นเซิร์ฟเวอร์
+let boardPickDay=''; // วันที่ที่กดเพิ่มรูป (จำไว้เผื่อหน้าต่างรายวันถูกปิด/เปลี่ยนวันก่อนเลือกรูปเสร็จ)
+const BOARD_PARALLEL=3; // v63 อัปโหลดพร้อมกัน 3 รูป (เซิร์ฟเวอร์ล็อกเฉพาะตอนเขียนชีท สร้างไฟล์ใน Drive พร้อมกันได้)
 function isoOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function todayIso(){return isoOf(new Date())}
 function ymOf(iso){return String(iso||'').slice(0,7)}
@@ -1939,6 +1946,7 @@ function clearBoardCaches(){
   Object.keys(boardThumbs).forEach(dropThumb);
   Object.keys(boardFull).forEach(k=>{try{URL.revokeObjectURL(boardFull[k].url)}catch(e){}delete boardFull[k]});
   Object.keys(calLoading).forEach(k=>delete calLoading[k]);Object.keys(boardUp).forEach(k=>delete boardUp[k]);
+  Object.keys(boardPending).forEach(k=>{boardPending[k].forEach(x=>{if(x.url){try{URL.revokeObjectURL(x.url)}catch(e){}}});delete boardPending[k]});boardPickDay='';
   cal.data={};cal.months={};cal.day='';cal.failAt=0;if(cal.lb)closeLightbox();
 }
 function loadBoard(force,opts){
@@ -1988,7 +1996,7 @@ function renderCalendar(main){
     const iso=isoOf(d),ps=byDay[iso]||[],up=boardUp[iso];
     cells+=`<div class="cday${out?' out':''}${iso===today?' today':''}${d.getDay()===0?' sun':''}${ps.length?' has':''}" ${out?'':`data-caldate="${iso}"`} title="${esc(thDateFull(iso))}${ps.length?' · '+ps.length+' รูป':''}">
       <div class="crow"><span class="cnum">${d.getDate()}</span>${ps.length?`<span class="ccount">${ps.length} รูป</span>`:''}</div>
-      <div class="cthumbs">${ps.slice(0,maxT).map(p=>thumbImg(p,'loading="lazy"')).join('')}${ps.length>maxT?`<span class="more">+${ps.length-maxT}</span>`:''}${up?`<span class="more">⏳ ${up.n}/${up.total}</span>`:''}</div>
+      <div class="cthumbs">${ps.slice(0,maxT).map(p=>thumbImg(p,'loading="lazy"')).join('')}${ps.length>maxT?`<span class="more">+${ps.length-maxT}</span>`:''}${up?`<span class="more">⏳ ${up.done}/${up.total}</span>`:''}</div>
       ${ps[0]&&ps[0].caption&&!mob?`<div class="ccap">${esc(ps[0].caption)}</div>`:''}
       ${edit&&!out?`<button class="btn sm cadd" data-caladd="${iso}" title="เพิ่มรูปบอร์ดจัดงานของวันนี้">＋ รูป</button>`:''}
     </div>`;
@@ -2013,20 +2021,29 @@ function renderCalendar(main){
 }
 function calGo(ym){cal.ym=ym;renderMain();loadBoard(false)}
 /* หน้าต่างรายวัน: รูปทั้งหมดของวันนั้น + คำอธิบาย + เพิ่ม/ลบ (เจ้าหน้าที่) */
+function dayPending(date){return boardPending[date]||[]}
 function showDayModal(date,keep){
   if(!date)return;cal.day=date;
-  const ps=dayPhotos(date),edit=canEdit(),up=boardUp[date],loading=!!calLoading[ymOf(date)]&&!cal.data[ymOf(date)];
+  const ps=dayPhotos(date),edit=canEdit(),up=boardUp[date],pend=dayPending(date),loading=!!calLoading[ymOf(date)]&&!cal.data[ymOf(date)];
+  // v63 ลายเซ็นของสิ่งที่จะวาด: เหมือนเดิม = ไม่วาดใหม่ (วาดทับระหว่างเลือกรูป/พิมพ์คำอธิบาย ทำให้ของหาย)
+  const sig=JSON.stringify([date,edit,loading,ps.map(p=>[p.id,p.caption,p.ts,p.by,!!p.thumb]),up||null,pend.map(x=>[x.key,x.state,x.err])]);
+  const cur=$('#dayModal');
+  if(keep&&cur&&cur.dataset.day===date&&cur.dataset.sig===sig)return;
   const boxEl=$('#modal .box'),keepScroll=keep&&boxEl?boxEl.scrollTop:0;
+  const pendHtml=pend.map(x=>`<figure class="dayphoto pending${x.state==='fail'?' fail':''}" data-pkey="${esc(x.key)}">${x.url?`<img src="${x.url}" alt="">`:'<span class="cph">🖼</span>'}<span class="pbadge">${x.state==='fail'?'✖ ไม่สำเร็จ':x.state==='up'?'⏳ กำลังอัปโหลด…':'• รอคิว'}</span>
+      <div class="cap"><span class="readonly-note">${x.state==='fail'?esc(x.err||'อัปโหลดไม่สำเร็จ'):esc(x.name)}</span></div>
+      <div class="meta"><span>${x.state==='fail'?'':'ยังไม่ขึ้นเซิร์ฟเวอร์'}</span>${x.state==='fail'&&edit?`<span><button class="btn sm" data-pretry="${esc(x.key)}">ลองใหม่</button> <button class="del" data-pdrop="${esc(x.key)}" title="เอารูปนี้ออกจากคิว">ลบ</button></span>`:''}</div></figure>`).join('');
   $('#modalHost').innerHTML=`<div class="modal" id="modal"><div class="box" style="width:min(960px,100%)" id="dayModal" data-day="${date}">
-    <div class="dayhead"><button class="btn sm" id="dayPrev" title="วันก่อน">‹</button><h2 style="margin:0">${esc(thDateFull(date))} <span class="readonly-note" style="font-weight:400">· ${ps.length} รูป</span></h2><button class="btn sm" id="dayNext" title="วันถัดไป">›</button><span class="spacer"></span>
-      ${edit?`<label class="btn primary sm" for="boardInput">＋ เพิ่มรูปบอร์ด</label><input type="file" id="boardInput" accept="image/*" multiple hidden>`:''}</div>
-    ${up?`<div class="note" style="margin-bottom:10px">⏳ กำลังอัปโหลดรูป ${up.n}/${up.total} · ${esc(up.name)}</div>`:''}
-    ${ps.length?`<div class="dayphotos">${ps.map(p=>`<figure class="dayphoto" data-pid="${esc(p.id)}">${thumbImg(p)}
+    <div class="dayhead"><button class="btn sm" id="dayPrev" title="วันก่อน">‹</button><h2 style="margin:0">${esc(thDateFull(date))} <span class="readonly-note" style="font-weight:400">· ${ps.length} รูป${pend.length?` · กำลังอัปโหลด ${pend.length}`:''}</span></h2><button class="btn sm" id="dayNext" title="วันถัดไป">›</button><span class="spacer"></span>
+      ${edit?`<label class="btn primary sm" for="boardInput">＋ เพิ่มรูปบอร์ด</label>`:''}</div>
+    ${up?`<div class="note" style="margin-bottom:10px">⏳ กำลังอัปโหลดรูป เสร็จแล้ว ${up.done}/${up.total} · รูปจะขึ้นในช่องด้านล่างเมื่อเสร็จ ปิดหน้าต่างนี้ได้ไม่ต้องรอ</div>`:''}
+    ${ps.length||pend.length?`<div class="dayphotos">${ps.map(p=>`<figure class="dayphoto" data-pid="${esc(p.id)}">${thumbImg(p)}
       <div class="cap">${edit?`<input data-bcap="${esc(p.id)}" value="${esc(p.caption)}" placeholder="คำอธิบาย (เช่น กะเช้า / ทีม A / งานที่จัด)" maxlength="300">`:(p.caption?`<span>${esc(p.caption)}</span>`:'<span class="readonly-note">ไม่มีคำอธิบาย</span>')}</div>
-      <div class="meta"><span>${esc(p.by||'')}${p.ts?' · '+esc(fmtDT(p.ts)):''}</span>${edit?`<button class="del" data-bdel="${esc(p.id)}" title="ลบรูปนี้">ลบ</button>`:''}</div></figure>`).join('')}</div>`
+      <div class="meta"><span>${esc(p.by||'')}${p.ts?' · '+esc(fmtDT(p.ts)):''}</span>${edit?`<button class="del" data-bdel="${esc(p.id)}" title="ลบรูปนี้">ลบ</button>`:''}</div></figure>`).join('')}${pendHtml}</div>`
       :`<div class="empty"><b>${loading?'กำลังโหลด…':'ยังไม่มีรูปบอร์ดจัดงานของวันนี้'}</b>${edit&&!loading?'กด “เพิ่มรูปบอร์ด” เพื่อแนบรูป (ถ่ายจากมือถือได้เลย)':''}</div>`}
     <div class="actions"><button class="btn" id="mCancel">ปิด</button></div>
   </div></div>`;
+  $('#dayModal').dataset.sig=sig;
   if(keepScroll){const nb=$('#modal .box');if(nb)nb.scrollTop=keepScroll}
 }
 /* อัปโหลด: ย่อรูปใหญ่ (1600px) + ทำรูปย่อ (≤360px JPEG ≤ 40,000 ตัวอักษร base64) แล้วส่งทีละรูปต่อคิว */
@@ -2049,10 +2066,10 @@ function makeThumb(file){
 }
 async function uploadBoardOne(date,file){
   const gen=wsGen;
-  if(!/^image\/(jpeg|png|webp|gif|heic|heif)$/i.test(file.type)){toast('รองรับเฉพาะรูป JPG / PNG / WEBP / HEIC: '+file.name,true);return false}
+  if(!/^image\/(jpeg|png|webp|gif|heic|heif)$/i.test(file.type))throw new Error('รองรับเฉพาะรูป JPG / PNG / WEBP / HEIC');
   file=await shrinkImage(file);
   if(gen!==wsGen)return false;
-  if(file.size>15*1024*1024){toast('รูปใหญ่เกิน 15 MB: '+file.name,true);return false}
+  if(file.size>15*1024*1024)throw new Error('รูปใหญ่เกิน 15 MB');
   const thumb=await makeThumb(file);
   if(gen!==wsGen)return false;
   const b64=await new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(String(rd.result).split(',')[1]);rd.onerror=()=>rej(new Error('อ่านไฟล์ไม่ได้'));rd.readAsDataURL(file)});
@@ -2065,15 +2082,37 @@ async function uploadBoardOne(date,file){
   cal.months[ym]=(cal.months[ym]||0)+1;
   return true;
 }
-function uploadBoardUI(date,files){
+let pendSeq=0;
+function addPending(date,file){
+  let url='';try{url=URL.createObjectURL(file)}catch(e){}
+  const x={key:'pd'+(++pendSeq),name:file.name,file,url,state:'wait',err:''};
+  (boardPending[date]=boardPending[date]||[]).push(x);return x;
+}
+function dropPending(date,x){
+  const l=boardPending[date]||[],i=l.indexOf(x);if(i>=0)l.splice(i,1);if(!l.length)delete boardPending[date];
+  if(x.url){try{URL.revokeObjectURL(x.url)}catch(e){}x.url=''}
+}
+function findPending(key){for(const d in boardPending){const x=boardPending[d].find(y=>y.key===key);if(x)return {date:d,x}}return null}
+/* v63: รูปที่เลือกขึ้นในหน้าต่างทันที (รูปย่อจากเครื่อง + ป้ายรอคิว/กำลังอัปโหลด) · ส่งพร้อมกัน BOARD_PARALLEL รูป · รูปที่ล้มค้างไว้ให้กดลองใหม่ · ชุดถัดไปของวันเดียวกันต่อคิว */
+function uploadBoardUI(date,files,entries){
   const list=Array.from(files||[]);if(!list.length||!canEdit()||!date)return Promise.resolve();
+  const gen=wsGen,pend=entries||list.map(f=>addPending(date,f));
+  pend.forEach(x=>{x.state='wait';x.err=''});renderCalendarBg();
   const run=async()=>{
-    const gen=wsGen;let okN=0;
-    for(let i=0;i<list.length;i++){
-      if(gen!==wsGen)return;
-      boardUp[date]={n:i+1,total:list.length,name:list[i].name};renderCalendarBg();
-      try{if(await uploadBoardOne(date,list[i]))okN++}catch(e){if(gen!==wsGen)return;toast('อัปโหลดไม่สำเร็จ: '+cleanMsg(errMsg(e)),true)}
-    }
+    if(gen!==wsGen)return;
+    let okN=0,done=0,next=0;
+    boardUp[date]={done:0,total:pend.length,name:''};
+    const worker=async()=>{
+      while(next<pend.length){
+        const x=pend[next++];if(gen!==wsGen)return;
+        x.state='up';x.err='';boardUp[date].name=x.name;renderCalendarBg();
+        try{const r=await uploadBoardOne(date,x.file);if(gen!==wsGen)return;if(r){okN++;dropPending(date,x)}}
+        catch(e){if(gen!==wsGen)return;x.state='fail';x.err=cleanMsg(errMsg(e));toast('อัปโหลดไม่สำเร็จ: '+x.name+' · '+x.err,true)}
+        done++;if(boardUp[date])boardUp[date].done=done;renderCalendarBg();
+      }
+    };
+    await Promise.all(Array.from({length:Math.min(BOARD_PARALLEL,pend.length)},worker));
+    if(gen!==wsGen)return;
     delete boardUp[date];renderCalendarBg();if(okN)toast('แนบรูปแล้ว '+okN+' รูป');
   };
   const p=(boardQ[date]||Promise.resolve()).then(run,run);boardQ[date]=p;p.then(()=>{if(boardQ[date]===p)delete boardQ[date]});return p;
@@ -2148,10 +2187,12 @@ document.addEventListener('click',e=>{
   if(t.id==='calNext')return calGo(shiftYm(cal.ym,1));
   if(t.id==='calToday')return calGo(ymOf(todayIso()));
   if(t.id==='calReload'){loadBoard(true);renderMain();return}
-  const add=t.closest('[data-caladd]');if(add){showDayModal(add.dataset.caladd);const inp=$('#boardInput');if(inp)inp.click();return}
+  const add=t.closest('[data-caladd]');if(add){showDayModal(add.dataset.caladd);boardPickDay=add.dataset.caladd;const inp=$('#boardInput');if(inp)inp.click();return}
   const day=t.closest('[data-caldate]');if(day)showDayModal(day.dataset.caldate);
 });
 document.addEventListener('change',e=>{if(e.target.id==='calJump'&&page==='calendar')calGo(e.target.value)});
+// v63 ช่องเลือกรูปบอร์ดอยู่นอกหน้าต่าง: ใช้วันที่ที่จำไว้ตอนกด (หน้าต่างอาจถูกปิด/วาดใหม่ระหว่างถ่ายรูป)
+document.addEventListener('change',e=>{if(e.target.id!=='boardInput')return;const day=boardPickDay||cal.day;boardPickDay='';if(e.target.files&&e.target.files.length&&day)uploadBoardUI(day,Array.from(e.target.files));e.target.value=''});
 document.addEventListener('keydown',e=>{if(!$('#lb'))return;if(e.key==='ArrowLeft'){lbStep(-1);e.preventDefault()}else if(e.key==='ArrowRight'){lbStep(1);e.preventDefault()}});
 
 /* ---------- events ---------- */
@@ -2273,7 +2314,6 @@ let modalPress=null;
 $('#modalHost').addEventListener('mousedown',e=>{modalPress=e.target});
 
 $('#modalHost').addEventListener('change',e=>{
-  if(e.target.id==='boardInput'){if(e.target.files&&e.target.files.length)uploadBoardUI(cal.day,Array.from(e.target.files));e.target.value='';return}
   if(e.target.dataset.bcap){setBoardCaptionUI(e.target.dataset.bcap,e.target.value);return}
   if(e.target.id==='dsBasis'||e.target.id==='dsYear'||e.target.id==='dsMonth'){deptStat.basis=$('#dsBasis').value;deptStat.y=$('#dsYear').value;deptStat.m=deptStat.y?$('#dsMonth').value:'';showDeptStatsModal();return}
   if(e.target.id==='nAssignee'){$('#nContractorWrap').classList.toggle('hidden',e.target.value!=='ผู้รับเหมา');return}
@@ -2289,6 +2329,9 @@ $('#modalHost').addEventListener('click',e=>{
   if(t.id==='mCancel')return closeModal();
   if(t.id==='nDiscard')return closeModal(true);
   if(t.id==='dayPrev'||t.id==='dayNext'){const iso=shiftIso(cal.day,t.id==='dayNext'?1:-1);if(ymOf(iso)!==cal.ym)calGo(ymOf(iso));showDayModal(iso);return}
+  if(t.closest('label[for="boardInput"]')){boardPickDay=cal.day;return}
+  if(t.dataset.pretry){const f=findPending(t.dataset.pretry);if(f&&f.x.state==='fail')uploadBoardUI(f.date,[f.x.file],[f.x]);return}
+  if(t.dataset.pdrop){const f=findPending(t.dataset.pdrop);if(f&&f.x.state==='fail'){dropPending(f.date,f.x);renderCalendarBg()}return}
   if(t.dataset.bdel){
     if(t.dataset.confirm!=='1'){t.dataset.confirm='1';t.textContent='ยืนยันลบ?';t.classList.add('confirm');setTimeout(()=>{if(t.isConnected){t.dataset.confirm='';t.textContent='ลบ';t.classList.remove('confirm')}},4000);return}
     deleteBoardUI(t.dataset.bdel);return;
@@ -2411,6 +2454,8 @@ window.addEventListener('scroll',e=>{if(comboInput&&e.target!==comboEl)comboPosi
 /* ---------- boot ---------- */
 render();
 initStore();
+// ช่องทางให้ชุดทดสอบ (mock.js) แตะสถานะภายใน · หน้าใช้จริงไม่มี window.MOCK จึงไม่เปิด
+if(window.MOCK)window.__wo={showDayModal,renderCalendarBg,refresh,loadBoard,boardUp,boardQ,boardPending,get boardPickDay(){return boardPickDay},get cal(){return cal},get ws(){return ws}};
 })();
 </script>
 </body>
