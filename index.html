@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="73acacb935";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="2cd3c47a15";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -518,7 +518,7 @@ body.drawer-over .drawer{z-index:45}body.drawer-over .scrim{z-index:44}
 .kpi b{display:block;font-size:46px;line-height:1.1;font-variant-numeric:tabular-nums}
 .kpi span{font-size:17px}
 .kpi.tot b{font-size:136px;line-height:.95;font-weight:700;letter-spacing:-3px}.kpi.tot span{font-size:24px}
-.ovk{display:grid;gap:14px}.ovk .kpi{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+.ovk{display:grid;gap:26px}.ovk .kpi{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
 .ovk .ic{width:34px;height:34px;grid-row:1/3}.ovk .kpi span{color:var(--nav-muted)}
 .donut{position:relative;width:236px;height:236px}.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
 .donut circle{fill:none;stroke-width:15}.donut .d0{stroke:#D9822B}.donut .d1{stroke:#5B9BE6}
@@ -537,6 +537,7 @@ body.drawer-over .drawer{z-index:45}body.drawer-over .scrim{z-index:44}
 .mlab{display:flex;gap:8px;margin-top:6px}.mlab span{flex:1;min-width:0;text-align:center;font-size:14.5px;white-space:nowrap}
 .dtop{display:grid;gap:13px}.dtop>div{display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:16.5px;line-height:1.35}.dtop b{font-size:19px;font-variant-numeric:tabular-nums}
 .dtop i{grid-column:1/3;height:14px;border-radius:0 4px 4px 0;background:#A9C4E6}.dtop>div:first-child i{background:var(--accent)}
+.srch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.srch h3{margin:0}.srch h3 span{display:none}.srch select{font:inherit;font-size:16px;color:var(--text);background:#fff;border:1px solid var(--line-strong);border-radius:4px;padding:5px 8px;margin:-6px 0;flex:none}
 /* สไลด์ 3 หมวด */
 .cgrid{display:grid;gap:12px}.cgrid+.cgrid{margin-top:12px}
 .cgrid.big{grid-template-columns:1.25fr 1fr 1fr}.cgrid.big .ccard:first-child{grid-row:1/3}
@@ -572,8 +573,8 @@ body.drawer-over .drawer{z-index:45}body.drawer-over .scrim{z-index:44}
 .rdb{padding:22px 28px}.rdg{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px}.rdg section{min-width:0}.repd h3{font-size:19px;margin:0 0 10px;color:var(--nav)}.rdg .dtop,.rwc{margin-bottom:22px}.rdp{margin:-6px 0 6px}
 .rpl{display:grid;gap:4px;margin-bottom:10px}.rpl button{font:inherit;color:var(--text);text-align:left;background:none;border:0;border-radius:4px;padding:5px 8px;margin:0 -8px;display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:end;cursor:pointer;line-height:1.35}
 .rpl button:hover{background:var(--surface-2)}.rpl button.on{background:var(--accent-soft)}.rpl small{color:var(--muted);font-size:14px;margin-left:10px}.rpl b{font-size:20px;font-variant-numeric:tabular-nums}
-.rpl i{grid-column:1/3;height:16px;border-radius:0 4px 4px 0;background:#A9C4E6}.rpl:not(:has(.on)) button:first-child i,.rpl button.on i{background:var(--accent)}.repd .mcols:has(.on) .mcol.hi:not(.on) i{background:#A9C4E6}.repd .mcols .mcol.on i{background:var(--accent)}.rdh .btn{color:var(--text)}
-.modal .repd .mcols{height:270px}.repd .mlab{margin-bottom:22px}.repd button.mcol{font:inherit;color:var(--text);background:none;border:0;padding:0;cursor:pointer}.repd button.mcol:disabled{cursor:default}.repd button.mcol:hover:enabled i{background:#5F8FCB}.repd .mcol.on b{color:var(--accent);text-decoration:underline}
+.rpl i{grid-column:1/3;height:16px;border-radius:0 4px 4px 0;background:#A9C4E6}.rpl:not(:has(.on)) button:first-child i,.rpl button.on i{background:var(--accent)}:is(.repd,.src) .mcols:has(.on) .mcol.hi:not(.on) i{background:#A9C4E6}:is(.repd,.src) .mcols .mcol.on i{background:var(--accent)}.rdh .btn{color:var(--text)}
+.modal .repd .mcols{height:270px}.repd .mlab{margin-bottom:22px}:is(.repd,.src) button.mcol{font:inherit;color:var(--text);background:none;border:0;padding:0;cursor:pointer}:is(.repd,.src) button.mcol:disabled{cursor:default}:is(.repd,.src) button.mcol:hover:enabled i{background:#5F8FCB}:is(.repd,.src) .mcol.on b{color:var(--accent);text-decoration:underline}
 .rwc{display:flex;gap:10px}.rwc div{flex:1;background:var(--accent-soft);border-radius:6px;padding:10px 14px}.rwc .no{background:var(--surface-2)}.rwc b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
 .rdc{display:flex;align-items:center;gap:12px;margin-bottom:10px}.rdc h3{flex:1;min-width:0;margin:0}.rdc b{white-space:nowrap;font-size:18px}
 .rdl{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
@@ -626,7 +627,7 @@ body.presenting .presbar{display:flex;position:fixed;right:18px;bottom:14px;gap:
   #printArea .slide.dark{padding:26px 30px;border-radius:8px}
   #printArea .slide h2{border:0;padding:0;margin:0;font-size:28px}
   #printArea .src h3{border:0;padding:0}
-  #printArea .presbar{display:none}
+  #printArea :is(.presbar,.srch select){display:none}#printArea .srch h3 span{display:inline;font-weight:500}
 }
 </style>
 </head>
@@ -1576,7 +1577,7 @@ function showDeptStatsModal(){
 /* ---------- v65 สรุปผู้บริหาร: แยกหมวดงานจากคำในหัวข้อ แสดงเป็นสไลด์ ----------
    กติกาอยู่ใน settings.cats[พื้นที่งาน] (โยธา/เฉพาะกิจ คนละชุด ⚙ แก้ได้) "ชื่อหมวด (หน่วยนับ): คำค้น, คำค้น, -คำที่ไม่นับ"
    ดูเฉพาะหัวข้องาน เข้าหมวดเองทุกครั้งที่เปิดหน้า · ใบหนึ่งอยู่หมวดเดียว ยอดทุกหมวดจึงรวมกันเท่ายอดทั้งหมด · ใบยกเลิกไม่นับ */
-const rep={y:'',m:'',i:0},repMemo={},REP_NONE='งานอื่น ๆ';
+const rep={y:'',m:'',i:0,dm:''},repMemo={},REP_NONE='งานอื่น ๆ';
 function catNorm(s){return String(s||'').normalize('NFC').replace(/\u0E4D([\u0E48-\u0E4B]?)\u0E32/g,'$1\u0E33').toLowerCase().replace(/\s+/g,'')}
 function parseCat(line){
   const m=String(line).match(/^([^:]+):(.+)$/);if(!m)return null;
@@ -1645,7 +1646,10 @@ const REP_IC=[['ห้องน้ำ|สุขภัณฑ์','M6 3h5v8H6zM4 1
 const svgIc=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 function catIc(name){return svgIc((REP_IC.find(x=>x[0].test(String(name).normalize('NFC')))||[0,'M6 4h12v17H6zM9 2h6v4H9zM9 11h6M9 15h6'])[1])}
 function repDepts(list,n){const dp={};list.forEach(it=>{const k=deptFull(it.dept)||'ไม่ระบุแผนก';dp[k]=(dp[k]||0)+1});return Object.entries(dp).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'th')).slice(0,n)}
-function repSource(d){return Object.assign(repMonths(d.list),{depts:repDepts(d.list,6)})}
+function repSource(d){ // rep.dm = เดือนที่เลือกดูเฉพาะช่อง "แผนกที่ขอมากที่สุด" (ว่าง = ทั้งหมด) เดือนที่ไม่มีในช่วงนี้แล้วกลับเป็นทั้งหมด
+  const m=repMonths(d.list);if(!m.ms.some(x=>x[0]===rep.dm&&x[1]))rep.dm='';
+  return Object.assign(m,{depts:repDepts(rep.dm?d.list.filter(it=>String(it.received||'').startsWith(rep.dm)):d.list,6)});
+}
 // สไลด์ 5: งานแต่ละประเภทเกิดเดือนไหน · สีเข้มเทียบกันในแถวเดียวกัน จึงเห็นช่วงของหมวดเล็กได้ด้วย
 function repHeat(d,s){
   const M=TH_MONTH,rows=d.cats.map(c=>{const by={};c.items.forEach(it=>{const k=String(it.received||'').slice(0,7);by[k]=(by[k]||0)+1});const v=s.ms.map(x=>by[x[0]]||0),mx=Math.max(...v);return {c,v,mx,pk:s.ms.filter((x,i)=>mx&&v[i]===mx).map(x=>M[+x[0].slice(5)-1])}});
@@ -1658,17 +1662,17 @@ function repSlides(){
   const k=i=>`style="--k:${i}"`,card=(c,i)=>`<button class="ccard ${c.none?'none':''}" ${k(i)} data-repcat="${esc(c.name)}" title="กดดูรายละเอียด">${catIc(c.name)}<span class="cv">${num(c.items.length)} <small>ใบงาน</small></span><span class="cn">${esc(c.name)}</span>${i===0?`<span class="cs">${pn(c.items.length,n)} ของงานทั้งหมด</span>`:''}${c.unit?`<span class="cq">${esc(repQty(c))}</span>`:''}</button>`;
   const nb=d.cats.length>=8?5:0,rest=d.cats.slice(nb),r=rest.length,col=r<=6?Math.max(r,3):r<=8?4:r<=10?5:r<=12?6:7;
   const s=repSource(d),mx=Math.max(1,...s.ms.map(x=>x[1])),hi=s.ms.find(x=>x[1]===mx),dm=s.depts[0][1],ml=x=>TH_MONTH_FULL[+x.slice(5)-1],showM=s.ms.length>1;
-  const over=d.list.filter(isOverdue).length,dp=d.done/n*100,top3=real.slice(0,3),sum3=top3.reduce((a,c)=>a+c.items.length,0);
+  const dp=d.done/n*100,top3=real.slice(0,3),sum3=top3.reduce((a,c)=>a+c.items.length,0);
   return [
     {dark:1,h:`${head('สรุปใบงาน')}
      <div class="ov"><div class="kpi tot"><b>${num(n)}</b><span>ใบงานทั้งหมด</span></div>
      <div class="donut" role="img" aria-label="เสร็จแล้ว ${pn(d.done,n)}"><svg viewBox="0 0 120 120"><circle class="d0" cx="60" cy="60" r="50"/><circle class="d1" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="${dp} 100" ${d.done?'':'style="display:none"'}/></svg><div><b>${pn(d.done,n)}</b><span>เสร็จแล้ว</span></div></div>
-     <div class="ovk"><div class="kpi" style="--k:2"><svg class="ic" viewBox="0 0 24 24" style="color:#5B9BE6"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM8 12.500l3 3 5-6"/></svg><b>${num(d.done)}</b><span>เสร็จแล้ว</span></div><div class="kpi" style="--k:4"><svg class="ic" viewBox="0 0 24 24" style="color:#D9822B"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 7v5l3.500 2"/></svg><b>${num(n-d.done)}</b><span>ยังไม่เสร็จ</span></div><div class="kpi" style="--k:6"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.1"/></svg><b>${num(over)}</b><span>เกินกำหนด</span></div></div></div>
+     <div class="ovk"><div class="kpi" style="--k:2"><svg class="ic" viewBox="0 0 24 24" style="color:#5B9BE6"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM8 12.500l3 3 5-6"/></svg><b>${num(d.done)}</b><span>เสร็จแล้ว</span></div><div class="kpi" style="--k:4"><svg class="ic" viewBox="0 0 24 24" style="color:#D9822B"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 7v5l3.500 2"/></svg><b>${num(n-d.done)}</b><span>ยังไม่เสร็จ</span></div></div></div>
      ${top3.length?`<div class="podium">${top3.map((c,i)=>`<button class="pod" ${k(8+i*2)} data-repcat="${esc(c.name)}" title="กดดูรายละเอียด">${catIc(c.name)}<span><small>มากเป็นอันดับ ${i+1}</small>${esc(c.name)}</span><b>${num(c.items.length)}</b></button>`).join('')}</div>`:''}
      <div class="foot">ข้อมูล ณ ${fmtD(todayISO())}${d.cancel?` · ไม่รวมใบที่ยกเลิก ${d.cancel} ใบ`:''}</div>`},
     {h:`${head('งานมาจากไหน',showM?`เดือน${esc(ml(hi[0]))} งานเข้ามากที่สุด <b>${num(mx)} ใบ</b>`:'')}
-     <div class="src ${showM?'':'one'}">${showM?`<div><h3>ใบงานที่รับเข้าแต่ละเดือน${s.cutoff?' (12 เดือนล่าสุด)':''}</h3><div class="mcols">${s.ms.map(x=>`<div class="mcol ${x[1]===mx?'hi':''}" title="${ml(x[0])} ${+x[0].slice(0,4)+543}: ${x[1]} ใบ"><b>${x[1]}</b><i style="height:${x[1]/mx*88}%"></i></div>`).join('')}</div><div class="mlab">${s.ms.map(x=>`<span>${TH_MONTH[+x[0].slice(5)-1]}</span>`).join('')}</div></div>`:''}
-     <div><h3>แผนกที่ขอมากที่สุด</h3><div class="dtop">${s.depts.map((x,i)=>`<div ${k(i*2)}><span>${esc(x[0])}</span><b>${num(x[1])}</b><i style="width:${x[1]/dm*100}%"></i></div>`).join('')}</div></div></div>`},
+     <div class="src ${showM?'':'one'}">${showM?`<div><h3>ใบงานที่รับเข้าแต่ละเดือน${s.cutoff?' (12 เดือนล่าสุด)':''}</h3><div class="mcols">${s.ms.map(x=>`<button class="mcol ${x[1]===mx?'hi':''} ${rep.dm===x[0]?'on':''}" data-srcmonth="${x[0]}" ${x[1]?'':'disabled'} title="${ml(x[0])} ${+x[0].slice(0,4)+543}: ${x[1]} ใบ · กดดูแผนกที่ขอในเดือนนี้"><b>${x[1]}</b><i style="height:${x[1]/mx*88}%"></i></button>`).join('')}</div><div class="mlab">${s.ms.map(x=>`<span>${TH_MONTH[+x[0].slice(5)-1]}</span>`).join('')}</div></div>`:''}
+     <div><div class="srch"><h3>แผนกที่ขอมากที่สุด${rep.dm?` <span>${esc(ml(rep.dm))} ${+rep.dm.slice(0,4)+543}</span>`:''}</h3>${showM?`<select id="repDM" aria-label="เลือกเดือนของแผนกที่ขอมากที่สุด"><option value="">ทั้งหมด</option>${s.ms.filter(x=>x[1]).map(x=>`<option value="${x[0]}" ${x[0]===rep.dm?'selected':''}>${ml(x[0])} ${+x[0].slice(0,4)+543}</option>`).join('')}</select>`:''}</div><div class="dtop">${s.depts.map((x,i)=>`<div ${k(i*2)}><span>${esc(x[0])}</span><b>${num(x[1])}</b><i style="width:${x[1]/dm*100}%"></i></div>`).join('')}</div></div></div>`},
     {h:`${head('งานอะไรมากที่สุด',top3.length===3&&real.length>3?`3 หมวดแรกรวมกัน <b>${pn(sum3,n)}</b> ของงานทั้งหมด`:'')}
      ${nb?`<div class="cgrid big">${d.cats.slice(0,nb).map(card).join('')}</div>`:''}<div class="cgrid" style="grid-template-columns:repeat(${col},minmax(0,1fr))">${rest.map((c,i)=>card(c,i+nb)).join('')}</div>`},
     {h:`${head('ทำเสร็จไปแค่ไหนแล้ว',`แถบสีน้ำเงินคือสัดส่วนที่เสร็จแล้วของแต่ละหมวด`)}
@@ -1738,11 +1742,12 @@ $('#modalHost').addEventListener('click',e=>{
 $('#main').addEventListener('click',e=>{
   if(page!=='report')return;const t=e.target.closest('button,tr[data-repcat]');if(!t)return;
   if(t.dataset.repcat!==undefined)showRepCat(t.dataset.repcat);
+  else if(t.dataset.srcmonth){rep.dm=rep.dm===t.dataset.srcmonth?'':t.dataset.srcmonth;renderMain()}
   else if(t.id==='repPlay')repPlay();else if(t.id==='repPrint')repPrint();else if(t.id==='repExit')repStop();
   else if(t.id==='repPrev')repGo(-1);else if(t.id==='repNext')repGo(1);
   else if(t.id==='repEdit'){showSettingsModal();const c=$('#sCats_'+ws);c.scrollIntoView({block:'center'});c.focus()}
 });
-$('#main').addEventListener('change',e=>{if(e.target.id==='repY'){rep.y=e.target.value;if(!rep.y)rep.m='';renderMain()}else if(e.target.id==='repM'){rep.m=e.target.value;renderMain()}});
+$('#main').addEventListener('change',e=>{if(e.target.id==='repY'){rep.y=e.target.value;if(!rep.y)rep.m='';renderMain()}else if(e.target.id==='repM'){rep.m=e.target.value;renderMain()}else if(e.target.id==='repDM'){rep.dm=e.target.value;renderMain()}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)repStop()});
 document.addEventListener('keydown',e=>{
   if(!presenting()||$('#modal')||openId)return;
