@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="465f7af1fd";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="eafd4ebda3";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -663,6 +663,84 @@ body.presenting .presbar{display:flex;position:fixed;right:18px;bottom:14px;gap:
   #printArea .src h3{border:0;padding:0}
   #printArea :is(.presbar,.srch select){display:none}#printArea .srch h3 span{display:inline;font-weight:500}
 }
+
+/* ================= v72 โครงหน้าจอแบบระบบองค์กร ================= */
+.pagehd{display:none}
+.top .lbl{display:none}
+.grid label,.login label{font-size:13px;color:#46525F;font-weight:500}
+.grid input,.grid select,.grid textarea{border-radius:5px;min-height:38px;padding:7px 11px}
+.grid select,.dhead select.status,.kstatus{appearance:none;-webkit-appearance:none;padding-right:30px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235F6B7A' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center}
+:is(.grid,.field,.login) :is(input,select,textarea):focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,90,166,.16)}
+.grid :is(input,select,textarea):disabled{background-color:var(--surface-2);color:var(--muted)}
+.btn{border-radius:5px;transition:background-color .12s,border-color .12s}
+.sect h3{font-size:15px;color:var(--navy);margin:0 0 12px;padding:0;border:0}
+.modal .box{border-radius:10px;padding:24px 26px}
+.modal h2{font-size:19px;color:var(--navy);margin-bottom:16px}
+.utable th,.utable td{border:0;border-bottom:1px solid var(--hair);padding:9px 10px}
+.utable th{background:var(--surface);color:var(--navy);border-bottom:2px solid var(--navy);font-weight:600}
+.calhead{padding:14px 16px}.calhead h2{font-size:19px;color:var(--navy)}
+.calwd{background:var(--surface);color:var(--navy);border-bottom:2px solid var(--navy);padding:9px 4px}
+.cday{border-color:var(--hair)}
+/* แผงใบงาน: พื้นเทาอ่อน แต่ละหมวดเป็นแผ่นขาว */
+.dhead{padding:16px 22px 14px}.dhead .title{font-size:21px;color:var(--navy)}
+.dbody{background:var(--bg);gap:12px;padding:14px 16px 28px}
+.dbody>.sect{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 18px}
+/* ใบงานใหม่: หัวกับปุ่มอยู่กับที่ */
+.modal .box.newf{padding:0 26px}
+.newf>h2{position:sticky;top:0;z-index:2;background:var(--surface);margin:0 -26px 18px;padding:18px 26px 14px;border-bottom:1px solid var(--line)}
+.newf>.actions{position:sticky;bottom:0;z-index:2;background:var(--surface);margin:18px -26px 0;padding:14px 26px;border-top:1px solid var(--line)}
+.newf label.btn{min-height:38px;border-style:dashed;justify-content:center;color:var(--accent)}
+/* หน้าเข้าสู่ระบบ */
+.lbrand{display:none}
+.login .box{border-radius:10px;padding:32px 30px}.login h2{font-size:20px;color:var(--navy)}
+.login input{min-height:44px;border-radius:5px}.login .btn{min-height:46px;font-weight:600}
+@media (min-width:861px){
+  .login{grid-template-columns:minmax(0,1fr) minmax(480px,1fr);padding:0;place-items:stretch;background:var(--surface)}
+  .lbrand{display:flex;flex-direction:column;justify-content:center;padding:0 9%;color:#FFFFFF;background-color:var(--nav);background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:40px 40px}
+  .lbrand img{height:76px;align-self:flex-start;margin-bottom:34px}
+  .lbrand h1{margin:0;font-size:44px;line-height:1.25;font-weight:700}.lbrand p{margin:8px 0 0;font-size:20px;color:var(--nav-muted)}
+  .login .box{place-self:center;width:400px;border:0;box-shadow:none;padding:0}
+  .login .box .logoLogin{display:none}.login h2{display:none}.login .sub{font-size:26px;font-weight:700;color:var(--navy)}.login .head{margin-bottom:28px}.login .f{margin-bottom:18px}
+}
+/* จอคอม: เมนูด้านซ้าย */
+@media screen and (min-width:1180px){
+  body{padding-left:236px}
+  body.presenting{padding-left:0}
+  .top{position:fixed;inset:0 auto 0 0;width:236px;flex-direction:column;align-items:stretch;gap:0;padding:20px 14px 14px;overflow-y:auto;box-shadow:none}
+  .top .brand{flex-direction:column;align-items:stretch;gap:16px}
+  .top .brand .mark{display:none}
+  .top .logoTop{display:block;height:46px;align-self:flex-start;margin-left:4px}
+  .logoSide{display:none}
+  .top .wsSel{width:100%;font-size:15.5px;padding:9px 30px 9px 12px;border-color:rgba(255,255,255,.28);border-radius:6px}
+  .top #btnNew{order:1;justify-content:center;margin:12px 0 20px;padding:11px 12px;font-weight:600;border-radius:6px}
+  .top .seg.nav{order:2;display:flex;flex-direction:column;gap:3px;align-self:auto}
+  .top .seg.nav button{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;font-size:15px;border-radius:6px;box-shadow:none;color:#C9D4E3}
+  .top .seg.nav button::before{content:"";width:19px;height:19px;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+  .top .seg.nav button:hover{background:rgba(255,255,255,.07)}
+  .top .seg.nav button.on{background:rgba(255,255,255,.14);color:#FFFFFF;box-shadow:inset 3px 0 0 #FFFFFF}
+  [data-page=active]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5h10v15H5V9M9 5v4H5M9 5 5 9M9 13h6M9 16.500h6'/%3E%3C/svg%3E")}[data-page=archive]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v4H3zM5 9v11h14V9M10 13h4'/%3E%3C/svg%3E")}[data-page=all]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6h12M8 12h12M8 18h12M4 6h.010M4 12h.010M4 18h.010'/%3E%3C/svg%3E")}[data-page=calendar]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7'/%3E%3C/svg%3E")}[data-page=report]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h16M7 20v-7M12 20V5M17 20v-10'/%3E%3C/svg%3E")}
+  .top .spacer{order:3;min-height:20px}
+  .top .sync{order:4;padding:0 12px 10px;white-space:normal}.top .sync span{display:inline}
+  .top #btnSettings{order:5;width:auto;height:auto;justify-content:flex-start;gap:12px;padding:10px 12px;border-color:transparent;font-size:15px;color:#C9D4E3}
+  .top #btnSettings .bi{width:19px;height:19px}.top .lbl{display:inline}
+  .top #btnUser{order:6;margin-top:8px;padding:10px 12px;border-radius:6px}
+  .wrap{max-width:1460px;padding:24px 28px 60px}
+  .pagehd{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+  .pagehd h1{margin:0;font-size:26px;line-height:1.3;font-weight:700;color:var(--navy)}.pagehd span{font-size:15px;color:var(--muted)}
+  body.presenting .pagehd{display:none}
+}
+/* หัวตารางค้างตอนเลื่อน */
+@media screen and (min-width:1366px){
+  #main>.tablewrap{overflow:visible}
+  #main>.tablewrap>table>thead th{position:sticky;top:0;z-index:3}
+  #main>.tablewrap>table>thead th:first-child{border-top-left-radius:var(--radius)}#main>.tablewrap>table>thead th:last-child{border-top-right-radius:var(--radius)}
+}
+@media (max-width:760px){
+  #btnNew .bi{width:12px;height:12px}#btnNew{gap:4px}
+  .modal .box{padding:16px 14px}.modal .box.newf{padding:0 14px}
+  .newf>h2{margin:0 -14px 14px;padding:14px}.newf>.actions{margin:14px -14px 0;padding:12px 14px}
+  .dhead{padding:12px 14px 10px}.dhead .title{font-size:18px}.dbody{padding:10px 10px 28px}.dbody>.sect{padding:14px}
+}
 </style>
 </head>
 <body>
@@ -685,11 +763,12 @@ body.presenting .presbar{display:flex;position:fixed;right:18px;bottom:14px;gap:
   <div class="spacer"></div>
   <div class="sync" id="sync"><i></i><span>กำลังเชื่อมต่อ…</span></div>
   <button class="userchip hidden" id="btnUser" title="บัญชีผู้ใช้ / เปลี่ยนรหัสผ่าน / ออกจากระบบ"><i class="dot" id="syncDot"></i><span id="userName"></span><span class="role" id="userRole"></span></button>
-  <button class="btn icon" id="btnSettings" title="ตั้งค่า" aria-label="ตั้งค่า">⚙</button>
-  <button class="btn primary" id="btnNew">＋ ใบงานใหม่</button>
+  <button class="btn icon" id="btnSettings" title="ตั้งค่า" aria-label="ตั้งค่า"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M8 14.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5"/></svg><span class="lbl">ตั้งค่า</span></button>
+  <button class="btn primary" id="btnNew"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ใบงานใหม่</button>
 </div>
 
 <div class="wrap">
+  <header class="pagehd"><h1 id="pgTitle"></h1><span id="pgWs"></span></header>
   <div class="banner hidden" id="banner">
     <span>ตอนนี้มี <b>ข้อมูลตัวอย่าง</b> อยู่ในชีท เพื่อให้เห็นหน้าตาระบบ เมื่อเริ่มใช้จริงกดลบได้เลย</span>
     <button class="btn sm" id="btnClearExamples">ลบข้อมูลตัวอย่างทั้งหมด</button>
@@ -738,6 +817,7 @@ body.presenting .presbar{display:flex;position:fixed;right:18px;bottom:14px;gap:
 <input type="file" id="boardInput" accept="image/*" multiple hidden>
 <div id="lbHost"></div>
 <div class="login hidden" id="login">
+  <div class="lbrand"><img class="logoLogin" data-logo alt="ไวไว"><h1>ระบบใบงาน</h1><p>งานแผนกโยธาและเฉพาะกิจ</p></div>
   <form class="box" id="loginForm" autocomplete="on">
     <div class="head"><img class="logoLogin" data-logo alt="ไวไว"><div><h2>งานแผนกโยธาและเฉพาะกิจ</h2><div class="sub">เข้าสู่ระบบเพื่อใช้งาน</div></div></div>
     <div class="f"><label>ชื่อผู้ใช้</label><input id="lUser" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required></div>
@@ -1807,7 +1887,8 @@ function renderFilters(){
   $('#viewSeg').classList.toggle('hidden',arch||allp);
   $('#fStatusWrap').classList.toggle('hidden',arch);
   // มือถือใช้ชื่อสั้น (3 ปุ่มไม่พอที่ 320–360 px) · ชื่อเต็มเก็บใน data-full
-  $$('#pageSeg button').forEach(b=>{b.classList.toggle('on',b.dataset.page===page);if(!b.dataset.full)b.dataset.full=b.textContent;const t=NAV_MQ.matches?b.dataset.short:b.dataset.full;if(b.textContent!==t)b.textContent=t;b.title=b.dataset.full});
+  $$('#pageSeg button').forEach(b=>{b.classList.toggle('on',b.dataset.page===page);if(!b.dataset.full)b.dataset.full=b.textContent;const t=NAV_MQ.matches?b.dataset.short:b.dataset.full;if(b.textContent!==t)b.textContent=t;b.title=b.dataset.full;if(b.dataset.page===page)$('#pgTitle').textContent=b.dataset.full});
+  $('#pgWs').textContent=WORKSPACES[ws].name;
   const sortOpts=allp?[['no','เรียงตามเลขที่ ล่าสุดก่อน'],['received','วันรับเรื่อง ล่าสุดก่อน'],['receivedAsc','วันรับเรื่อง เก่าสุดก่อน'],['dept','เรียงตามแผนก'],['updated','แก้ไขล่าสุดก่อน']]:arch?[['signed','เซ็นรับล่าสุดก่อน'],['received','วันรับเรื่อง ล่าสุดก่อน'],['receivedAsc','วันรับเรื่อง เก่าสุดก่อน'],['dept','เรียงตามแผนก'],['no','เรียงตามเลขที่']]:[['no','เรียงตามเลขที่ ล่าสุดก่อน'],['due','เรียงตามกำหนดเสร็จ'],['received','วันรับเรื่อง ล่าสุดก่อน'],['receivedAsc','วันรับเรื่อง เก่าสุดก่อน'],['priority','เรียงตามความสำคัญ'],['updated','แก้ไขล่าสุดก่อน']];
   if(!sortOpts.some(o=>o[0]===filters.sort))filters.sort=sortOpts[0][0];
   const sh=sortOpts.map(o=>`<option value="${o[0]}" ${o[0]===filters.sort?'selected':''}>${o[1]}</option>`).join('');
@@ -2171,7 +2252,7 @@ function showNewModal(){
   newItemId=newId(); // กดสร้างซ้ำหลังเน็ตหลุดใช้ id เดิม เซิร์ฟเวอร์จะไม่สร้างใบซ้ำ
   const t=todayISO();const sf=simpleForm();
   const optS=(list)=>list.map(x=>`<option>${esc(x)}</option>`).join('');
-  $('#modalHost').innerHTML=`<div class="modal" id="modal"><div class="box">
+  $('#modalHost').innerHTML=`<div class="modal" id="modal"><div class="box newf">
     <h2>ใบงานใหม่ · ${esc(WORKSPACES[ws].name)}</h2>
     <div class="grid">
       <div class="f"><label>เลขที่ใบงาน</label><input class="mono" id="nNo" maxlength="${MAX.no}" placeholder="เว้นว่าง = ระบบออกเลขให้ (${esc(WORKSPACES[ws].noPrefix||WORKSPACES[ws].prefix)}${String(beYear()).slice(-2)}/${todayISO().slice(5,7)}/…)"></div>
