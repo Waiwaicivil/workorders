@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="6c5442215b";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="70f6dade1c";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
 <style>
 /* ---------- โทนสีระบบภายในองค์กร (light only) ---------- */
 :root{
-  --bg:#F2F4F7; --surface:#FFFFFF; --surface-2:#F5F7FA; --surface-3:#E4E8EE;
+  --bg:#F4F6F9; --surface:#FFFFFF; --surface-2:#F5F7FA; --surface-3:#E4E8EE;
   --line:#D6DCE4; --line-strong:#B9C2CE;
   --text:#000000; --muted:#5F6B7A; --faint:#8C97A5;
   --nav:#1E3553; --nav-text:#FFFFFF; --nav-muted:#B7C4D6;
@@ -33,7 +33,7 @@
   --s-red-bg:#FBE4E2; --s-red-fg:#A32D25;
   --s-mute-bg:#EFEFEF; --s-mute-fg:#7A7A7A;
   --shadow:0 8px 24px rgba(20,35,50,.14);
-  --radius:4px;
+  --radius:6px; --navy:#1E3553; --hair:#E6EAF0;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -44,6 +44,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 a{color:var(--accent)}
+.bi{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
 
 /* ---------- top bar ---------- */
 .top{position:sticky;top:0;z-index:20;background:var(--nav);color:var(--nav-text);display:flex;align-items:center;gap:14px;padding:9px 20px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
@@ -88,16 +89,26 @@ a{color:var(--accent)}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column;gap:2px;cursor:pointer;text-align:left}
 .tile:hover{border-color:var(--line-strong)}
 .tile.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.tile .k{font-size:15px;color:var(--text);font-weight:600}
-.tile .v{font-size:24px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--text)}
+.tile .k{font-size:14.5px;color:var(--muted);font-weight:500}
+.tile .v{font-size:30px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--navy)}
 .tile .v.warn{color:var(--s-red-fg)}
 .tile .v.soon{color:var(--s-amber-fg)}
 .tile .n{font-size:14px;color:var(--text)}
+/* จอคอม: การ์ดสรุปรวมเป็นแผงเดียว คั่นด้วยเส้นบาง */
+@media (min-width:761px){
+  .summary{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .summary .tile{border:0;border-radius:0;background:transparent;padding:15px 20px 16px;gap:4px;min-width:0}
+  .summary .tile+.tile{border-left:1px solid var(--hair)}
+  .summary button.tile:hover{background:var(--surface-2)}
+  .summary .tile.active{background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent)}
+  .summary .tile:focus-visible{outline-offset:-3px}
+}
 
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .toolbar .grow{flex:1;min-width:180px}
 .field{position:relative}
-.field input,.field select{width:100%;border:1px solid var(--line-strong);background:var(--surface);border-radius:4px;padding:7px 10px;min-height:34px}
+.field input,.field select{width:100%;border:1px solid var(--line-strong);background:var(--surface);border-radius:5px;padding:7px 10px;min-height:36px}
+.field select{appearance:none;-webkit-appearance:none;padding-right:30px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235F6B7A' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center}
 .field input::placeholder{color:var(--faint)}
 .seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:4px;overflow:hidden;background:var(--surface)}
 .seg button{border:0;background:transparent;padding:6px 12px;font-weight:500;color:var(--muted)}
@@ -105,16 +116,27 @@ a{color:var(--accent)}
 .wsSel{background:transparent;color:var(--nav-text);border:1px solid rgba(255,255,255,.4);border-radius:4px;padding:5px 30px 5px 10px;font-size:16.5px;font-weight:600;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
 .wsSel:hover{background-color:rgba(255,255,255,.1)}
 .wsSel option{color:#000;background:#fff;font-size:14px}
-.seg.nav{border-color:rgba(255,255,255,.4);background:transparent}
-.seg.nav button{color:var(--nav-muted);white-space:nowrap}
-.seg.nav button.on{background:#FFFFFF;color:var(--nav)}
+/* เมนูหน้า: ตัวหนังสือ + เส้นใต้ แทนกล่อง */
+.seg.nav{border:0;border-radius:0;background:transparent;overflow:visible;align-self:stretch}
+.seg.nav button{color:var(--nav-muted);white-space:nowrap;padding:6px 14px;box-shadow:inset 0 -3px 0 transparent}
+.seg.nav button:hover{color:#FFFFFF}
+.seg.nav button.on{background:transparent;color:#FFFFFF;font-weight:600;box-shadow:inset 0 -3px 0 #FFFFFF}
+.seg.nav button:focus-visible{outline-color:#FFFFFF;outline-offset:-2px}
 .signbox{display:inline-flex;align-items:center;gap:6px;font-weight:500;border:1px solid var(--line-strong);border-radius:4px;padding:4px 9px;background:var(--surface);cursor:pointer}
 .signbox input{width:16px;height:16px;margin:0;accent-color:var(--s-green-fg)}
 .signbox.on{background:var(--s-green-bg);border-color:var(--s-green-fg);color:var(--s-green-fg)}
-.count{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.count{font-size:13px;color:var(--muted);white-space:nowrap}
+/* จอคอม: แถวแรก = มุมมอง ค้นหา สถานะ เรียง · แถวสอง = ช่วงเวลา แผนก ผู้ดำเนินการ + ปุ่ม */
+@media (min-width:1100px){
+  .wrap>.toolbar .field.grow{flex:1 1 380px}
+  .wrap>.toolbar>*{order:2}.wrap>.toolbar>#viewSeg,.wrap>.toolbar>.grow,.wrap>.toolbar>#fStatusWrap,.wrap>.toolbar>.sortf{order:0}
+  .wrap>.toolbar::after{content:"";order:1;flex:0 0 100%;height:0;margin-top:-8px}
+  .wrap>.toolbar .btn{padding:9px 12px;font-size:13.5px}
+  .wrap>.toolbar>.count{margin-left:auto}
+}
 
 /* ---------- chips ---------- */
-.chip{display:inline-flex;align-items:center;gap:5px;border-radius:3px;padding:1px 8px;font-size:12px;font-weight:500;white-space:nowrap;line-height:1.6;border:1px solid rgba(0,0,0,.06)}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:4px;padding:2px 9px;font-size:12.5px;font-weight:500;white-space:nowrap;line-height:1.6;border:1px solid rgba(0,0,0,.06)}
 .chip.grey{background:var(--s-grey-bg);color:var(--s-grey-fg)}
 .chip.blue{background:var(--s-blue-bg);color:var(--s-blue-fg)}
 .chip.amber{background:var(--s-amber-bg);color:var(--s-amber-fg)}
@@ -137,21 +159,23 @@ a{color:var(--accent)}
 /* ---------- table ---------- */
 .tablewrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:860px}
-th{font-size:13px;font-weight:600;color:var(--text);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line-strong);border-right:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
-th:last-child,td:last-child{border-right:0}
-td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;font-weight:600;color:var(--navy);text-align:left;padding:11px 14px;border-bottom:2px solid var(--navy);background:var(--surface);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle}
 tr:last-child td{border-bottom:0}
 tbody tr{cursor:pointer}
 tbody tr:hover td{background:var(--surface-2)}
 td.no{white-space:nowrap;font-size:13px;color:var(--text);font-weight:500}
-td.title{font-weight:500;min-width:240px;max-width:360px}
-td.title .sub{font-size:13.5px;color:var(--text);font-weight:400;margin-top:1px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+td.title{font-weight:600;min-width:260px;max-width:460px;line-height:1.45}
+td.pg{white-space:nowrap}
+.age{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.age.a30{color:var(--s-amber-fg)}.age.a90{color:var(--s-red-fg)}.age.none{font-weight:400;color:var(--faint)}
+td.title .sub{font-size:13.5px;color:var(--muted);font-weight:400;margin-top:1px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 td.date{white-space:nowrap;font-size:13px}
 .due{display:inline-flex;flex-direction:column;line-height:1.25}
 .due small{font-size:11px;color:var(--faint)}
 .due.over small{color:var(--s-red-fg);font-weight:600}
 .due.soon small{color:var(--s-amber-fg);font-weight:600}
-.bar{width:90px;height:6px;background:var(--surface-3);border-radius:3px;overflow:hidden;display:inline-block;vertical-align:middle}
+.bar{width:72px;height:5px;background:var(--surface-3);border-radius:3px;overflow:hidden;display:inline-block;vertical-align:middle}
 .bar b{display:block;height:100%;background:var(--accent);border-radius:3px}
 .bar.done b{background:var(--s-green-fg)}
 .pct{font-size:13px;color:var(--text);margin-left:8px;font-variant-numeric:tabular-nums}
@@ -296,6 +320,7 @@ textarea{resize:vertical;min-height:90px;line-height:1.5}
   .toolbar .grow{flex:1 1 100%}
   .toolbar .field{flex:1 1 45%;min-width:0!important}
   .toolbar .field select,.toolbar .field input{font-size:13.5px;padding:7px 6px}
+  .toolbar .field select{padding-right:26px}
   .count{flex:1 1 100%;text-align:right}
   /* แถบตัวกรองหน้าหลัก: ช่องกรอง/เลือกเต็มแถวทุกช่อง ให้อ่านข้อความครบ (ครึ่งแถวตัดคำ) · ปุ่ม 📊 กับ CSV แบ่งครึ่ง */
   .wrap>.toolbar .field{flex:1 1 100%}
@@ -306,7 +331,7 @@ textarea{resize:vertical;min-height:90px;line-height:1.5}
   .summary{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
   .tile{padding:10px 12px}
   .tile .k{font-size:13.5px}
-  .tile .v{font-size:22px}
+  .tile .v{font-size:24px}
   .banner{font-size:12.5px}
   .modal{padding:8px}
   .modal .box{padding:16px 14px}
@@ -684,11 +709,11 @@ body.presenting .presbar{display:flex;position:fixed;right:18px;bottom:14px;gap:
     <div class="field"><select id="fMonth"><option value="">ทุกเดือนที่รับเรื่อง</option></select></div>
     <div class="field" style="min-width:230px"><input id="fDept" data-combo="depts" placeholder="แผนก: พิมพ์รหัสหรือชื่อเพื่อค้นหา" autocomplete="off"></div>
     <div class="field" style="min-width:210px"><input id="fExec" data-combo="execs" placeholder="ผู้ดำเนินการ: พิมพ์เพื่อค้นหา" autocomplete="off"></div>
-    <button class="btn sm" id="btnExecStats" title="สรุปจำนวนงานของแต่ละผู้ดำเนินการ">📊 ผู้ดำเนินการ</button>
+    <button class="btn sm" id="btnExecStats" title="สรุปจำนวนงานของแต่ละผู้ดำเนินการ"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></svg> ผู้ดำเนินการ</button>
     <div class="field" id="fStatusWrap"><select id="fStatus">
 </select></div>
-    <div class="field"><select id="fSort"></select></div>
-    <button class="btn sm" id="btnExport" title="ส่งออกรายการที่กรองอยู่เป็นไฟล์ CSV (เปิดด้วย Excel ได้)">⬇ ส่งออก CSV</button>
+    <div class="field sortf"><select id="fSort"></select></div>
+    <button class="btn sm" id="btnExport" title="ส่งออกรายการที่กรองอยู่เป็นไฟล์ CSV (เปิดด้วย Excel ได้)"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg> ส่งออก CSV</button>
     <div class="count" id="count"></div>
   </div>
 
@@ -811,6 +836,13 @@ function isOpen(it){return !it.signed&&it.status!=='cancel'}
 function isPending(it){return it.status==='done'&&!it.signed}
 function isOverdue(it){return !CLOSED.has(it.status)&&!!it.due&&daysUntil(it.due)<0}
 function isSoon(it){if(CLOSED.has(it.status)||!it.due)return false;const d=daysUntil(it.due);return d>=0&&d<=7}
+function isUndone(it){return !it.signed&&!CLOSED.has(it.status)}
+// งานค้างกี่วัน นับจากวันรับเรื่อง (เฉพาะงานที่ยังไม่เสร็จ ไม่รู้วันรับ = null)
+function ageOf(it){if(!isUndone(it)||!/^\d{4}-\d{2}-\d{2}$/.test(String(it.received||'')))return null;const d=daysUntil(it.received);return d==null||isNaN(d)?null:Math.max(0,-d)}
+function ageCls(a){return a>90?'a90':a>30?'a30':''}
+function ageHtml(it){const a=ageOf(it);return a==null?'<span class="age none">—</span>':`<span class="age ${ageCls(a)}">${a?a.toLocaleString()+' วัน':'วันนี้'}</span>`}
+// กำหนดเสร็จ: แสดงเฉพาะใบที่กรอกไว้
+function dueHtml(it){if(!it.due||CLOSED.has(it.status))return '';const dl=dueLabel(it);return `<div class="due ${isOverdue(it)?'over':isSoon(it)?'soon':''}"><small>กำหนด ${fmtD(it.due)}${dl?' · '+esc(dl):''}</small></div>`}
 function newId(){return 'wo_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function beYear(){return new Date().getFullYear()+543}
 function errMsg(e){return String(e&&e.message||e||'')}
@@ -1410,6 +1442,9 @@ function visibleItems(){
   else if(st==='pending')arr=arr.filter(isPending);
   else if(st==='overdue')arr=arr.filter(isOverdue);
   else if(st==='soon')arr=arr.filter(isSoon);
+  else if(st==='undone')arr=arr.filter(isUndone);
+  else if(st==='old30')arr=arr.filter(it=>ageOf(it)>30);
+  else if(st==='old90')arr=arr.filter(it=>ageOf(it)>90);
   else if(st==='progress')arr=arr.filter(it=>it.status==='progress');
   else if(st==='signed')arr=arr.filter(it=>it.signed);
   else if(st==='unsigned')arr=arr.filter(it=>!it.signed);
@@ -1454,10 +1489,10 @@ function renderSummary(){
   if(page==='all'){renderAllSummary();return}
   const all=Object.values(items).filter(it=>!it.signed);
   const tiles=[
-    {k:'open',label:'งานที่ยังเปิดอยู่',v:all.filter(isOpen).length},
+    {k:'undone',label:'ยังไม่เสร็จ',v:all.filter(isUndone).length},
     {k:'progress',label:'กำลังดำเนินการ',v:all.filter(it=>it.status==='progress').length},
-    {k:'overdue',label:'เกินกำหนด',v:all.filter(isOverdue).length,cls:'warn'},
-    {k:'soon',label:'ครบกำหนดใน 7 วัน',v:all.filter(isSoon).length,cls:'soon'},
+    {k:'old30',label:'ค้างเกิน 30 วัน',v:all.filter(it=>ageOf(it)>30).length,cls:'soon'},
+    {k:'old90',label:'ค้างเกิน 90 วัน',v:all.filter(it=>ageOf(it)>90).length,cls:'warn'},
     {k:'pending',label:'เสร็จแล้ว รอเซ็นรับ',v:all.filter(isPending).length},
   ];
   $('#summary').innerHTML=tiles.map(t=>`<button class="tile ${filters.tile===t.k?'active':''}" data-tile="${t.k}"><span class="k">${t.label}</span><span class="v ${t.v&&t.cls?t.cls:''}">${t.v}</span></button>`).join('');
@@ -1685,7 +1720,7 @@ function renderReport(main){
   const html=`<div class="repbar">
     <div class="field"><select id="repY" aria-label="ปี"><option value="">ทุกปี</option>${years.map(y=>`<option value="${y}" ${y===rep.y?'selected':''}>ปี ${+y+543}</option>`).join('')}</select></div>
     <div class="field"><select id="repM" aria-label="เดือน" ${rep.y?'':'disabled'}><option value="">ทั้งปี</option>${TH_MONTH_FULL.map((m,i)=>{const v=String(i+1).padStart(2,'0');return `<option value="${v}" ${v===rep.m?'selected':''}>${m}</option>`}).join('')}</select></div>
-    <button class="btn primary" id="repPlay">▶ นำเสนอเต็มจอ</button><button class="btn" id="repPrint">🖨 พิมพ์ / PDF</button>
+    <button class="btn primary" id="repPlay"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500l12 7.500-12 7.500z"/></svg> นำเสนอเต็มจอ</button><button class="btn" id="repPrint"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></svg> พิมพ์ / PDF</button>
     ${isAdmin()?'<button class="btn" id="repEdit">แก้หมวดงาน</button>':''}
     <span class="readonly-note">${archiveLoadedAt?'กดที่หมวดเพื่อดูว่าอยู่ตรงไหน เกิดช่วงไหน':'กำลังโหลดคลังงาน ตัวเลขยังไม่ครบ…'}</span></div>
     ${s.map((x,i)=>`<section class="slide ${x.dark?'dark':''} ${i===rep.i?'cur':''}">${x.h}</section>`).join('')}
@@ -1779,7 +1814,7 @@ function renderFilters(){
   if(fm.innerHTML!==mh)fm.innerHTML=mh;
   fm.value=filters.month;
   // ตัวเลือกสถานะต่างกันระหว่างหน้างานปัจจุบันกับหน้าใบงานทั้งหมด
-  const stOpts=(allp?[['all','ทุกสถานะ'],['unsigned','ยังไม่เซ็นรับ'],['signed','เซ็นรับแล้ว'],['open','ยังไม่ยกเลิก']]:[['open','งานที่ยังเปิดอยู่'],['pending','เสร็จแล้ว รอเซ็นรับ'],['all','ทุกสถานะ'],['overdue','เกินกำหนด'],['soon','ครบกำหนดใน 7 วัน']]).map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')
+  const stOpts=(allp?[['all','ทุกสถานะ'],['unsigned','ยังไม่เซ็นรับ'],['signed','เซ็นรับแล้ว'],['open','ยังไม่ยกเลิก']]:[['open','งานที่ยังไม่เซ็นรับ'],['undone','ยังไม่เสร็จ'],['old30','ค้างเกิน 30 วัน'],['old90','ค้างเกิน 90 วัน'],['pending','เสร็จแล้ว รอเซ็นรับ'],['all','ทุกสถานะ'],['overdue','เกินกำหนด'],['soon','ครบกำหนดใน 7 วัน']]).map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')
     +`<optgroup label="สถานะ">${STATUSES.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</optgroup>`;
   if($('#fStatus').innerHTML!==stOpts)$('#fStatus').innerHTML=stOpts;
   if($('#fExec').value!==filters.exec&&document.activeElement!==$('#fExec'))$('#fExec').value=filters.exec;
@@ -1865,27 +1900,25 @@ function renderMain(){
   const arr=limitList(all),mob=MOBILE_MQ.matches;
   if(!arr.length){main.innerHTML=`<div class="tablewrap"><div class="empty"><b>ไม่มีใบงานในมุมมองนี้</b>ลองเปลี่ยนตัวกรอง${canEdit()?' หรือกด “ใบงานใหม่” เพื่อเพิ่ม':''}</div></div>`;return}
   const rows=mob?'':arr.map(it=>{
-    const over=isOverdue(it),soon=isSoon(it);const dl=dueLabel(it);
     return `<tr data-id="${esc(it.id)}">
-      <td class="no mono">${esc(it.no||'—')}${it.example?' <span class="chip outline" style="font-size:10.5px;padding:0 6px">ตัวอย่าง</span>':''}${it.files&&it.files.length?' <span title="มีไฟล์แนบ '+it.files.length+' ไฟล์">📎</span>':''}</td>
+      <td class="no mono">${esc(it.no||'—')}${it.example?' <span class="chip outline" style="font-size:10.5px;padding:0 6px">ตัวอย่าง</span>':''}${it.files&&it.files.length?' <span title="มีไฟล์แนบ '+it.files.length+' ไฟล์"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.500l6.500-6.500a3 3 0 0 1 4.200 4.200l-8.400 8.400a5 5 0 0 1-7-7l7.700-7.700"/></svg></span>':''}</td>
       <td class="title"><span class="${tpCls(it)}">${esc(it.title||'(ไม่มีชื่อ)')}</span><div class="sub">${esc(it.location||it.type||'')}${it.assignee?' · '+esc(execOf(it)):''}</div></td>
       <td class="dept">${esc(deptFull(it.dept)||'—')}</td>
       <td>${chipStatus(it.status,it)}</td>
       <td class="date mono">${fmtD(it.received)}</td>
-      <td class="date mono">${fmtD(it.start)}</td>
-      <td class="date"><span class="due ${over?'over':soon?'soon':''}"><span class="mono">${fmtD(it.due)}</span>${dl?`<small>${esc(dl)}</small>`:''}</span></td>
-      <td><span class="bar ${it.status==='done'?'done':''}"><b style="width:${pctOf(it.status)}%"></b></span><span class="pct">${pctOf(it.status)}%</span></td>
+      <td class="date mono">${ageHtml(it)}${dueHtml(it)}</td>
+      <td class="pg"><span class="bar ${it.status==='done'?'done':''}"><b style="width:${pctOf(it.status)}%"></b></span><span class="pct">${pctOf(it.status)}%</span></td>
     </tr>`}).join('');
   const cards=!mob?'':arr.map(it=>{
-    const over=isOverdue(it),soon=isSoon(it);const dl=dueLabel(it);const p=priOf(it.priority);
+    const p=priOf(it.priority);
     return `<div class="card" data-id="${esc(it.id)}">
-      <div class="row"><span class="mono" style="font-size:12px">${esc(it.no||'—')}${it.files&&it.files.length?' 📎':''}</span>${chipStatus(it.status,it)}</div>
+      <div class="row"><span class="mono" style="font-size:12px">${esc(it.no||'—')}${it.files&&it.files.length?' <svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.500l6.500-6.500a3 3 0 0 1 4.200 4.200l-8.400 8.400a5 5 0 0 1-7-7l7.700-7.700"/></svg>':''}</span>${chipStatus(it.status,it)}</div>
       <div class="t ${tpCls(it)}">${esc(it.title||'(ไม่มีชื่อ)')}</div>
       <div class="meta"><span>${esc(deptFull(it.dept)||'—')}</span><span class="pri ${p.id}">${esc(p.name)}</span></div>
-      <div class="row"><span class="due ${over?'over':soon?'soon':''}"><span style="font-size:12.5px">กำหนดเสร็จ <span class="mono">${fmtD(it.due)}</span></span>${dl?`<small>${esc(dl)}</small>`:''}</span><span><span class="bar ${it.status==='done'?'done':''}" style="width:70px"><b style="width:${pctOf(it.status)}%"></b></span><span class="pct">${pctOf(it.status)}%</span></span></div>
+      <div class="row"><span style="font-size:13px">${isUndone(it)?'ค้างมาแล้ว '+ageHtml(it)+dueHtml(it):'รับเรื่อง '+fmtD(it.received)}</span><span><span class="bar ${it.status==='done'?'done':''}" style="width:70px"><b style="width:${pctOf(it.status)}%"></b></span><span class="pct">${pctOf(it.status)}%</span></span></div>
     </div>`}).join('');
   main.innerHTML=(mob?`<div class="cards">${cards}</div>`:`<div class="tablewrap"><table>
-    <thead><tr><th>เลขที่</th><th>หัวข้องาน</th><th>แผนกที่ขอ</th><th>สถานะ</th><th>วันที่รับเรื่อง</th><th>วันเริ่ม</th><th>กำหนดเสร็จ</th><th>คืบหน้า</th></tr></thead>
+    <thead><tr><th>เลขที่</th><th>หัวข้องาน</th><th>แผนกที่ขอ</th><th>สถานะ</th><th>วันที่รับเรื่อง</th><th>ค้างมาแล้ว</th><th>คืบหน้า</th></tr></thead>
     <tbody>${rows}</tbody></table></div>`)+moreBtn(all.length,arr.length);
 }
 function renderArchive(main,all){
@@ -1940,11 +1973,10 @@ function renderBoard(main,arr){
   const cols=STATUSES.map(s=>{
     const list=arr.filter(it=>it.status===s.id);
     const cards=list.map(it=>{
-      const over=isOverdue(it),soon=isSoon(it);
       return `<div class="kcard" draggable="${canEdit()?'true':'false'}" data-id="${esc(it.id)}">
         <div class="no mono">${esc(it.no||'—')} · <span class="pri ${it.priority||'p3'}">${esc(priOf(it.priority).name)}</span></div>
         <div class="t ${tpCls(it)}">${esc(it.title||'(ไม่มีชื่อ)')}</div>
-        <div class="m"><span>${esc(deptFull(it.dept))}</span><span class="due ${over?'over':soon?'soon':''}"><small class="mono" style="font-size:11.5px">${fmtD(it.due)}</small></span></div>
+        <div class="m"><span>${esc(deptFull(it.dept))}</span>${isUndone(it)?ageHtml(it):''}</div>
         ${canEditItem(it)?`<select class="kstatus" data-kid="${esc(it.id)}" title="เปลี่ยนสถานะ">${STATUSES.map(x=>`<option value="${x.id}" ${x.id===it.status?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}
       </div>`}).join('');
     return `<div class="col" data-status="${esc(s.id)}"><header><span class="chip ${s.tone}">${esc(s.name)}</span><span class="n">${list.length}</span></header><div class="list">${cards||'<div style="color:var(--faint);font-size:12.5px;text-align:center;padding:10px">ไม่มีงาน</div>'}</div></div>`;
@@ -1988,7 +2020,7 @@ function renderDrawer(){
         <input class="no" data-f="no" maxlength="${MAX.no}" value="${esc(it.no||'')}" placeholder="เลขที่ใบงาน" spellcheck="false" ${dis}>
         ${it.example?'<span class="chip outline">ตัวอย่าง</span>':''}
         <span style="flex:1"></span>
-        <button class="btn sm ghost" id="dPrint" title="พิมพ์ใบงานพร้อมช่องเซ็นรับ">🖨 พิมพ์</button>
+        <button class="btn sm ghost" id="dPrint" title="พิมพ์ใบงานพร้อมช่องเซ็นรับ"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></svg> พิมพ์</button>
         <button class="btn icon ghost" id="dClose" aria-label="ปิด">✕</button>
       </div>
       <textarea class="title" data-f="title" rows="1" maxlength="${MAX.title}" placeholder="หัวข้องาน" ${dis}>${esc(it.title||'')}</textarea>
@@ -2029,11 +2061,11 @@ function renderDrawer(){
       </div>
       <div class="sect"><h3>รูปหน้างาน</h3>
         <div class="photos">${imgs.length?imgs.map(f=>`<figure class="photo" data-fopen="${esc(f.id)}" title="${esc(f.name)} · กดเพื่อดูเต็ม">${thumbHtml(f)}<figcaption>${esc(f.by||'')}${ro?'':`<button class="del" data-fdel="${esc(f.id)}" title="ลบรูป">ลบ</button>`}</figcaption></figure>`).join(''):(uploading[it.id]?'':'<span class="readonly-note">ยังไม่มีรูป</span>')}${uploading[it.id]&&uploading[it.id].img?`<div class="photo pending">⏳ ${esc(uploading[it.id].name)}</div>`:''}</div>
-        ${ro?'':`<label class="btn sm" style="display:inline-flex;margin-top:8px">📷 ถ่ายรูป / เลือกรูป<input type="file" id="imgInput" accept="image/*" style="display:none"></label> <span class="readonly-note">รูปจะถูกย่อให้เล็กก่อนส่ง และพิมพ์ออกมาพร้อมใบงาน</span>`}
+        ${ro?'':`<label class="btn sm" style="display:inline-flex;margin-top:8px"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l1.500-3h5L16 8h4v11H4zM12 16.500a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg> ถ่ายรูป / เลือกรูป<input type="file" id="imgInput" accept="image/*" style="display:none"></label> <span class="readonly-note">รูปจะถูกย่อให้เล็กก่อนส่ง และพิมพ์ออกมาพร้อมใบงาน</span>`}
       </div>
       <div class="sect"><h3>ไฟล์แนบอื่น ๆ</h3>
         <ul class="files">${docs.length||(uploading[it.id]&&!uploading[it.id].img)?docs.map(f=>`<li><a href="#" data-fopen="${esc(f.id)}" title="เปิดไฟล์">📎 ${esc(f.name)}</a><span class="fmeta">${f.size?Math.round(f.size/1024)+' KB':''}${f.by?' · '+esc(f.by):''}</span>${ro?'':`<button class="del" data-fdel="${esc(f.id)}" title="ลบไฟล์">ลบ</button>`}</li>`).join('')+(uploading[it.id]&&!uploading[it.id].img?`<li class="pending"><span>⏳ กำลังอัปโหลด ${esc(uploading[it.id].name)}…</span></li>`:''):'<li class="readonly-note">ยังไม่มีไฟล์แนบ</li>'}</ul>
-        ${ro?'':`<label class="btn sm" style="display:inline-flex;margin-top:8px">📎 แนบไฟล์<input type="file" id="fileInput" accept="application/pdf,.dwg,.dxf,.xlsx,.xls,.docx,.doc,.zip,.csv,.txt" style="display:none"></label> <span class="readonly-note">ไม่เกิน 15 MB ต่อไฟล์ (PDF, แบบ, Excel ฯลฯ) ไม่พิมพ์ออกมากับใบงาน</span>`}
+        ${ro?'':`<label class="btn sm" style="display:inline-flex;margin-top:8px"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.500l6.500-6.500a3 3 0 0 1 4.200 4.200l-8.400 8.400a5 5 0 0 1-7-7l7.700-7.700"/></svg> แนบไฟล์<input type="file" id="fileInput" accept="application/pdf,.dwg,.dxf,.xlsx,.xls,.docx,.doc,.zip,.csv,.txt" style="display:none"></label> <span class="readonly-note">ไม่เกิน 15 MB ต่อไฟล์ (PDF, แบบ, Excel ฯลฯ) ไม่พิมพ์ออกมากับใบงาน</span>`}
       </div>
       <div class="sect"><h3>บันทึกความคืบหน้า</h3>
         ${ro?'<div class="readonly-note">สิทธิ์ของคุณเพิ่มบันทึกไม่ได้</div>':`<div class="logform">
@@ -2145,8 +2177,8 @@ function showNewModal(){
       <div class="f wide ${sf?'hidden':''}"><label>รายละเอียดงาน</label><textarea id="nDetail" maxlength="${MAX.detail}" placeholder="ขอบเขตงานตามใบงานที่ได้รับ"></textarea></div>
       <div class="f"><label>เลขที่ PR / PO อ้างอิง</label><input id="nPoRef" placeholder="เช่น PR-2569-0123" maxlength="60"></div>
       <div class="f"><label>ราคาประเมิน / งบ (บาท)</label><input id="nBudget" placeholder="เช่น 45,000" inputmode="decimal" maxlength="60"></div>
-      <div class="f"><label>รูปหน้างาน</label><label class="btn sm" style="display:inline-flex">📷 ถ่ายรูป / เลือกรูป<input type="file" id="nImgs" accept="image/*" multiple style="display:none"></label><span class="readonly-note" id="nImgsNote">ยังไม่ได้เลือก</span></div>
-      <div class="f"><label>ไฟล์แนบอื่น ๆ</label><label class="btn sm" style="display:inline-flex">📎 แนบไฟล์<input type="file" id="nFiles" accept="application/pdf,.dwg,.dxf,.xlsx,.xls,.docx,.doc,.zip,.csv,.txt" multiple style="display:none"></label><span class="readonly-note" id="nFilesNote">ยังไม่ได้เลือก (ไม่เกิน 15 MB ต่อไฟล์)</span></div>
+      <div class="f"><label>รูปหน้างาน</label><label class="btn sm" style="display:inline-flex"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l1.500-3h5L16 8h4v11H4zM12 16.500a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg> ถ่ายรูป / เลือกรูป<input type="file" id="nImgs" accept="image/*" multiple style="display:none"></label><span class="readonly-note" id="nImgsNote">ยังไม่ได้เลือก</span></div>
+      <div class="f"><label>ไฟล์แนบอื่น ๆ</label><label class="btn sm" style="display:inline-flex"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.500l6.500-6.500a3 3 0 0 1 4.200 4.200l-8.400 8.400a5 5 0 0 1-7-7l7.700-7.700"/></svg> แนบไฟล์<input type="file" id="nFiles" accept="application/pdf,.dwg,.dxf,.xlsx,.xls,.docx,.doc,.zip,.csv,.txt" multiple style="display:none"></label><span class="readonly-note" id="nFilesNote">ยังไม่ได้เลือก (ไม่เกิน 15 MB ต่อไฟล์)</span></div>
     </div>
     <div class="err" id="nErr" style="color:var(--danger);font-size:13px;min-height:18px;margin-top:8px"></div>
     <div class="actions"><button class="btn" id="mCancel">ยกเลิก</button><button class="btn primary" id="mSave">สร้างใบงาน</button></div>
