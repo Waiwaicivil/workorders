@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="00e638145a";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="94deb2f8dd";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -591,7 +591,7 @@ body.presenting .presbar{display:flex;position:fixed;right:18px;bottom:14px;gap:
   body.presenting .slide{justify-content:flex-start}
 }
 @media (max-width:760px){.seg.nav button{flex:1 0 auto;padding:6px 2px}.seg.nav button::after{content:'';display:inline-block;width:2px}}
-@media (max-width:340px){.seg.nav button{font-size:11px;padding:6px 1px}.seg.nav button::after{width:1px}#btnUser{padding:4px;gap:3px;font-size:12px}}
+@media (max-width:340px){.seg.nav button{font-size:11px;padding:6px 1px}.seg.nav button::after{display:none}#btnUser{padding:4px;gap:3px;font-size:12px}}
 @media (min-width:761px){.brand{flex:none}.seg.nav{flex:0 1 auto;min-width:0}.seg.nav button{flex:none}}
 @media (min-width:761px) and (max-width:1500px){.top .sync span,.brand .mark{display:none}.top{gap:10px}.seg.nav button{padding:6px 10px}}
 @media (min-width:761px) and (max-width:1000px){.top{padding:9px 10px;gap:6px}.logoTop,#btnUser .role{display:none}.seg.nav button{padding:6px 5px;font-size:13px}.wsSel{font-size:14px;padding:5px 22px 5px 6px;background-position:right 6px center}}
@@ -620,8 +620,8 @@ body.presenting .presbar{display:flex;position:fixed;right:18px;bottom:14px;gap:
     <button data-page="active" class="on" data-short="งานปัจจุบัน">งานปัจจุบัน</button>
     <button data-page="archive" data-short="คลังงาน">คลังงานที่เซ็นแล้ว</button>
     <button data-page="all" data-short="ทั้งหมด">ใบงานทั้งหมด</button>
-    <button data-page="calendar" data-short="ตารางงาน">ตารางจัดงาน</button>
-    <button data-page="report" data-short="สรุป">สรุปผู้บริหาร</button>
+    <button data-page="calendar" data-short="ตาราง">ตารางจัดงาน</button>
+    <button data-page="report" data-short="Analysis">Analysis</button>
   </div>
   <div class="spacer"></div>
   <div class="sync" id="sync"><i></i><span>กำลังเชื่อมต่อ…</span></div>
@@ -1662,7 +1662,7 @@ function showRepCat(name){
   const c=repData().cats.find(x=>x.name===name);if(!c)return;
   const arr=c.items.slice().sort((x,y)=>String(y.received||'').localeCompare(String(x.received||''))||cmpNo(y.no,x.no));
   $('#modalHost').innerHTML=`<div class="modal" id="modal"><div class="box" style="width:min(720px,100%)"><h2>${esc(c.name)} · ${arr.length} ใบงาน</h2>
-    <div class="readonly-note" style="margin-bottom:8px">รับเรื่อง ${esc(repPeriod())}${c.unit?' · '+esc(repQty(c)):''}${c.none?' · หัวข้อไม่มีคำค้นของหมวดใด ผู้ดูแลระบบเพิ่มคำค้นได้ที่ ⚙ → หมวดงานสรุปผู้บริหาร':''}</div>
+    <div class="readonly-note" style="margin-bottom:8px">รับเรื่อง ${esc(repPeriod())}${c.unit?' · '+esc(repQty(c)):''}${c.none?' · หัวข้อไม่มีคำค้นของหมวดใด ผู้ดูแลระบบเพิ่มคำค้นได้ที่ ⚙ → หมวดงานหน้า Analysis':''}</div>
     ${arr.map(it=>{const q=c.unit?qtyOf(it,c.unit):null;return `<div class="dsitem" data-dsopen="${esc(it.id)}" title="เปิดใบงาน"><div class="t">${esc(it.title||'(ไม่มีชื่อ)')}${q!=null?` <b>· ${q} ${esc(c.unit)}</b>`:''}</div><div class="m"><span class="mono">${esc(it.no||'—')}</span>${chipStatus(it.status,it)}<span class="mono">${fmtD(it.received)}</span></div></div>`}).join('')}
     <div class="actions"><button class="btn" id="mCancel">ปิด</button></div></div></div>`;
 }
@@ -2138,7 +2138,7 @@ function showSettingsModal(){
       <div class="f"><label>ประเภทงาน (บรรทัดละ 1 ประเภท)</label><textarea class="list" id="sTypes" style="min-height:110px">${esc(settings.types.join('\n'))}</textarea></div>
       <div class="f"><label>สถานที่ที่ใช้บ่อย (บรรทัดละ 1 แห่ง)</label><textarea class="list" id="sSites" style="min-height:110px">${esc(settings.sites.join('\n'))}</textarea></div>
       <div class="f wide"><label>รายชื่อผู้รับเหมา (บรรทัดละ 1 ราย)</label><textarea class="list" id="sContractors" style="min-height:110px">${esc((settings.contractors||[]).join('\n'))}</textarea></div>
-      ${Object.keys(WORKSPACES).map(k=>`<div class="f wide"><label>หมวดงานสรุปผู้บริหาร · ${esc(WORKSPACES[k].name)} (บรรทัดละ 1 หมวด)</label><div class="readonly-note" style="margin-bottom:6px">ใบงานเข้าหมวดเองจากคำในหัวข้องาน ไม่ต้องเลือกทีละใบ · รูปแบบ: ชื่อหมวด (หน่วยนับ): คำค้น, คำค้น, -คำที่ไม่นับ · ถ้าตรงหลายหมวด ใช้คำที่อยู่หน้าสุดของหัวข้อ</div><textarea class="list" id="sCats_${k}" style="min-height:200px">${esc(((settings.cats||{})[k]||[]).join('\n'))}</textarea></div>`).join('')}
+      ${Object.keys(WORKSPACES).map(k=>`<div class="f wide"><label>หมวดงานหน้า Analysis · ${esc(WORKSPACES[k].name)} (บรรทัดละ 1 หมวด)</label><div class="readonly-note" style="margin-bottom:6px">ใบงานเข้าหมวดเองจากคำในหัวข้องาน ไม่ต้องเลือกทีละใบ · รูปแบบ: ชื่อหมวด (หน่วยนับ): คำค้น, คำค้น, -คำที่ไม่นับ · ถ้าตรงหลายหมวด ใช้คำที่อยู่หน้าสุดของหัวข้อ</div><textarea class="list" id="sCats_${k}" style="min-height:200px">${esc(((settings.cats||{})[k]||[]).join('\n'))}</textarea></div>`).join('')}
     </div>
     <div class="actions"><button class="btn" id="mCancel">ปิด</button><button class="btn primary" id="sSave">บันทึกรายการ</button></div>
     <h2 style="margin-top:22px">ผู้ใช้และสิทธิ์</h2>
