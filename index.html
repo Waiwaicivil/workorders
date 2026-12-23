@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="70f6dade1c";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="465f7af1fd";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,6 +135,9 @@ a{color:var(--accent)}
   .wrap>.toolbar>.count{margin-left:auto}
 }
 
+/* ปุ่มตัวกรอง (เฉพาะมือถือ): ช่องกรองซ่อนไว้จนกว่าจะกด */
+.fbtn{display:none}
+#fN{background:var(--accent);color:#FFFFFF;border-radius:9px;min-width:18px;padding:0 5px;font-size:12px;line-height:18px;text-align:center}
 /* ---------- chips ---------- */
 .chip{display:inline-flex;align-items:center;gap:5px;border-radius:4px;padding:2px 9px;font-size:12.5px;font-weight:500;white-space:nowrap;line-height:1.6;border:1px solid rgba(0,0,0,.06)}
 .chip.grey{background:var(--s-grey-bg);color:var(--s-grey-fg)}
@@ -327,6 +330,12 @@ textarea{resize:vertical;min-height:90px;line-height:1.5}
   #btnExecStats{flex:1 1 45%}
   .wrap>.toolbar #btnExecStats,.wrap>.toolbar #btnExport{order:1}
   .wrap>.toolbar .count{order:2}
+  .wrap>.toolbar>.field.grow{order:-2;flex:1 1 0}
+  .wrap>.toolbar>.fbtn{display:inline-flex;justify-content:center}
+  .wrap>.toolbar>#btnFilter{order:-1;min-height:36px}
+  .wrap>.toolbar.open>#btnFilter{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .wrap>.toolbar>#btnFClear{order:1;flex:1 1 100%}
+  .wrap>.toolbar:not(.open)>:not(.grow,#btnFilter,.count){display:none}
   .wrap{padding:10px 10px 80px}
   .summary{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
   .tile{padding:10px 12px}
@@ -706,6 +715,7 @@ body.presenting .presbar{display:flex;position:fixed;right:18px;bottom:14px;gap:
       <button data-view="board">บอร์ด</button>
     </div>
     <div class="field grow"><input id="q" type="search" placeholder="ค้นหา เลขที่ใบงาน / เลขที่ PR-PO / หัวข้อ / สถานที่ / ผู้ขอ"></div>
+    <button class="btn fbtn" id="btnFilter" aria-expanded="false"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> ตัวกรอง<b id="fN" class="hidden"></b></button>
     <div class="field"><select id="fMonth"><option value="">ทุกเดือนที่รับเรื่อง</option></select></div>
     <div class="field" style="min-width:230px"><input id="fDept" data-combo="depts" placeholder="แผนก: พิมพ์รหัสหรือชื่อเพื่อค้นหา" autocomplete="off"></div>
     <div class="field" style="min-width:210px"><input id="fExec" data-combo="execs" placeholder="ผู้ดำเนินการ: พิมพ์เพื่อค้นหา" autocomplete="off"></div>
@@ -714,6 +724,7 @@ body.presenting .presbar{display:flex;position:fixed;right:18px;bottom:14px;gap:
 </select></div>
     <div class="field sortf"><select id="fSort"></select></div>
     <button class="btn sm" id="btnExport" title="ส่งออกรายการที่กรองอยู่เป็นไฟล์ CSV (เปิดด้วย Excel ได้)"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg> ส่งออก CSV</button>
+    <button class="btn sm fbtn hidden" id="btnFClear">ล้างตัวกรอง</button>
     <div class="count" id="count"></div>
   </div>
 
@@ -1820,6 +1831,8 @@ function renderFilters(){
   if($('#fExec').value!==filters.exec&&document.activeElement!==$('#fExec'))$('#fExec').value=filters.exec;
   renderExecStrip();
   $('#fStatus').value=filters.tile||filters.status;
+  const nf=[filters.month,filters.dept,filters.exec,!arch&&!filters.tile&&filters.status!==(allp?'all':'open')].filter(Boolean).length;
+  $('#fN').textContent=nf;$('#fN').classList.toggle('hidden',!nf);$('#btnFClear').classList.toggle('hidden',!nf);
 }
 const execPeriod={y:todayISO().slice(0,4),m:''};
 let execPick=null; // null = แสดงทั้งหมด, Set = แสดงเฉพาะที่ติ๊ก
@@ -2587,7 +2600,7 @@ document.addEventListener('keydown',e=>{if(!$('#lb'))return;if(e.key==='ArrowLef
 /* ---------- events ---------- */
 // มือถือ: ช่องค้นหาแคบ ใช้คำอธิบายสั้น (ครอบคลุมช่องเดิมครบ)
 (()=>{const q=$('#q'),full=q.placeholder,mq=matchMedia('(max-width:760px)');
-  const f=()=>{q.placeholder=mq.matches?'ค้นหา เลขที่/PR-PO/หัวข้อ/สถานที่/ผู้ขอ':full};f();
+  const f=()=>{q.placeholder=mq.matches?'ค้นหา เลขที่ / หัวข้อ':full};f();
   if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f)})();
 // โลโก้ฝังไว้ที่ .logoSide ที่เดียว แล้วคัดลอกไปรูปอื่น (ไม่ฝัง base64 ซ้ำ)
 document.querySelectorAll('img[data-logo]').forEach(i=>{i.src=$('.logoSide img').src});
@@ -2627,6 +2640,8 @@ $('#fMonth').addEventListener('change',e=>{filters.month=e.target.value;renderSu
 $('#fExec').addEventListener('input',e=>{filters.exec=e.target.value;renderExecStrip();renderMainSoon()});
 $('#fExec').addEventListener('change',e=>{filters.exec=e.target.value;renderExecStrip();renderMain()});
 $('#btnExecStats').addEventListener('click',showExecStatsModal);
+$('#btnFilter').addEventListener('click',()=>{const o=$('.wrap>.toolbar').classList.toggle('open');$('#btnFilter').setAttribute('aria-expanded',o)});
+$('#btnFClear').addEventListener('click',()=>{filters.month=filters.dept=filters.exec=filters.tile='';filters.status=page==='all'?'all':'open';render()});
 $('#fStatus').addEventListener('change',e=>{filters.status=e.target.value;filters.tile='';render()});
 $('#fSort').addEventListener('change',e=>{filters.sort=e.target.value;renderMain()});
 $('#viewSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.view;$$('#viewSeg button').forEach(x=>x.classList.toggle('on',x===b));renderMain()});
