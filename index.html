@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="6ff6991e59";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="e0d48a9dd0";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,7 +171,7 @@ td.no{white-space:nowrap;font-size:13px;color:var(--text);font-weight:500}
 td.title{font-weight:600;min-width:260px;max-width:460px;line-height:1.45}
 td.pg{white-space:nowrap}
 .age{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
-.age.a30{color:var(--s-amber-fg)}.age.a90{color:var(--s-red-fg)}.age.none{font-weight:400;color:var(--faint)}
+.age.a90{color:var(--s-red-fg)}.age.none{font-weight:400;color:var(--faint)}
 td.title .sub{font-size:13.5px;color:var(--muted);font-weight:400;margin-top:1px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 td.date{white-space:nowrap;font-size:13px}
 .due{display:inline-flex;flex-direction:column;line-height:1.25}
@@ -304,6 +304,7 @@ textarea{resize:vertical;min-height:90px;line-height:1.5}
   .brand .mark{width:28px;height:28px;font-size:11px}
   /* มือถือ: แถบบนไม่มีที่พอ (ชื่อพื้นที่งานจะโดนตัด) → โลโก้เป็นช่องแรกซ้ายบนของการ์ดสรุป (user ขอ 24 ก.ย. 2569) */
   .logoTop{display:none}
+  .summary>.tile:nth-child(even):nth-last-child(2){grid-column:1/-1} /* การ์ดเลขคู่ + โลโก้ = ช่องสุดท้ายเต็มแถว ไม่เหลือช่องว่าง */
   .summary>.logoTile{display:flex;align-items:center;justify-content:center;padding:4px;order:-1}
   .summary>.logoTile img{max-width:100%;max-height:64px;width:auto;height:auto;object-fit:contain}
   .top .spacer,.sync{display:none}
@@ -932,7 +933,7 @@ function isSoon(it){if(CLOSED.has(it.status)||!it.due)return false;const d=daysU
 function isUndone(it){return !it.signed&&!CLOSED.has(it.status)}
 // งานค้างกี่วัน นับจากวันรับเรื่อง (เฉพาะงานที่ยังไม่เสร็จ ไม่รู้วันรับ = null)
 function ageOf(it){if(!isUndone(it)||!/^\d{4}-\d{2}-\d{2}$/.test(String(it.received||'')))return null;const d=daysUntil(it.received);return d==null||isNaN(d)?null:Math.max(0,-d)}
-function ageCls(a){return a>90?'a90':a>30?'a30':''}
+function ageCls(a){return a>90?'a90':''}
 function ageHtml(it){const a=ageOf(it);return a==null?'<span class="age none">—</span>':`<span class="age ${ageCls(a)}">${a?a.toLocaleString()+' วัน':'วันนี้'}</span>`}
 // กำหนดเสร็จ: แสดงเฉพาะใบที่กรอกไว้
 function dueHtml(it){if(!it.due||CLOSED.has(it.status))return '';const dl=dueLabel(it);return `<div class="due ${isOverdue(it)?'over':isSoon(it)?'soon':''}"><small>กำหนด ${fmtD(it.due)}${dl?' · '+esc(dl):''}</small></div>`}
@@ -1536,7 +1537,6 @@ function visibleItems(){
   else if(st==='overdue')arr=arr.filter(isOverdue);
   else if(st==='soon')arr=arr.filter(isSoon);
   else if(st==='undone')arr=arr.filter(isUndone);
-  else if(st==='old30')arr=arr.filter(it=>ageOf(it)>30);
   else if(st==='old90')arr=arr.filter(it=>ageOf(it)>90);
   else if(st==='progress')arr=arr.filter(it=>it.status==='progress');
   else if(st==='signed')arr=arr.filter(it=>it.signed);
@@ -1584,7 +1584,6 @@ function renderSummary(){
   const tiles=[
     {k:'undone',label:'ยังไม่เสร็จ',v:all.filter(isUndone).length},
     {k:'progress',label:'กำลังดำเนินการ',v:all.filter(it=>it.status==='progress').length},
-    {k:'old30',label:'ค้างเกิน 30 วัน',v:all.filter(it=>ageOf(it)>30).length,cls:'soon'},
     {k:'old90',label:'ค้างเกิน 90 วัน',v:all.filter(it=>ageOf(it)>90).length,cls:'warn'},
     {k:'pending',label:'เสร็จแล้ว รอเซ็นรับ',v:all.filter(isPending).length},
   ];
@@ -1908,7 +1907,7 @@ function renderFilters(){
   if(fm.innerHTML!==mh)fm.innerHTML=mh;
   fm.value=filters.month;
   // ตัวเลือกสถานะต่างกันระหว่างหน้างานปัจจุบันกับหน้าใบงานทั้งหมด
-  const stOpts=(allp?[['all','ทุกสถานะ'],['unsigned','ยังไม่เซ็นรับ'],['signed','เซ็นรับแล้ว'],['open','ยังไม่ยกเลิก']]:[['open','งานที่ยังไม่เซ็นรับ'],['undone','ยังไม่เสร็จ'],['old30','ค้างเกิน 30 วัน'],['old90','ค้างเกิน 90 วัน'],['pending','เสร็จแล้ว รอเซ็นรับ'],['all','ทุกสถานะ'],['overdue','เกินกำหนด'],['soon','ครบกำหนดใน 7 วัน']]).map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')
+  const stOpts=(allp?[['all','ทุกสถานะ'],['unsigned','ยังไม่เซ็นรับ'],['signed','เซ็นรับแล้ว'],['open','ยังไม่ยกเลิก']]:[['open','งานที่ยังไม่เซ็นรับ'],['undone','ยังไม่เสร็จ'],['old90','ค้างเกิน 90 วัน'],['pending','เสร็จแล้ว รอเซ็นรับ'],['all','ทุกสถานะ'],['overdue','เกินกำหนด'],['soon','ครบกำหนดใน 7 วัน']]).map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')
     +`<optgroup label="สถานะ">${STATUSES.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</optgroup>`;
   if($('#fStatus').innerHTML!==stOpts)$('#fStatus').innerHTML=stOpts;
   if($('#fExec').value!==filters.exec&&document.activeElement!==$('#fExec'))$('#fExec').value=filters.exec;
