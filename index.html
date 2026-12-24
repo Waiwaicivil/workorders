@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="cec871abc9";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="6ff6991e59";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -669,7 +669,7 @@ body.presenting .presbar{display:flex;position:fixed;right:18px;bottom:14px;gap:
 .top .lbl{display:none}
 .grid label,.login label{font-size:13px;color:#46525F;font-weight:500}
 .grid input,.grid select,.grid textarea{border-radius:5px;min-height:38px;padding:7px 11px}
-.grid select,.dhead select.status,.kstatus{appearance:none;-webkit-appearance:none;padding-right:30px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235F6B7A' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center}
+.grid select,.dhead select.status,.kcard .kstatus{appearance:none;-webkit-appearance:none;padding-right:30px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235F6B7A' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center}
 :is(.grid,.field,.login) :is(input,select,textarea):focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,90,166,.16)}
 .grid :is(input,select,textarea):disabled{background-color:var(--surface-2);color:var(--muted)}
 .btn{border-radius:5px;transition:background-color .12s,border-color .12s}
@@ -707,13 +707,14 @@ body.presenting .presbar{display:flex;position:fixed;right:18px;bottom:14px;gap:
   body{padding-left:236px}
   body.presenting{padding-left:0}
   .top{position:fixed;inset:0 auto 0 0;width:236px;flex-direction:column;align-items:stretch;gap:0;padding:20px 14px 14px;overflow-y:auto;box-shadow:none}
+  .top>*{flex-shrink:0}
   .top .brand{flex-direction:column;align-items:stretch;gap:24px}
   .top .brand .mark{display:none}
   .top .logoTop{display:block;width:100%;height:auto;align-self:center}
   .logoSide{display:none}
   .top .wsSel{width:100%;font-size:15.5px;padding:9px 30px 9px 12px;border-color:rgba(255,255,255,.28);border-radius:6px}
   .top #btnNew{order:1;justify-content:center;margin:12px 0 20px;padding:11px 12px;font-weight:600;border-radius:6px}
-  .top .seg.nav{order:2;display:flex;flex-direction:column;gap:3px;align-self:auto}
+  .top .seg.nav{order:2;flex:none;display:flex;flex-direction:column;gap:3px;align-self:auto}
   .top .seg.nav button{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;font-size:15px;border-radius:6px;box-shadow:none;color:#C9D4E3}
   .top .seg.nav button::before{content:"";width:19px;height:19px;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
   .top .seg.nav button:hover{background:rgba(255,255,255,.07)}
@@ -729,6 +730,7 @@ body.presenting .presbar{display:flex;position:fixed;right:18px;bottom:14px;gap:
   .pagehd h1{margin:0;font-size:26px;line-height:1.3;font-weight:700;color:var(--navy)}.pagehd span{font-size:15px;color:var(--muted)}
   body.presenting .pagehd{display:none}
 }
+@media screen and (min-width:1180px) and (max-width:1365px){#main>.tablewrap :is(th,td){padding-left:8px;padding-right:8px}#main>.tablewrap td.title{min-width:220px}#main>.tablewrap td.dept{min-width:120px}#main>.tablewrap .bar{width:44px}}
 /* หัวตารางค้างตอนเลื่อน */
 @media screen and (min-width:1366px){
   #main>.tablewrap{overflow:visible}
@@ -1970,7 +1972,7 @@ function chipStatus(id,it){
 /* ---------- ประสิทธิภาพเมื่อคลังใหญ่ (v53) ----------
    พิมพ์ในช่องค้นหา/แผนก/ผู้ดำเนินการ รอหยุดพิมพ์ 200 ms ค่อยวาดใหม่ · มือถือสร้างแค่การ์ด คอมสร้างแค่ตาราง (เดิมสร้างทั้งคู่แล้วซ่อนอันหนึ่ง)
    แสดงทีละ LIST_STEP ใบ + ปุ่ม "แสดงเพิ่ม" · จำนวนที่แสดงรีเซ็ตเมื่อเปลี่ยนตัวกรอง/หน้า/มุมมอง · CSV ส่งออกครบทุกใบเหมือนเดิม */
-const LIST_STEP=200,MOBILE_MQ=matchMedia('(max-width:760px)'),NAV_MQ=matchMedia('(max-width:1300px)'); /* NAV_MQ: จอแคบใช้ชื่อแท็บสั้น (5 แท็บ · v65) */ if(NAV_MQ.addEventListener)NAV_MQ.addEventListener('change',()=>renderFilters());let listLimit=LIST_STEP,listKey='',mainTimer=0;
+const LIST_STEP=200,MOBILE_MQ=matchMedia('(max-width:760px)'),NAV_MQ=matchMedia('(max-width:1179px)'); /* NAV_MQ: จอแคบใช้ชื่อแท็บสั้น (5 แท็บ · v65) */ if(NAV_MQ.addEventListener)NAV_MQ.addEventListener('change',()=>renderFilters());let listLimit=LIST_STEP,listKey='',mainTimer=0;
 function renderMainSoon(){clearTimeout(mainTimer);mainTimer=setTimeout(()=>{mainTimer=0;renderMain()},200)}
 function limitList(arr){const k=JSON.stringify([page,view,ws,filters]);if(k!==listKey){listKey=k;listLimit=LIST_STEP}return arr.length>listLimit?arr.slice(0,listLimit):arr}
 function moreBtn(total,shown){return total>shown?`<div class="more"><button class="btn" id="btnMore">แสดงเพิ่มอีก ${Math.min(LIST_STEP,total-shown)} ใบ (แสดงอยู่ ${shown} จาก ${total})</button></div>`:''}
