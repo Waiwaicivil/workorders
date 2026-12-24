@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="e0d48a9dd0";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="40d281e3d8";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1532,6 +1532,7 @@ function visibleItems(){
   const ep=execPred();if(ep)arr=arr.filter(ep);
   if(filters.month){const pk=periodKey();arr=arr.filter(it=>String(it[pk]||'').startsWith(filters.month))} // "YYYY" = ทั้งปี, "YYYY-MM" = รายเดือน
   const st=page==='archive'?'all':(filters.tile||filters.status);
+  if(page==='all'&&st!=='cancel'&&!q)arr=arr.filter(it=>it.status!=='cancel'); // v74 ใบงานทั้งหมดไม่รวมใบยกเลิก (ดูได้ที่ช่อง "ยกเลิก" · ค้นหายังเจอ)
   if(st==='open')arr=arr.filter(it=>it.status!=='cancel');
   else if(st==='pending')arr=arr.filter(isPending);
   else if(st==='overdue')arr=arr.filter(isOverdue);
@@ -1619,15 +1620,16 @@ function renderArchiveSummary(){
 // หน้าใบงานทั้งหมด: นับตามวันรับเรื่องในช่วงที่เลือก (ไม่เลือก = ทุกช่วง) · กดช่องสถานะเพื่อกรอง · ช่องแผนกเปิดแผนภูมิรายแผนก (ฐาน "ใบงานทั้งหมด")
 function renderAllSummary(){
   const p=filters.month,pt=periodText(p);
-  const all=Object.values(items).concat(Object.values(archive)).filter(it=>!p||String(it.received||'').startsWith(p));
+  const every=Object.values(items).concat(Object.values(archive)).filter(it=>!p||String(it.received||'').startsWith(p));
+  const all=every.filter(it=>it.status!=='cancel'); // v74 ไม่นับใบยกเลิก ให้ตรงกับหน้า Analysis
   const byDept={};all.forEach(it=>{const d=deptFull(it.dept)||'ไม่ระบุ';byDept[d]=(byDept[d]||0)+1});
   const top=Object.entries(byDept).sort((a,b)=>b[1]-a[1])[0];
   const sfx=p?' · รับเรื่อง '+pt:'';
   const tiles=[
-    {k:'all',label:'ใบงานทั้งหมด'+sfx,v:all.length},
+    {k:'all',label:'ใบงานทั้งหมด (ไม่รวมยกเลิก)'+sfx,v:all.length},
     {k:'unsigned',label:'ยังไม่เซ็นรับ',v:all.filter(it=>!it.signed).length},
     {k:'signed',label:'เซ็นรับแล้ว',v:all.filter(it=>it.signed).length},
-    {k:'cancel',label:'ยกเลิก',v:all.filter(it=>it.status==='cancel').length},
+    {k:'cancel',label:'ยกเลิก',v:every.length-all.length},
   ];
   const cur=filters.tile||filters.status;
   $('#summary').innerHTML=tiles.map(t=>`<button class="tile ${cur===t.k?'active':''}" data-tile="${t.k}"><span class="k">${esc(t.label)}</span><span class="v">${t.v}</span></button>`).join('')
@@ -1663,7 +1665,7 @@ function openDeptStats(basis){
 function showDeptStatsModal(){
   if(!archiveLoadedAt)loadArchive(false).then(()=>{if(archiveLoadedAt&&$('#deptStatsBody'))showDeptStatsModal()});
   const b=deptStat.basis,key=b==='signed'?'signedAt':'received';
-  const src=b==='all'?Object.values(items).concat(Object.values(archive)):Object.values(archive).filter(it=>it.signed);
+  const src=b==='all'?Object.values(items).concat(Object.values(archive)).filter(it=>it.status!=='cancel'):Object.values(archive).filter(it=>it.signed);
   const years=Array.from(new Set(src.map(it=>String(it[key]||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y)).concat(deptStat.y?[deptStat.y]:[],[todayISO().slice(0,4)]))).sort().reverse();
   const pre=deptStat.y?deptStat.y+(deptStat.m?'-'+deptStat.m:''):'';
   const list=src.filter(it=>String(it[key]||'').startsWith(pre));
@@ -1675,7 +1677,7 @@ function showDeptStatsModal(){
   if(restN)parts.push({label:'อื่น ๆ ('+(ranked.length-5)+' แผนก)',value:restN,color:PIE_OTHER,rank:0});
   const pct=v=>total?(Math.round(v/total*1000)/10).toFixed(1)+'%':'0%';
   const periodLabel=!deptStat.y?'ทุกช่วงเวลา':(deptStat.m?TH_MONTH[+deptStat.m-1]+' ':'ทั้งปี ')+(+deptStat.y+543);
-  const basisText={signed:'งานที่เซ็นรับในช่วงนี้',received:'งานที่เซ็นรับแล้ว ที่รับเรื่องในช่วงนี้',all:'ใบงานทั้งหมดที่รับเรื่องในช่วงนี้ (งานปัจจุบัน + คลังที่เซ็นแล้ว)'}[b];
+  const basisText={signed:'งานที่เซ็นรับในช่วงนี้',received:'งานที่เซ็นรับแล้ว ที่รับเรื่องในช่วงนี้',all:'ใบงานทั้งหมดที่รับเรื่องในช่วงนี้ (งานปัจจุบัน + คลังที่เซ็นแล้ว ไม่รวมใบยกเลิก)'}[b];
   // v61 แผงข้าง: รายการใบงานของแผนกที่กด (ชุดเดียวกับที่นับ) เรียงวันที่ตามฐานที่เลือก ล่าสุดก่อน
   const pick=deptStat.pick,pickList=pick?list.filter(it=>(deptFull(it.dept)||'ไม่ระบุแผนก')===pick).sort((x,y)=>String(y[key]||'').localeCompare(String(x[key]||''))||cmpNo(y.no,x.no)):[];
   const side=!pick?'':`<aside class="dsside" id="dsSide"><h3><span>${esc(pick)} · ${pickList.length} ใบ</span><button class="btn sm" id="dsPickClear" title="ปิดรายการ">✕</button></h3>
@@ -1907,7 +1909,7 @@ function renderFilters(){
   if(fm.innerHTML!==mh)fm.innerHTML=mh;
   fm.value=filters.month;
   // ตัวเลือกสถานะต่างกันระหว่างหน้างานปัจจุบันกับหน้าใบงานทั้งหมด
-  const stOpts=(allp?[['all','ทุกสถานะ'],['unsigned','ยังไม่เซ็นรับ'],['signed','เซ็นรับแล้ว'],['open','ยังไม่ยกเลิก']]:[['open','งานที่ยังไม่เซ็นรับ'],['undone','ยังไม่เสร็จ'],['old90','ค้างเกิน 90 วัน'],['pending','เสร็จแล้ว รอเซ็นรับ'],['all','ทุกสถานะ'],['overdue','เกินกำหนด'],['soon','ครบกำหนดใน 7 วัน']]).map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')
+  const stOpts=(allp?[['all','ทุกสถานะ (ไม่รวมยกเลิก)'],['unsigned','ยังไม่เซ็นรับ'],['signed','เซ็นรับแล้ว']]:[['open','งานที่ยังไม่เซ็นรับ'],['undone','ยังไม่เสร็จ'],['old90','ค้างเกิน 90 วัน'],['pending','เสร็จแล้ว รอเซ็นรับ'],['all','ทุกสถานะ'],['overdue','เกินกำหนด'],['soon','ครบกำหนดใน 7 วัน']]).map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')
     +`<optgroup label="สถานะ">${STATUSES.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</optgroup>`;
   if($('#fStatus').innerHTML!==stOpts)$('#fStatus').innerHTML=stOpts;
   if($('#fExec').value!==filters.exec&&document.activeElement!==$('#fExec'))$('#fExec').value=filters.exec;
