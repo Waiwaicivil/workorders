@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="40d281e3d8";</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycby20TSC4SCAhBhibsA-goDGbAaQFi8HFrR-eA6LWd3I9-vwkZZRhhbiL-GdOZfPj4J1TQ/exec";window.BUILD="30b57c808c";</script>
 
 <title>งานแผนกโยธาและเฉพาะกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -743,6 +743,52 @@ body.presenting .presbar{display:flex;position:fixed;right:18px;bottom:14px;gap:
   .modal .box{padding:16px 14px}.modal .box.newf{padding:0 14px}
   .newf>h2{margin:0 -14px 14px;padding:14px}.newf>.actions{margin:14px -14px 0;padding:12px 14px}
   .dhead{padding:12px 14px 10px}.dhead .title{font-size:18px}.dbody{padding:10px 10px 28px}.dbody>.sect{padding:14px}
+}
+/* ================= v75 อินโฟกราฟิกหน้า Analysis (มุมมองปกติ ไม่ใช่ตอนนำเสนอ/พิมพ์) =================
+   น้ำเงิน = เสร็จแล้ว, ส้ม = ยังไม่เสร็จ ใช้ความหมายเดียวกันทั้งหน้า */
+.info{border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);position:relative}
+.info .ic{width:1.5em;height:1.5em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.info svg.g{display:block;width:100%;overflow:hidden}.info svg text{font-family:inherit}
+.info h2{font-size:32px;line-height:1.25;margin:0;color:var(--nav);font-weight:700}.info .lead{font-size:17px;margin:2px 0 0}
+.ig-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;margin-bottom:20px}
+.ig-key{display:flex;gap:18px;font-size:15px}.ig-key span{display:inline-flex;align-items:center;gap:7px}.ig-key i{width:18px;height:18px;border-radius:3px;border:1px solid var(--nav)}
+.ig-sky{position:relative;background:linear-gradient(#BFD9F2,#EEF5FC 78%)}
+.ig-t{position:absolute;left:40px;top:30px;color:var(--nav);pointer-events:none}.ig-t p{margin:0;font-size:17px}.ig-t b{display:block;font-size:168px;line-height:.98;letter-spacing:-5px;font-weight:700;font-variant-numeric:tabular-nums;margin:8px 0 0 -6px}.ig-t strong{font-size:26px}
+.bl{cursor:pointer;outline-offset:4px}.bl .hit{fill:transparent}.bl:hover .hit{fill:rgba(255,255,255,.45)}.sel .bl:not(.on){opacity:.38}
+.ig-und{background:#14263D;color:#fff;padding:30px 40px 38px}.ig-und h2{color:#fff}
+.ig-und select{font:inherit;font-size:16px;color:var(--text);background:#fff;border:0;border-radius:5px;padding:7px 10px}
+.pw{position:relative}.pl{position:absolute;display:flex;align-items:center;gap:10px;height:30px;font:inherit;font-size:16px;color:#fff;background:none;border:0;padding:0;min-width:0;text-align:left}
+.pl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl b{font-size:20px;font-variant-numeric:tabular-nums}.pl.l{justify-content:flex-end}.pl .ic{width:24px;height:24px;color:#9CC4F2}button.pl:hover span{text-decoration:underline}
+.pp{fill:none;stroke:#4C8AD6;stroke-opacity:.3;transition:stroke-opacity .15s}.pf{fill:none;stroke:#DCEBFC;stroke-opacity:.6;stroke-width:1.6;stroke-dasharray:3 17;stroke-linecap:round;pointer-events:none}
+.pp.p1{stroke:#8FC0F7;stroke-opacity:.8}.pf:not(.p1){stroke-opacity:.28}.pw.hv .pp{stroke-opacity:.1}.pw.hv .pf{stroke-opacity:0}.pw.hv .pp.on{stroke-opacity:.95}.pw.hv .pf.on{stroke-opacity:.9}
+.pbars{display:grid;gap:15px}.pbars>div{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:16px;line-height:1.35}.pbars b{font-size:20px}.pbars i{grid-column:1/3;height:16px;border-radius:3px;background:linear-gradient(#7FB2EE,#4C8AD6 45%,#2F69B0)}
+.ig-plan,.ig-time{padding:38px 40px 42px}.ig-time{border-top:1px solid var(--line)}
+.plan{position:relative;background:var(--nav);border:7px solid var(--nav);border-radius:2px;box-sizing:content-box;margin:0 -7px}
+.room{position:absolute;font:inherit;color:#0E1C2E;text-align:left;border:0;padding:0;overflow:hidden;cursor:pointer;background:#F6C899;border-radius:0}
+.room .fl{position:absolute;left:0;right:0;bottom:0;background:#CBDFF6;transform-origin:bottom}.room:hover .fl{background:#B4D0F1}.room:focus-visible{outline:3px solid #000;outline-offset:-5px}
+.room .in{position:absolute;inset:0;padding:12px 14px;display:flex;flex-direction:column;gap:1px}.room .ic{width:34px;height:34px;color:var(--accent)}
+.room b{font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}.room .nm{font-size:16px;font-weight:600;line-height:1.28}.room small{font-size:14px;line-height:1.35}
+.room.xl .in{padding:24px 28px}.room.xl .ic{width:104px;height:104px;stroke-width:1.2;margin-bottom:auto}.room.xl b{font-size:104px;line-height:1}.room.xl .nm{font-size:27px}.room.xl small{font-size:17px}
+.room.lg .in{padding:16px 18px}.room.lg .ic{width:52px;height:52px;stroke-width:1.4;margin-bottom:auto}.room.lg b{font-size:52px}.room.lg .nm{font-size:19px}
+.room.sm .in{padding:7px 9px}.room.sm b{font-size:22px}.room.sm .nm{font-size:14px;line-height:1.22}.room.xs .in{padding:0;align-items:center;justify-content:center}.room.xs b{font-size:18px}.room.xt b{font-size:12px}.room:is(.xl,.lg) .ic{flex:0 1 auto;min-height:36px}
+.bub td{height:38px;padding:0}.bub tbody tr:hover :is(td,th){background:var(--surface-2)}.bub td span{display:grid;place-items:center;margin:auto;border-radius:50%;background:#CBDFF6;font-size:14px;line-height:1}.bub td span.pk{background:var(--accent);color:#fff;font-weight:700}.bub td span.t{background:none;color:#000;font-weight:500}.bub td span.t.pk{color:var(--accent);font-weight:700}
+.bub .nn{text-align:right;padding:0 10px;font-weight:700;font-size:17px}.bub thead th{padding-bottom:6px;width:6%}.bub thead th:first-child{width:auto}.bub .hn .ic{width:24px;height:24px}
+.ig-f{font-size:14px;color:var(--muted);padding:0 40px 26px}
+.igtip{position:fixed;z-index:60;pointer-events:none;background:#fff;color:#000;border:1px solid var(--line-strong);border-radius:5px;box-shadow:var(--shadow);padding:7px 11px;font-size:15px;max-width:320px;line-height:1.4;white-space:pre-line}
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes igDrop{from{transform:translateY(-190px)}}@keyframes igFlow{to{stroke-dashoffset:-100}}@keyframes igTruck{from{transform:translateX(-85vw)}}@keyframes igPop{from{transform:scale(0)}}
+  .pf{animation:igFlow 5s linear infinite}
+  .info.in .bl .bd{transform-box:fill-box;transform-origin:bottom;animation:repY .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--k)*70ms)}
+  .info.in .bl .vl{animation:repUp .4s backwards;animation-delay:calc(var(--k)*70ms + .6s)}
+  .info.in .crp{animation:igDrop 1.1s .25s cubic-bezier(.3,1.25,.5,1) backwards}.info.in .trk{animation:igTruck 5s .4s cubic-bezier(.2,.6,.3,1) backwards}
+  .info .see .fl{animation:repY .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--k)*45ms)}
+  .info .see .bub td span{animation:igPop .5s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--k)*40ms)}
+}
+@media screen and (max-width:900px){
+  .info h2{font-size:24px}.info .lead{font-size:16px}.ig-t{left:16px;top:16px}.ig-t p{font-size:15px}.ig-t b{font-size:98px;letter-spacing:-3px;margin-left:-3px}.ig-t strong{font-size:19px}
+  .ig-und{padding:22px 16px 26px}.ig-plan,.ig-time{padding:26px 16px}.ig-f{padding:0 16px 20px}.plan{margin:0 -7px}
+  .room.xl .in{padding:14px 16px}.room.xl .ic{width:58px;height:58px}.room.xl b{font-size:64px}.room.xl .nm{font-size:20px}.room.lg b{font-size:38px}.room.lg .nm{font-size:16px}.room.lg .ic{width:36px;height:36px}.room.lg .in{padding:11px 12px}
+  .bub td{height:32px}.bub td span{font-size:12.5px}
 }
 </style>
 </head>
@@ -1808,22 +1854,132 @@ function repSlides(){
      <div class="rgrid" style="grid-template-rows:repeat(${Math.ceil(d.cats.length/2)},auto)">${d.cats.map((c,i)=>`<button class="rrow" ${k(i)} data-repcat="${esc(c.name)}" title="${esc(c.name)}: เสร็จ ${c.done} ยังไม่เสร็จ ${c.items.length-c.done}">${catIc(c.name)}<span>${esc(c.name)}</span><span class="rn">เสร็จ ${num(c.done)} จาก ${num(c.items.length)}</span><b class="rp">${pn(c.done,c.items.length)}</b><span class="rtrack">${c.done?`<i style="width:${c.done/c.items.length*100}%"></i>`:''}</span></button>`).join('')}</div>`}
   ].concat(showM?[{h:`${head('งานแต่ละประเภทเกิดช่วงไหน',`สีเข้ม = เดือนที่งานประเภทนั้นเข้ามาก (เทียบในแถวเดียวกัน)${s.cutoff?' · 12 เดือนล่าสุด':''}`)}${repHeat(d,s)}`}]:[]);
 }
+/* ---------- v75 อินโฟกราฟิก (มุมมองปกติของ Analysis) ----------
+   วาดตามความกว้างจริงเป็น px จึงอ่านออกทุกจอ · ตึก = เดือน, ท่อ = แผนกที่ขอ → หมวดงาน, ห้องในแปลน = หมวดงาน · นำเสนอ/พิมพ์ยังใช้ repSlides */
+const tipA=t=>`data-tip="${esc(t)}"`;
+function igSky(d,s,W){
+  const mob=W<760,n=d.list.length,num=v=>v.toLocaleString(),r1=v=>Math.round(v*10)/10;
+  const gy=mob?606:654,H=gy+(mob?62:78),bh=mob?190:286,cx=W-(mob?24:70),x0=mob?10:40,x1=cx-(mob?20:44),mx=Math.max(1,...s.ms.map(x=>x[1]));
+  const dn={};d.list.forEach(it=>{if(repDone(it)){const k=String(it.received||'').slice(0,7);dn[k]=(dn[k]||0)+1}});
+  const sc=bh/mx,step=[1,2,5,10,20,50,100,200].find(q=>q*sc>=(mob?9:13))||500,p=step*sc,cw=(x1-x0)/Math.max(1,s.ms.length),bw=Math.min(cw*.64,96),dx=mob?4:11,dy=mob?3:7;
+  const bl=s.ms.map(([k,v],i)=>{
+    const x=x0+cw*i+(cw-bw-dx)/2,done=dn[k]||0,un=v-done,yd=gy-done*sc,yt=gy-v*sc,X=x+bw;let win='',fr='';
+    const wn=Math.max(1,Math.floor((bw-6)/(mob?7:14))),wp=bw/wn,ww=wp*.52;
+    for(let y=gy-p;y>=yd-.5;y-=p)for(let j=0;j<wn;j++)win+=`M${r1(x+wp*j+(wp-ww)/2)} ${r1(y+p*.28)}h${r1(ww)}v${r1(p*.46)}h${r1(-ww)}z`;
+    if(un){const c=mob?2:3;for(let j=0;j<=c;j++)fr+=`M${r1(x+bw*j/c)} ${r1(yd)}V${r1(yt)}`;for(let y=yd,q=0;y>yt+1;y-=p,q++){const z=Math.max(yt,y-p);fr+=`M${r1(x)} ${r1(z)}H${r1(X)}`;if(yd-yt>5)fr+=q%2?`M${r1(x)} ${r1(y)}L${r1(X)} ${r1(z)}`:`M${r1(X)} ${r1(y)}L${r1(x)} ${r1(z)}`}}
+    const t=`${TH_MONTH_FULL[+k.slice(5)-1]} ${+k.slice(0,4)+543}: ${v} ใบ`+(v?`\nเสร็จแล้ว ${done} · ยังไม่เสร็จ ${un}\nกดดูแผนกที่ขอในเดือนนี้`:'');
+    return `<g class="bl ${rep.dm===k?'on':''}" style="--k:${i}" ${v?`role="button" tabindex="0" data-srcmonth="${k}" aria-label="${esc(t)}" aria-pressed="${rep.dm===k}"`:''} ${tipA(t)}><rect class="hit" x="${r1(x0+cw*i)}" y="${r1(Math.min(yt,gy-60)-40)}" width="${r1(cw)}" height="${r1(gy-Math.min(yt,gy-60)+40+(mob?26:32))}"/>
+      <g class="bd">${done?`<path fill="#174274" d="M${r1(X)} ${gy}V${r1(yd)}l${dx} ${-dy}V${gy-dy}z"/><path fill="#9CC3EE" d="M${r1(x)} ${r1(yd)}l${dx} ${-dy}h${r1(bw)}l${-dx} ${dy}z"/><path fill="#1F5AA6" d="M${r1(x)} ${gy}V${r1(yd)}h${r1(bw)}V${gy}z"/><path fill="#D3E6FB" d="${win}"/>`:''}
+      ${un?`<path fill="#D9822B" fill-opacity=".26" d="M${r1(x)} ${r1(yd)}V${r1(yt)}h${r1(bw)}V${r1(yd)}z"/><path fill="none" stroke="#C9670C" stroke-width="${mob?1.3:2.2}" d="${fr}"/>`:''}</g>
+      <text class="vl" x="${r1(x+bw/2+dx/2)}" y="${r1(yt-dy-(mob?5:9))}" text-anchor="middle" font-size="${v===mx?(mob?16:27):(mob?12.5:20)}" font-weight="700" fill="#0E1C2E">${v}</text>
+      <text x="${r1(x+bw/2+dx/2)}" y="${gy+(mob?18:23)}" text-anchor="middle" font-size="${mob?12:16}" font-weight="600" fill="#0E1C2E">${TH_MONTH[+k.slice(5)-1]}</text></g>`}).join('');
+  // เครนแขวนป้ายยอด = คำอธิบายสีของทั้งหน้าไปในตัว
+  const cy=mob?226:66,jl=mob?14:Math.max(W*.4,430),m=mob?5:9,q=m*2;let z='';
+  for(let y=cy,i=0;y<gy;y+=q,i++)z+=`M${cx+(i%2?m:-m)} ${y}L${cx+(i%2?-m:m)} ${Math.min(gy,y+q)}`;
+  for(let x=cx-m,i=0;x>jl;x-=q,i++)z+=`M${r1(x)} ${i%2?cy-q:cy}L${r1(Math.max(jl,x-q))} ${i%2?cy:cy-q}`;
+  const pw=mob?(cx-jl-34)/2:Math.min(236,(cx-jl-90)/2),ph=mob?86:118,py=cy+(mob?22:42),gap=mob?10:26,a=cx-(mob?14:46)-pw*2-gap;
+  const pan=(x,c,t,v,sub)=>`<path d="M${r1(x+pw/2)} ${cy}V${py-(mob?10:18)}M${r1(x+14)} ${py}L${r1(x+pw/2)} ${py-(mob?10:18)}L${r1(x+pw-14)} ${py}" fill="none" stroke="#1E3553" stroke-width="1.6"/><rect x="${r1(x)}" y="${py}" width="${r1(pw)}" height="${ph}" rx="4" fill="#fff"/><rect x="${r1(x)}" y="${py}" width="${mob?7:12}" height="${ph}" rx="2" fill="${c}"/>
+    <text x="${r1(x+(mob?16:28))}" y="${py+(mob?23:32)}" font-size="${mob?14:18}" fill="#0E1C2E">${t}</text><text data-kpi x="${r1(x+(mob?16:28))}" y="${py+(mob?58:82)}" font-size="${mob?35:54}" font-weight="700" fill="#1E3553">${v}</text><text x="${r1(x+(mob?16:28))}" y="${py+(mob?77:106)}" font-size="${mob?13:16}" fill="#0E1C2E">${sub}</text>`;
+  const cloud=(x,y,k)=>`<path transform="translate(${r1(x)} ${y}) scale(${k})" fill="#fff" fill-opacity=".75" d="M0 40a20 20 0 0 1 12-36 30 30 0 0 1 56-4 24 24 0 0 1 36 20 14 14 0 0 1-2 20z"/>`;
+  const tr=mob?.62:1,tx=W-(mob?100:250);
+  return `<section class="ig-sky ${rep.dm?'sel':''}"><svg class="g" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="ใบงานที่รับเข้าแต่ละเดือน">
+    ${mob?cloud(W*.7,70,.62):(W>1080?cloud(W*.31,150,1.15):'')+cloud(W*.66,262,.8)}
+    <rect y="${gy}" width="${W}" height="${mob?26:32}" fill="#C9D3DE"/><rect y="${gy+(mob?26:32)}" width="${W}" height="${H-gy}" fill="#4A586A"/><path d="M0 ${gy+(mob?45:56)}H${W}" stroke="#fff" stroke-width="2" stroke-dasharray="${mob?'14 12':'26 22'}"/>
+    <path fill="none" stroke="#E39A1B" stroke-width="${mob?1.4:2.2}" d="M${cx-m} ${gy}V${cy-q}M${cx+m} ${gy}V${cy-q}M${jl} ${cy}H${cx+(mob?16:52)}M${jl+q} ${cy-q}H${cx+m}M${jl} ${cy}L${jl+q} ${cy-q}${z}M${cx} ${cy-q-(mob?20:30)}L${r1(jl+(cx-jl)*.35)} ${cy-q}M${cx} ${cy-q-(mob?20:30)}L${cx+(mob?16:52)} ${cy}M${cx-m} ${cy-q}L${cx} ${cy-q-(mob?20:30)}L${cx+m} ${cy-q}"/>
+    <rect x="${cx+(mob?8:30)}" y="${cy}" width="${mob?12:26}" height="${mob?14:28}" fill="#4A586A"/><rect x="${cx-m-3}" y="${cy+2}" width="${q+6}" height="${mob?14:24}" fill="#1E3553"/><rect x="${cx-(mob?14:28)}" y="${gy-8}" width="${mob?28:56}" height="8" fill="#6B7888"/>
+    ${bl}<g class="crp">${pan(a,'#1F5AA6','เสร็จแล้ว',num(d.done),repPct(d.done,n)+' ของทั้งหมด')}${pan(a+pw+gap,'#D9822B','ยังไม่เสร็จ',num(n-d.done),repPct(n-d.done,n)+' ของทั้งหมด')}</g>
+    <g class="trk"><g transform="translate(${tx} ${gy+(mob?28:33)}) scale(${tr})"><path fill="#D9822B" d="M0 4h62l-8 22H8z"/><path fill="#1E3553" d="M4 26h84v6H4z"/><path fill="#F3F7FC" d="M66 8h16l9 11v10H66z"/><path fill="#1F5AA6" d="M71 11h9l6 8H71z"/><g fill="#111C2A" stroke="#C9D3DE" stroke-width="2.500"><circle cx="19" cy="34" r="6.500"/><circle cx="36" cy="34" r="6.500"/><circle cx="78" cy="34" r="6.500"/></g></g></g>
+  </svg><div class="ig-t"><p>${esc(WORKSPACES[ws].name)} · รับเรื่อง ${esc(repPeriod())}</p><b data-kpi>${num(n)}</b><strong>ใบงานทั้งหมด</strong>${s.ms.length?`<p>ตึก 1 หลัง = 1 เดือน · 1 ชั้น = ${step} ใบ${s.cutoff?`${mob?'<br>':' · '}แสดง 12 เดือนล่าสุด`:''}</p>`:''}</div></section>`;
+}
+function igPipes(d,s,W){
+  const num=v=>v.toLocaleString(),inM=it=>!rep.dm||String(it.received||'').startsWith(rep.dm),cats=d.cats.map(c=>({name:c.name,none:c.none,l:c.items.filter(inM)})).filter(c=>c.l.length).sort((a,b)=>(a.none?1:0)-(b.none?1:0)||b.l.length-a.l.length);
+  const all=cats.flatMap(c=>c.l),T=all.length,ml=k=>TH_MONTH_FULL[+k.slice(5)-1]+' '+(+k.slice(0,4)+543),dl=repDepts(all,1e9),top=dl[0];
+  const head=`<div class="ig-h"><div><h2>งานมาจากไหน</h2><p class="lead">${rep.dm?esc(ml(rep.dm))+' · ':''}${esc(top[0])} ขอมากที่สุด <b>${num(top[1])} ใบ</b></p></div>${s.ms.length>1?`<select id="repDM" aria-label="เลือกเดือนของแผนกที่ขอมากที่สุด"><option value="">ทุกเดือน</option>${s.ms.filter(x=>x[1]).map(x=>`<option value="${x[0]}" ${x[0]===rep.dm?'selected':''}>${ml(x[0])}</option>`).join('')}</select>`:''}</div>`;
+  if(W<900)return `<section class="ig-und">${head}<div class="pbars">${dl.slice(0,6).map(x=>`<div data-dnode="${esc(x[0])}" data-v="${x[1]}"><span>${esc(x[0])}</span><b>${num(x[1])}</b><i style="width:${x[1]/top[1]*100}%"></i></div>`).join('')}</div></section>`;
+  const fold=(a,n,t)=>a.length<=n+1?a:a.slice(0,n).concat({k:'',t:t(a.length-n),v:a.slice(n).reduce((q,x)=>q+x.v,0)});
+  const L=fold(dl.map(x=>({k:x[0],t:x[0],v:x[1]})),7,n=>`แผนกอื่น ๆ อีก ${n} แผนก`),Rr=fold(cats.map(c=>({k:c.name,t:c.name,v:c.l.length})),8,n=>`หมวดอื่น ๆ อีก ${n} หมวด`);
+  const w=W-80,H=Math.max(L.length,Rr.length)*52,lw=Math.min(370,w*.29),rw=Math.min(330,w*.27),xa=lw+16,xb=w-rw-16,MS=30,GP=10;
+  const tot=(a,k)=>a.reduce((q,x)=>q+Math.max(x.v*k,MS),0)+GP*(a.length-1);let lo=0,hi=H/T;for(let i=0;i<40;i++){const k=(lo+hi)/2;Math.max(tot(L,k),tot(Rr,k))<=H?lo=k:hi=k}
+  const k=lo,place=a=>{let y=(H-tot(a,k))/2;a.forEach(x=>{const h=Math.max(x.v*k,MS);x.c=y+h/2;x.o=x.c-x.v*k/2;y+=h+GP})};place(L);place(Rr);
+  const li=new Map(L.map((x,i)=>[x.k,i])),ri=new Map(Rr.map((x,i)=>[x.k,i])),M={};
+  cats.forEach(c=>c.l.forEach(it=>{const a=li.has(repDept(it))?li.get(repDept(it)):L.length-1,b=ri.has(c.name)?ri.get(c.name):Rr.length-1,q=a+'_'+b;M[q]=(M[q]||0)+1}));
+  let pp='',pf='';L.forEach((l,a)=>Rr.forEach((r,b)=>{const v=M[a+'_'+b];if(!v)return;const t=v*k,ya=l.o+t/2,yb=r.o+t/2,mid=(xa+xb)/2;l.o+=t;r.o+=t;
+    const at=`d="M${xa} ${ya.toFixed(1)}C${mid} ${ya.toFixed(1)} ${mid} ${yb.toFixed(1)} ${xb} ${yb.toFixed(1)}" data-a="L${a}" data-b="R${b}"`;
+    pp+=`<path class="pp${a?'':' p1'}" ${at} stroke-width="${Math.max(t,.6).toFixed(1)}" ${tipA(`${l.t}\n→ ${r.t}: ${v} ใบ`)}/>`;if(t>=5)pf+=`<path class="pf${a?'':' p1'}" ${at}/>`}));
+  const cap=(x,y,v)=>`<rect x="${x}" y="${(y-v*k/2-2).toFixed(1)}" width="9" height="${(v*k+4).toFixed(1)}" rx="2" fill="#9CC4F2"/>`;
+  return `<section class="ig-und">${head}<div class="pw" style="height:${H}px"><svg class="g" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true">${pp}${pf}${L.map(x=>cap(xa-9,x.c,x.v)).join('')}${Rr.map(x=>cap(xb,x.c,x.v)).join('')}</svg>
+    ${L.map((x,i)=>`<div class="pl l" data-n="L${i}" ${x.k?`data-dnode="${esc(x.k)}"`:''} data-v="${x.v}" title="${esc(x.t)}" style="left:0;width:${lw}px;top:${(x.c-15).toFixed(1)}px"><span>${esc(x.t)}</span><b>${num(x.v)}</b></div>`).join('')}
+    ${Rr.map((x,i)=>{const g=x.k?'button':'div';return `<${g} class="pl r" data-n="R${i}" ${x.k?`data-repcat="${esc(x.k)}"`:''} title="${esc(x.t)}" style="left:${xb+17}px;width:${rw}px;top:${(x.c-15).toFixed(1)}px"><b>${num(x.v)}</b>${x.k?catIc(x.k):''}<span>${esc(x.t)}</span></${g}>`}).join('')}</div></section>`;
+}
+// แปลนห้อง: พื้นที่ห้องเป็นสัดส่วนกับจำนวนใบงาน (squarified treemap)
+function igTree(vals,W,H){
+  const T=vals.reduce((a,b)=>a+b,0),ar=vals.map(v=>v/T*W*H),out=[];let x=0,y=0,w=W,h=H,i=0;
+  while(i<ar.length){
+    const sd=Math.min(w,h);let row=[ar[i]],sum=ar[i],j=i+1;const bad=(r,q)=>Math.max(...r.map(a=>Math.max(sd*sd*a/(q*q),q*q/(sd*sd*a))));
+    while(j<ar.length&&bad(row.concat(ar[j]),sum+ar[j])<=bad(row,sum)){row.push(ar[j]);sum+=ar[j];j++}
+    const t=sum/sd;let o=0;row.forEach(a=>{const l=a/t;out.push(w>=h?[x,y+o,t,l]:[x+o,y,l,t]);o+=l});
+    if(w>=h){x+=t;w-=t}else{y+=t;h-=t}i=j;
+  }
+  return out;
+}
+function igPlan(d,W){
+  const n=d.list.length,num=v=>v.toLocaleString(),mob=W<760,w=W-(mob?32:80),H=mob?Math.max(620,d.cats.length*62):Math.max(480,Math.min(660,w*.5)),g=5,real=d.cats.filter(c=>!c.none),s3=real.slice(0,3).reduce((a,c)=>a+c.items.length,0);
+  const cs=d.cats.slice().sort((a,b)=>b.items.length-a.items.length);
+  return `<section class="ig-plan"><div class="ig-h"><div><h2>งานอะไรมากที่สุด</h2><p class="lead">ห้องใหญ่ = งานมาก${real.length>3?` · 3 หมวดแรกรวมกัน <b>${repPct(s3,n)}</b> ของงานทั้งหมด`:''}</p></div><div class="ig-key"><span><i style="background:#CBDFF6"></i>เสร็จแล้ว</span><span><i style="background:#F6C899"></i>ยังไม่เสร็จ</span></div></div>
+    <div class="plan" style="width:${w}px;height:${H}px">${igTree(cs.map(c=>c.items.length),w+g,H+g).map(([x,y,a,b],i)=>{const c=cs[i],v=c.items.length;a-=g;b-=g;
+      const z=a>=(mob?260:300)&&b>=250?'xl':a>=165&&b>=165?'lg':a>=128&&b>=118?'':a>=94&&b>=(c.name.length>24?92:74)?'sm':b<24||a<24?'xs xt':'xs',p=repPct(c.done,v),big=z==='xl'||z==='lg';
+      return `<button class="room ${z}" data-repcat="${esc(c.name)}" aria-label="${esc(c.name)} ${v} ใบงาน เสร็จ ${p}" ${tipA(`${c.name}: ${num(v)} ใบ\nเสร็จแล้ว ${num(c.done)} (${p}) · ยังไม่เสร็จ ${num(v-c.done)}`+(c.unit?'\n'+repQty(c):''))} style="--k:${i};left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${Math.max(a,1).toFixed(1)}px;height:${Math.max(b,1).toFixed(1)}px"><i class="fl" style="height:${c.done/v*100}%"></i><span class="in">${big||z===''?catIc(c.name):''}<b>${num(v)}</b>${z.slice(0,2)!=='xs'?`<span class="nm">${esc(c.name)}</span>`:''}${big?`<small>เสร็จแล้ว ${p}${z==='xl'?` · ${repPct(v,n)} ของงานทั้งหมด`:''}</small>`:''}</span></button>`}).join('')}</div></section>`;
+}
+// ฟอง: พื้นที่วงกลมเทียบกันได้ทั้งตาราง · สีเข้ม = เดือนที่มากที่สุดของหมวดนั้น
+function igTime(d,s,W){
+  const num=v=>v.toLocaleString(),rows=d.cats.map(c=>{const by={};c.items.forEach(it=>{const k=String(it.received||'').slice(0,7);by[k]=(by[k]||0)+1});const v=s.ms.map(x=>by[x[0]]||0);return {c,v,m:Math.max(...v)}}),mx=Math.max(1,...rows.map(r=>r.m)),D=W<760?31:46;
+  return `<section class="ig-time"><div class="ig-h"><div><h2>งานแต่ละประเภทเกิดช่วงไหน</h2><p class="lead">วงใหญ่ = งานเข้ามาก · สีเข้ม = เดือนที่มากที่สุดของงานประเภทนั้น${s.cutoff?' · 12 เดือนล่าสุด':''}</p></div></div>
+    <div class="hwrap"><table class="heat bub"><thead><tr><th></th>${s.ms.map(x=>`<th>${TH_MONTH[+x[0].slice(5)-1]}</th>`).join('')}<th class="nn">รวม</th><th class="nn">เสร็จ</th></tr></thead><tbody>${rows.map((r,i)=>`<tr data-repcat="${esc(r.c.name)}"><th><button class="hn" data-repcat="${esc(r.c.name)}">${catIc(r.c.name)}<span>${esc(r.c.name)}</span></button></th>${r.v.map((x,j)=>{if(!x)return '<td></td>';const z=Math.sqrt(x/mx)*D,pk=(x===r.m&&r.m>1?'pk':'')+(z<19?' t':'');
+      return `<td ${tipA(`${r.c.name}\n${TH_MONTH_FULL[+s.ms[j][0].slice(5)-1]}: ${x} ใบ`)}><span class="${pk}" style="--k:${i+j};width:${z.toFixed(0)}px;height:${z.toFixed(0)}px">${x}</span></td>`}).join('')}<td class="nn">${num(r.c.items.length)}</td><td class="nn">${repPct(r.c.done,r.c.items.length)}</td></tr>`).join('')}</tbody></table></div></section>`;
+}
+function repInfo(W){
+  const d=repData();if(!d.list.length)return `<div class="tablewrap"><div class="empty"><b>ไม่มีใบงานในช่วงนี้</b>ลองเลือกปีหรือเดือนอื่น</div></div>`;
+  const s=repSource(d);
+  return `<div class="info">${igSky(d,s,W)}${igPipes(d,s,W)}${igPlan(d,W)}${s.ms.length>1?igTime(d,s,W):''}<div class="ig-f">ข้อมูล ณ ${fmtD(todayISO())}${d.cancel?` · ไม่รวมใบที่ยกเลิก ${d.cancel} ใบ`:''}</div></div>`;
+}
+let igIO=null;
+function igSeen(main,first){ // เล่นภาพเคลื่อนไหวครั้งเดียวตอนเลื่อนมาถึง · รีเฟรชข้อมูล/เลือกเดือนไม่เล่นซ้ำ
+  if(igIO)igIO.disconnect();const el=main.querySelector('.info');if(!el||!first)return;
+  el.classList.add('in');if(!window.IntersectionObserver)return;
+  igIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('see');igIO.unobserve(e.target)}}),{threshold:.08});
+  el.querySelectorAll('.ig-plan,.ig-time').forEach(x=>igIO.observe(x));
+}
+let igTipEl=null;
+function igTip(e){
+  const t=page==='report'&&e&&e.pointerType!=='touch'&&e.target.closest&&e.target.closest('#main [data-tip]');
+  if(!t){if(igTipEl)igTipEl.hidden=true;return}
+  if(!igTipEl){igTipEl=document.createElement('div');igTipEl.className='igtip';document.body.appendChild(igTipEl)}
+  igTipEl.hidden=false;igTipEl.textContent=t.dataset.tip;
+  igTipEl.style.left=Math.max(4,Math.min(innerWidth-igTipEl.offsetWidth-8,e.clientX+14))+'px';igTipEl.style.top=(e.clientY+18+igTipEl.offsetHeight>innerHeight?e.clientY-igTipEl.offsetHeight-10:e.clientY+18)+'px';
+}
+document.addEventListener('pointermove',igTip,{passive:true});document.addEventListener('scroll',()=>igTip(),{passive:true,capture:true});document.addEventListener('click',()=>igTip());
+$('#main').addEventListener('pointerover',e=>{ // ชี้แผนก/หมวด/ท่อ = เน้นเฉพาะเส้นที่เกี่ยวข้อง
+  if(page!=='report')return;const pw=$('#main .pw');if(!pw)return;const n=e.target.closest('[data-n]'),l=e.target.closest('.pp');
+  pw.classList.toggle('hv',!!(n||l));pw.querySelectorAll('.pp,.pf').forEach(x=>x.classList.toggle('on',n?(x.dataset.a===n.dataset.n||x.dataset.b===n.dataset.n):!!l&&x.dataset.a===l.dataset.a&&x.dataset.b===l.dataset.b));
+});
+$('#main').addEventListener('keydown',e=>{const t=e.target.closest('g[data-srcmonth]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const k=t.dataset.srcmonth;t.dispatchEvent(new MouseEvent('click',{bubbles:true}));const g=$(`#main g[data-srcmonth="${k}"]`);if(g)g.focus({preventScroll:true})}});
+let igRz=0;window.addEventListener('resize',()=>{clearTimeout(igRz);igRz=setTimeout(()=>{if(page==='report'&&!presenting())renderMain()},150)});
 function renderReport(main){
   const years=Array.from(new Set(Object.values(items).concat(Object.values(archive)).map(it=>String(it.received||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y)).concat(rep.y||[],todayISO().slice(0,4)))).sort().reverse();
-  const s=repSlides();rep.i=Math.min(rep.i,s.length-1);
+  const pre=presenting(),s=pre?repSlides():[];if(pre)rep.i=Math.min(rep.i,s.length-1); // นำเสนอ = สไลด์ · ปกติ = อินโฟกราฟิก
   const html=`<div class="repbar">
     <div class="field"><select id="repY" aria-label="ปี"><option value="">ทุกปี</option>${years.map(y=>`<option value="${y}" ${y===rep.y?'selected':''}>ปี ${+y+543}</option>`).join('')}</select></div>
     <div class="field"><select id="repM" aria-label="เดือน" ${rep.y?'':'disabled'}><option value="">ทั้งปี</option>${TH_MONTH_FULL.map((m,i)=>{const v=String(i+1).padStart(2,'0');return `<option value="${v}" ${v===rep.m?'selected':''}>${m}</option>`}).join('')}</select></div>
     <button class="btn primary" id="repPlay"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500l12 7.500-12 7.500z"/></svg> นำเสนอเต็มจอ</button><button class="btn" id="repPrint"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></svg> พิมพ์ / PDF</button>
     ${isAdmin()?'<button class="btn" id="repEdit">แก้หมวดงาน</button>':''}
     <span class="readonly-note">${archiveLoadedAt?'กดที่หมวดเพื่อดูว่าอยู่ตรงไหน เกิดช่วงไหน':'กำลังโหลดคลังงาน ตัวเลขยังไม่ครบ…'}</span></div>
-    ${s.map((x,i)=>`<section class="slide ${x.dark?'dark':''} ${i===rep.i?'cur':''}">${x.h}</section>`).join('')}
-    <div class="presbar"><button class="btn" id="repPrev" ${rep.i?'':'disabled'}>‹ ก่อนหน้า</button><span class="mono">${rep.i+1} / ${s.length}</span><button class="btn" id="repNext" ${rep.i<s.length-1?'':'disabled'}>ถัดไป ›</button><button class="btn" id="repExit">ออก</button></div>`;
+    ${pre?s.map((x,i)=>`<section class="slide ${x.dark?'dark':''} ${i===rep.i?'cur':''}">${x.h}</section>`).join('')+`<div class="presbar"><button class="btn" id="repPrev" ${rep.i?'':'disabled'}>‹ ก่อนหน้า</button><span class="mono">${rep.i+1} / ${s.length}</span><button class="btn" id="repNext" ${rep.i<s.length-1?'':'disabled'}>ถัดไป ›</button><button class="btn" id="repExit">ออก</button></div>`:repInfo(Math.max(240,main.clientWidth-2))}`;
   if(main._rep===html&&main.querySelector('.repbar'))return; // รีเฟรชอัตโนมัติแล้วข้อมูลเท่าเดิม ไม่วาดซ้ำ (ตัวเลือกที่กางอยู่ไม่หุบ)
-  main.innerHTML=html;main._rep=html;
+  if(!main.querySelector('.info'))main._igP=false;const first=!main._igP&&!!archiveLoadedAt;if(!pre&&first)main._igP=true; // รอคลังงานโหลดครบก่อนค่อยเล่น ไม่งั้นโดนวาดทับกลางทาง
+  main.innerHTML=html;main._rep=html;if(!pre)igSeen(main,first);
 }
 function presenting(){return document.body.classList.contains('presenting')}
-function repStop(){if(!presenting())return;document.body.classList.remove('presenting');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function repStop(){if(!presenting())return;document.body.classList.remove('presenting');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(page==='report')renderMain()}
 function repPlay(){rep.i=0;document.body.classList.add('presenting');renderMain();const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(()=>{})} // iPhone ไม่มีเต็มจอจริง ใช้ชั้นทับหน้าแทน
 function repGo(n){rep.i=Math.max(0,rep.i+n);renderMain();$('#main').scrollTop=0}
 function repPrint(){
@@ -1869,9 +2025,9 @@ $('#modalHost').addEventListener('click',e=>{
   drawRepCat();
 });
 $('#main').addEventListener('click',e=>{
-  if(page!=='report')return;const t=e.target.closest('button,tr[data-repcat]');if(!t)return;
+  if(page!=='report')return;const t=e.target.closest('button,tr[data-repcat],g[data-srcmonth]');if(!t)return;
   if(t.dataset.repcat!==undefined)showRepCat(t.dataset.repcat);
-  else if(t.dataset.srcmonth){rep.dm=rep.dm===t.dataset.srcmonth?'':t.dataset.srcmonth;renderMain()}
+  else if(t.dataset.srcmonth){rep.dm=rep.dm===t.dataset.srcmonth?'':t.dataset.srcmonth;renderMain();const u=!presenting()&&rep.dm&&$('#main .ig-und');if(u)u.scrollIntoView({block:'nearest',behavior:'smooth'})}
   else if(t.id==='repPlay')repPlay();else if(t.id==='repPrint')repPrint();else if(t.id==='repExit')repStop();
   else if(t.id==='repPrev')repGo(-1);else if(t.id==='repNext')repGo(1);
   else if(t.id==='repEdit'){showSettingsModal();const c=$('#sCats_'+ws);c.scrollIntoView({block:'center'});c.focus()}
